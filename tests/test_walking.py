@@ -226,6 +226,12 @@ def test_a_typing_error_gets_a_hint(placed):
         gl.upstream(placed, "x:soutg")
 
 
+@pytest.mark.parametrize("name", ["Upper bridge", "upper", "Uper bridge"])
+def test_a_name_gets_the_id_that_goes_with_it(placed, name):
+    with pytest.raises(ValueError, match=r"Did you mean 'x:top' \(Upper bridge\)"):
+        gl.downstream(placed, name)
+
+
 def test_ids_that_are_numbers_can_be_given_as_numbers(maps):
     numbers = table([(5_114_000, None, "", 40, 0), (5_114_100, None, "", 10, 0)])
     assert list(gl.downstream(gl.place(numbers), 5_114_000).gauge) == ["5114100"]

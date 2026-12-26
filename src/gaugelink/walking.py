@@ -162,20 +162,28 @@ def _find(gauges: pd.DataFrame, sites: pd.DataFrame, gauge) -> int:
     asked = tables.text(pd.Series([gauge]))[0]
     row = gauges[gauges.gauge == asked]
     if row.empty:
-        raise ValueError(f"There is no gauge {asked!r} in this table.{_hint(asked, gauges.gauge)}")
+        raise ValueError(f"There is no gauge {asked!r} in this table.{_hint(asked, gauges)}")
     if row.branch_first.isna().all():
         raise ValueError(f"The gauge {asked!r} isn't on any river: {row.why.iloc[0]}.")
     return int(np.flatnonzero(sites.site == row.site.iloc[0])[0])
 
 
-def _hint(asked: str, ids: pd.Series) -> str:
-    close = []
-    if asked:
-        close = ids[ids.str.contains(asked, case=False, regex=False)].tolist()
-        close = close or get_close_matches(asked, ids.tolist())
-    if close:
-        return f" Did you mean {' or '.join(map(repr, sorted(close, key=len)[:3]))}?"
-    return f" Its gauges are called {ids.iloc[0]!r}, for example." if len(ids) else " It is empty."
+def _hint(asked: str, gauges: pd.DataFrame) -> str:
+    """The gauges that the user may have meant, by id or by name."""
+    if gauges.empty:
+        return " It is empty."
+    asked = asked.lower()
+    words = [(word.lower(), row) for c in ("gauge", "name") for row, word in enumerate(gauges[c])]
+    close = sorted((len(word), row) for word, row in words if asked and asked in word)
+    rows = [row for _, row in close]
+    if asked and not rows:
+        similar = get_close_matches(asked, {word for word, _ in words})
+        rows = [row for best in similar for word, row in words if word == best]
+    ids, names = gauges.gauge.tolist(), gauges["name"].tolist()
+    if not rows:
+        return f" Its gauges are called {ids[0]!r}, for example."
+    three = [f"{ids[r]!r} ({names[r]})" if names[r] else repr(ids[r]) for r in dict.fromkeys(rows)]
+    return f" Did you mean {' or '.join(three[:3])}?"
 
 
 def _list(gauges: pd.DataFrame, sites: pd.DataFrame, here: int, rows: np.ndarray) -> pd.DataFrame:
