@@ -217,6 +217,12 @@ def test_a_first_piece_that_drains_less_than_10_km2(rivers):
     assert one(rivers, 0, 60).drains == one(rivers, -5, 60).drains == 8
 
 
+def test_a_small_river_that_already_has_water_from_above(rivers):
+    # 4 km2 drain into this piece from the one above. That is known, so nothing is assumed.
+    rivers.loc[rivers.HYRIV_ID == 20_000_102, ["UPLAND_SKM", "CATCH_SKM"]] = 6.0, 2.0
+    assert one(rivers, 45, 0).drains == pytest.approx(4 + 2 * 5 / 30, abs=0.01)
+
+
 def test_the_reason_and_the_drained_area_name_the_same_number(rivers):
     small = rivers.UPLAND_SKM == 300
     rivers.loc[small, ["UPLAND_SKM", "CATCH_SKM"]] = 60.0

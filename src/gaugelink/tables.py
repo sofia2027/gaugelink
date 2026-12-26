@@ -205,7 +205,7 @@ def _areas(frame: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
     area, words = numbers(frame[column]), text(frame[column])
     wrong = np.isnan(area) & (words != "")
     wrong |= (area < 0) | (area > LARGEST_AREA_KM2)
-    for i in np.flatnonzero(area >= 8888):
+    for i in np.flatnonzero(area > 88):
         wrong[i] |= _is_filler(area[i])
     for i in np.flatnonzero(wrong):
         note[i] = f"published area {words[i]} ignored"
@@ -215,7 +215,7 @@ def _areas(frame: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
 def _is_filler(area: float) -> bool:
     """9999, 88888.88 and the like stand for "unknown" in some lists."""
     digits = f"{area:.2f}".rstrip("0").rstrip(".").replace(".", "")
-    return set(digits) in ({"8"}, {"9"})
+    return len(digits) >= 4 and set(digits) in ({"8"}, {"9"})
 
 
 def numbers(values: pd.Series) -> np.ndarray:

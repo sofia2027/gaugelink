@@ -155,7 +155,7 @@ def test_east_and_west_run_to_180():
     assert read.problem[0] == "" and "Earth" in read.problem[1]
 
 
-@pytest.mark.parametrize("area", [-999, 9999, 88888.88, 99999.99, 7_000_001, "n/a"])
+@pytest.mark.parametrize("area", [-999, 9999, 99.99, 88888.88, 99999.99, 7_000_001, "n/a"])
 def test_areas_that_cannot_be_true_are_ignored_and_said_so(area):
     read = tables.read(gauges(drainage_area_km2=pd.Series([area, 34], dtype=object)))
     assert np.isnan(read.area[0]) and "ignored" in read.note[0]

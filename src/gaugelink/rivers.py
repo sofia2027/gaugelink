@@ -156,7 +156,8 @@ def choose(found, rivers, km_below, area, borrowed) -> pd.DataFrame:
     out["near_any"] = np.isin(np.arange(len(area)), found.row)
     piece = out.piece.fillna(-1).astype(int)
     out["km_to_end"] = km_below[piece] + (1 - out.along) * length[piece]
-    at_upper_end = np.maximum(upland - catch, np.minimum(FIRST_KM2, upland))[piece]
+    starts_here = ~rivers.HYRIV_ID.isin(rivers.NEXT_DOWN).to_numpy()
+    at_upper_end = np.where(starts_here, np.minimum(FIRST_KM2, upland), upland - catch)[piece]
     out["drains"] = at_upper_end + out.along * (upland[piece] - at_upper_end)
 
     answers = [_judge(gauge) for gauge in out.itertuples()]
