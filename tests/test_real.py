@@ -8,8 +8,8 @@ import gaugelink as gl
 
 @pytest.mark.network
 def test_two_gauges_on_the_largest_river_of_greenland():
-    # The middle of two river pieces, by true distances. The five pieces in between are 5.51 km long in all, and
-    # half of the pieces themselves is 1.435 and 3.035 km: 9.98 km.
+    # The middle of two river pieces, by true distances. The five pieces in between are 5.51 km
+    # long in all, and half of the pieces themselves is 1.435 and 3.035 km: 9.98 km.
     gauges = pd.DataFrame(
         {
             "station_id": ["upper", "lower"],

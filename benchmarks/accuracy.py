@@ -104,9 +104,14 @@ def double_listings(placed):
     france = [("fr_hubeau:" + s, "fr_hydroportail:" + s) for s in placed.station_id]
     britain = agency_field("uk_ea", "nrfaStationID").dropna().astype(str)
     britain = [(g, "uk_nrfa:" + s.removesuffix(".0")) for g, s in britain.items()]
-    for country, known in (("France", set(france)), ("Britain", set(britain))):
-        known = [pair for pair in known if here.issuperset(pair)]
-        print(f"Twins, {country}: {np.mean([p in found for p in known]):.1%} of {len(known):,}")
+    for country, known in (("France", dict(france)), ("Britain", dict(britain))):
+        there = [pair for pair in known.items() if here.issuperset(pair)]
+        share = np.mean([pair in found for pair in there])
+        other_list = there[0][1].partition(":")[0]
+        wrong = sum(
+            known.get(a, b) != b for a, b in found if a in known and b.startswith(other_list + ":")
+        )
+        print(f"Twins, {country}: {share:.1%} of {len(there):,} found, {wrong} wrong")
 
 
 def german_distances(placed):
@@ -117,7 +122,7 @@ def german_distances(placed):
     gauges = gauges[~gauges.water_body_name.str.contains("KANAL|HAFEN|SEE|WATTENMEER", na=True)]
     stretches = []
     for name, river in gauges.groupby("water_body_name"):
-        if len(river) < 3 or name == "WESER":  # the count on the Weser starts twice
+        if len(river) < 3 or name in ("EMS", "WESER"):  # their official count starts twice
             continue
         river = river.sort_values("official").to_dict("records")
         last = river[0]
@@ -127,15 +132,19 @@ def german_distances(placed):
             up, down = sorted((last, gauge), key=lambda g: -g["km_to_mouth"])
             if down["branch_first"] <= up["branch_first"] < down["branch_last"]:
                 ours = up["km_to_mouth"] - down["km_to_mouth"]
-                stretches.append((ours, gauge["official"] - last["official"]))
+                stretches.append((name, ours, gauge["official"] - last["official"]))
             last = gauge
-    ours, theirs = np.array(stretches).T
-    off = np.abs(ours / theirs - 1)
+    stretches = pd.DataFrame(stretches, columns=["river", "ours", "official"])
+    ours, theirs = stretches.ours, stretches.official
+    off = (ours / theirs - 1).abs()
     print(
         f"German distances: {len(off)} stretches, {ours.sum():,.0f} km against "
         f"{theirs.sum():,.0f} official ones; within 5% {np.mean(off <= 0.05):.0%}, "
         f"10% {np.mean(off <= 0.1):.0%}, 20% {np.mean(off <= 0.2):.0%}"
     )
+    rivers = stretches.groupby("river").sum().query("official > 100")
+    rivers = (rivers.ours / rivers.official - 1).sort_values()
+    print("  By river:", ", ".join(f"{name} {v:+.0%}" for name, v in rivers.items()))
 
 
 def river_mouths(placed):
