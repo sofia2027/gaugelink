@@ -1,0 +1,163 @@
+"""How often is gaugelink right? Measured with RivRetrieve's list of river gauges.
+
+    python accuracy.py size       # does the river have the right size?
+    python accuracy.py network    # neighbours, double listings, distances, river mouths
+    python accuracy.py speed      # all gauges of Europe
+
+Each part takes about a minute, and they can run at the same time. The first time, this
+downloads the river maps of all regions (555 MB). It needs Python 3.13 and
+
+    pip install gaugelink rivretrieve
+"""
+
+import sys
+import time
+
+import numpy as np
+import pandas as pd
+import rivretrieve as rr
+
+import gaugelink as gl
+
+SURE = ["high", "middle", "low"]
+
+
+def gauge_list(provider=None, extra=False) -> pd.DataFrame:
+    """RivRetrieve's list, which comes packed inside it. ``extra``: columns of one agency."""
+    gauges = rr.metadata(rr.find(provider=provider), extra=extra)
+    gauges = pd.DataFrame(gauges.to_dict(as_series=False))
+    return gauges[gauges.latitude.notna() & gauges.longitude.notna()].reset_index(drop=True)
+
+
+def agency_field(provider, field) -> pd.Series:
+    """A column that only this agency has, by gauge."""
+    gauges = gauge_list(provider, extra=[field])
+    return gauges[field].set_axis(provider + ":" + gauges.station_id)
+
+
+def by_label(sure, right) -> str:
+    """For example: high 90.0% of 25,067 | middle ..."""
+    groups = pd.Series(np.asarray(right)).groupby(np.asarray(sure))
+    parts = {label: f"{label} {v.mean():.1%} of {len(v):,}" for label, v in groups}
+    return " | ".join(parts[label] for label in SURE if label in parts)
+
+
+def size():
+    """Hide the published areas, place all gauges, then compare the areas with the map's."""
+    gauges = gauge_list()
+    placed = gl.place(gauges.drop(columns="drainage_area_km2")).set_index("gauge")
+
+    area = gauges.drainage_area_km2.set_axis(placed.index).astype(float)
+    # RivRetrieve has no areas for Brazil, but the agency has.
+    brazil = agency_field("br_ana", "Area_Drenagem").str.replace(",", ".")
+    area = area.fillna(pd.to_numeric(brazil, errors="coerce").reindex(area.index))
+    # The areas of this Argentine list are unreliable, and 9999 and the like mean "unknown".
+    area = area[placed.provider_id != "ar_snih"]
+    filler = area.round(2).astype(str).str.fullmatch(r"(9+\.?9*|8+\.?8*)(\.0)?")
+    area = area[area.between(50, 7e6) & ~(filler & (area >= 8888))]
+
+    found = placed.loc[area.index]
+    found = found[found.sure != "none"]
+    ratio = found.drains_km2 / area.loc[found.index]
+    print("Right size:", by_label(found.sure, ratio.between(1 / 1.2, 1.2)))
+
+
+def network():
+    """Place all gauges the normal way, and check them against what the agencies know."""
+    gauges = gauge_list()
+    placed = gl.place(gauges)
+    share = placed.sure.value_counts(normalize=True)
+    print("Labels:", ", ".join(f"{k} {share[k]:.1%}" for k in [*SURE, "none"]), f"of {len(placed):,}")
+    connected(placed)
+    double_listings(placed)
+    german_distances(placed)
+    river_mouths(placed)
+
+
+def connected(placed):
+    """Each gauge with the closest other one, 2 to 30 km away, that has the same agency and
+    the same river name. Is one of them downstream of the other?"""
+    named = placed.assign(river=placed.water_body_name.fillna("").str.strip().str.lower())
+    named = named[(named.sure != "none") & (named.river.str.len() > 3)].reset_index(drop=True)
+    pairs = set()
+    for rows in named.groupby(["provider_id", "river"]).indices.values():
+        lat, lon = named.latitude.to_numpy()[rows], named.longitude.to_numpy()[rows]
+        east = (lon[:, None] - lon) * np.cos(np.radians(lat))[:, None]
+        km = 111.195 * np.hypot(east, lat[:, None] - lat)
+        km[(km < 2) | (km > 30)] = np.inf
+        near = km.argmin(axis=1)
+        for i in np.flatnonzero(np.isfinite(km.min(axis=1))):
+            pairs.add(tuple(sorted((rows[i], rows[near[i]]))))
+    a, b = (named.iloc[list(i)].reset_index(drop=True) for i in zip(*pairs))
+    a_above_b = (b.branch_first <= a.branch_first) & (a.branch_first < b.branch_last)
+    b_above_a = (a.branch_first <= b.branch_first) & (b.branch_first < a.branch_last)
+    # A pair is as sure as the less sure of the two.
+    sure = [max(pair, key=SURE.index) for pair in zip(a.sure, b.sure)]
+    print("Connected:", by_label(sure, a_above_b | b_above_a), f"| {a.provider_id.nunique()} agencies")
+
+
+def double_listings(placed):
+    """French and British lists tell which gauge of another list is the same one."""
+    twins = gl.twins(placed)
+    found = set(zip(twins.gauge_a, twins.gauge_b)) | set(zip(twins.gauge_b, twins.gauge_a))
+    here = set(placed.gauge)
+    france = [("fr_hubeau:" + s, "fr_hydroportail:" + s) for s in placed.station_id]
+    britain = agency_field("uk_ea", "nrfaStationID").dropna().astype(str)
+    britain = [(g, "uk_nrfa:" + s.removesuffix(".0")) for g, s in britain.items()]
+    for country, known in (("France", set(france)), ("Britain", set(britain))):
+        known = [pair for pair in known if here.issuperset(pair)]
+        print(f"Twins, {country}: {np.mean([p in found for p in known]):.1%} of {len(known):,}")
+
+
+def german_distances(placed):
+    """Between gauges at least 10 km apart, against the official kilometres of the rivers."""
+    official = pd.to_numeric(agency_field("de_pegelonline", "km"), errors="coerce")
+    gauges = placed[(placed.provider_id == "de_pegelonline") & (placed.sure != "none")]
+    gauges = gauges.assign(official=gauges.gauge.map(official)).dropna(subset="official")
+    gauges = gauges[~gauges.water_body_name.str.contains("KANAL|HAFEN|SEE|WATTENMEER", na=True)]
+    stretches = []
+    for name, river in gauges.groupby("water_body_name"):
+        if len(river) < 3 or name == "WESER":  # the count on the Weser starts twice
+            continue
+        river = river.sort_values("official").to_dict("records")
+        last = river[0]
+        for gauge in river[1:]:
+            if gauge["official"] - last["official"] < 10:
+                continue
+            up, down = sorted((last, gauge), key=lambda g: -g["km_to_mouth"])
+            if down["branch_first"] <= up["branch_first"] < down["branch_last"]:
+                ours = up["km_to_mouth"] - down["km_to_mouth"]
+                stretches.append((ours, gauge["official"] - last["official"]))
+            last = gauge
+    ours, theirs = np.array(stretches).T
+    off = np.abs(ours / theirs - 1)
+    print(
+        f"German distances: {len(off)} stretches, {ours.sum():,.0f} km against "
+        f"{theirs.sum():,.0f} official ones; within 5% {np.mean(off <= 0.05):.0%}, "
+        f"10% {np.mean(off <= 0.1):.0%}, 20% {np.mean(off <= 0.2):.0%}"
+    )
+
+
+def river_mouths(placed):
+    """The map ends the Elbe at Hamburg. Gauges further down must not come out as sure."""
+    official = pd.to_numeric(agency_field("de_pegelonline", "km"), errors="coerce")
+    km = placed.gauge.map(official)
+    lower_elbe = (placed.water_body_name == "ELBE") & (km > 630)
+    coast = placed.station_name.isin(["EMDEN NEUE SEESCHLEUSE", "BHV ALTER LEUCHTTURM"])
+    german = placed.provider_id == "de_pegelonline"
+    print("River mouths:", placed[german & (lower_elbe | coast)].sure.value_counts().to_dict())
+
+
+def speed():
+    """From the table to the answer, with the river map already on the computer."""
+    gauges = gauge_list()
+    placed = gl.place(gauges[gauges.latitude.between(34, 72) & gauges.longitude.between(-25, 45)])
+    europe = gauges[gauges.station_id.isin(placed.station_id[placed.river_id.between(2e7, 3e7)])]
+    start = time.perf_counter()
+    gl.place(europe, region="europe")
+    print(f"Speed: {len(europe):,} gauges in {time.perf_counter() - start:.0f} s")
+
+
+if __name__ == "__main__":
+    for part in sys.argv[1:] or ["size", "network", "speed"]:
+        {"size": size, "network": network, "speed": speed}[part]()

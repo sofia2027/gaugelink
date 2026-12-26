@@ -44,8 +44,9 @@ def group(ids, agency, name, lat, lon, area) -> np.ndarray:
             or (km <= SAME_AREA_KM and ratio < 1.05)
             or (km <= SAME_NAME_KM and shared)
         ):
-            # Half a km of distance weighs as much as a completely different name.
-            twins.append((km - 0.5 * alike, i, j))
+            # Half a km of distance weighs as much as a completely different name. The ids
+            # decide between equals, so that the order of the rows makes no difference.
+            twins.append((km - 0.5 * alike, *sorted((ids[i], ids[j])), i, j))
 
     leader = list(range(len(ids)))
     agencies: dict[int, set[str]] = {}
@@ -56,7 +57,7 @@ def group(ids, agency, name, lat, lon, area) -> np.ndarray:
             i = leader[i]
         return i
 
-    for _, i, j in sorted(twins):
+    for *_, i, j in sorted(twins):
         a, b = lead(i), lead(j)
         in_a, in_b = agencies.get(a, {agency[a]}), agencies.get(b, {agency[b]})
         if a != b and not in_a & in_b:

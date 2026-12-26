@@ -27,6 +27,9 @@ COST_PER_KM = 0.15
 #: How much closer a river may seem when it is larger, per natural log of its area.
 BONUS_FOR_SIZE = 0.12
 
+#: The map starts a river where about this much land drains to it.
+FIRST_KM2 = 10.0
+
 #: Closer than this to the river's end on the map, the gauge may measure the sea.
 END_KM = 2.0
 
@@ -153,7 +156,8 @@ def choose(found, rivers, km_below, area, borrowed) -> pd.DataFrame:
     out["near_any"] = np.isin(np.arange(len(area)), found.row)
     piece = out.piece.fillna(-1).astype(int)
     out["km_to_end"] = km_below[piece] + (1 - out.along) * length[piece]
-    out["drains"] = upland[piece] - (1 - out.along) * catch[piece]
+    at_upper_end = np.maximum(upland - catch, np.minimum(FIRST_KM2, upland))[piece]
+    out["drains"] = at_upper_end + out.along * (upland[piece] - at_upper_end)
 
     answers = [_judge(gauge) for gauge in out.itertuples()]
     out["sure"] = pd.Series([a[0] for a in answers], index=out.index, dtype=object)
@@ -201,7 +205,7 @@ def _judge_by_position(gauge) -> tuple[str, str]:
     if gauge.larger_km <= REACH_KM:
         why += f"; a river {gauge.larger_by:.0f} times larger is {_distance(gauge.larger_km)} away"
     if gauge.upland < 100:
-        why += f"; it drains only {_size(gauge.upland)} on the map"
+        why += f"; it drains only {_size(gauge.drains)} on the map"
     if gauge.km <= 0.25 and gauge.larger_km > REACH_KM and gauge.upland >= 100:
         return "high", why
     if gauge.km <= 0.5 and gauge.larger_km > 1 and gauge.upland >= 10:

@@ -206,6 +206,24 @@ def test_the_drained_area_is_read_at_the_exact_spot(rivers):
     assert one(rivers, 40, 0).drains == pytest.approx(7_800 + 200 / 3, abs=0.1)
 
 
+@pytest.mark.parametrize(("x", "drains"), [(30, 10), (15, 155), (3, 271)])
+def test_a_river_starts_where_10_km2_drain_to_it(rivers, x, drains):
+    # The map leaves out everything smaller, so its first piece doesn't start from nothing.
+    # This one runs from x = 30 to x = 0 and drains 300 km2 at its lower end.
+    assert one(rivers, x, 100).drains == pytest.approx(drains, abs=0.1)
+
+
+def test_a_first_piece_that_drains_less_than_10_km2(rivers):
+    assert one(rivers, 0, 60).drains == one(rivers, -5, 60).drains == 8
+
+
+def test_the_reason_and_the_drained_area_name_the_same_number(rivers):
+    small = rivers.UPLAND_SKM == 300
+    rivers.loc[small, ["UPLAND_SKM", "CATCH_SKM"]] = 60.0
+    out = one(rivers, 15, 100)
+    assert out.drains == pytest.approx(35) and "only 35 km²" in out.why
+
+
 def test_every_gauge_gets_an_answer_in_the_same_order(rivers):
     out = choose(rivers, [(40, -300), (40, 0.04), (20.02, 10), (40, 3)])
     assert list(out.sure) == ["none", "high", "high", "none"]

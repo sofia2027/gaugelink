@@ -60,9 +60,19 @@ def test_three_agencies_can_share_one_site():
         ("c", "x", "", 0, 0),
         ("b", "y", "", 0, 0.08),
         ("a", "z", "", 0, 0.16),
-        ("d", "x", "", 0, 0.24),  # its agency has a listing there already
+        ("d", "x", "", 0, 0.25),  # further away, and its agency has a listing there already
     )
     assert found == ["a", "a", "a", "d"]
+
+
+def test_the_order_of_the_rows_makes_no_difference():
+    # Two agencies with two gauges each, all at one spot and with the same name.
+    rows = [("x:1", "x"), ("y:2", "y"), ("y:1", "y"), ("x:2", "x")]
+    for order in ([0, 1, 2, 3], [3, 1, 0, 2], [2, 3, 1, 0]):
+        found = group(*((*rows[i], "Basel", 0, 0) for i in order))
+        assert dict(zip([rows[i][0] for i in order], found)) == {
+            "x:1": "x:1", "y:1": "x:1", "x:2": "x:2", "y:2": "x:2",
+        }  # fmt: skip
 
 
 def test_without_an_agency_or_a_position_a_gauge_stands_alone():

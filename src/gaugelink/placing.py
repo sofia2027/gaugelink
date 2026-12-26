@@ -48,7 +48,7 @@ def place(gauges, region: str | None = None) -> gpd.GeoDataFrame:
         ``branch_first``, ``branch_last``
             Two numbers that ``upstream``, ``downstream`` and ``links`` need.
 
-    The first time, this downloads the river map of the region (9 to 105 MB).
+    The first time, this downloads the river map of the region (9 to 108 MB).
     """
     if region is not None:
         region = _region_name(region)
