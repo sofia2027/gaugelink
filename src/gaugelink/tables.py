@@ -73,14 +73,14 @@ def read(table) -> Gauges:
             f"{len(rows)} of the {len(ids)} gauges have no id in the column {column!r} "
             f"(the first one is in row {rows[0] + 1}). Every gauge needs its own id."
         )
-    agency = _text_or_empty(frame, "agency")
+    agency = text_or_empty(frame, "agency")
     if str(column).strip().lower() != "gauge":
         ids = np.array([f"{a}:{i}" if a else i for a, i in zip(agency, ids)], dtype=object)
-    _check_unique(ids)
+    check_unique(ids)
 
-    lat, lon, problem = _positions(frame)
+    lat, lon, problem = positions(frame)
     area, note = _areas(frame)
-    name = _text_or_empty(frame, "name")
+    name = text_or_empty(frame, "name")
     return Gauges(frame, ids, agency, name, lat, lon, area, problem, note)
 
 
@@ -91,7 +91,7 @@ def to_pandas(table) -> pd.DataFrame:
     if isinstance(table, (str, os.PathLike)):
         header = pd.read_csv(table, nrows=0)
         # As numbers, ids such as 05114000 would lose their zeros.
-        ids = {c: str for c in header if str(c).strip().lower() in NAMES["id"]}
+        ids = {c: str for c in header if str(c).strip().lower() in (*NAMES["id"], "site")}
         return pd.read_csv(table, dtype=ids)
     if type(table).__module__.partition(".")[0] == "polars" and hasattr(table, "to_dict"):
         # Its own to_pandas() needs pyarrow, which many people don't have.
@@ -123,7 +123,8 @@ def text(values: pd.Series) -> np.ndarray:
     return out
 
 
-def _text_or_empty(frame: pd.DataFrame, role: str) -> np.ndarray:
+def text_or_empty(frame: pd.DataFrame, role: str) -> np.ndarray:
+    """The user's column for a role in NAMES as text, or "" everywhere without one."""
     column = find(frame, role)
     if column is None:
         return np.full(len(frame), "", dtype=object)
@@ -157,7 +158,8 @@ def _check_names(frame: pd.DataFrame) -> None:
 _ROLES = {"id": "id of each gauge", "lat": "latitude", "lon": "longitude"}
 
 
-def _check_unique(ids: np.ndarray) -> None:
+def check_unique(ids: np.ndarray) -> None:
+    """Stop when an id appears more than once."""
     ids = pd.Series(ids, dtype=object)
     twice = ids[ids.duplicated()].unique()
     if len(twice):
@@ -168,7 +170,8 @@ def _check_unique(ids: np.ndarray) -> None:
         )
 
 
-def _positions(frame: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def positions(frame: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Latitude, longitude, and what is wrong with them, row by row."""
     problem = np.full(len(frame), "", dtype=object)
     columns = [find(frame, "lat"), find(frame, "lon")]
     if None in columns:
