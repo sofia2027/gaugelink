@@ -26,7 +26,7 @@ or with your own.
 
 **Never used Python? [Open the notebook in Google Colab](https://colab.research.google.com/github/sofia2027/gaugelink/blob/main/notebooks/gaugelink.ipynb)** and click ▶ on
 each box, from top to bottom. It follows the Rhine from Switzerland to the sea, and then does
-the same with your own gauges. A Google account is all you need.
+the same in a country that you choose, or with your own gauges. A Google account is all you need.
 
 ## Try it
 
@@ -79,9 +79,22 @@ placed.to_csv("placed.csv", index=False)
 gl.upstream("placed.csv", "ch_foen:2473")
 ```
 
-## Your own gauges
+## Where to get the gauges
 
-Give `place()` a CSV file or a table (pandas, GeoPandas or Polars) with one row per gauge:
+**From RivRetrieve.** It lists more than 105,000 gauges in 33 countries, and its lists work as
+they are. It needs Python 3.13.
+
+```python
+import rivretrieve as rr
+
+gauges = rr.metadata(rr.find(provider="ch_foen"))
+placed = gl.place(gauges)
+```
+
+`rr.providers()["provider_id"].to_list()` gives the names of all its lists.
+
+**From your own work.** Give `place()` a CSV file or a table (pandas, GeoPandas or Polars) with
+one row per gauge:
 
 | column | can also be called | |
 |---|---|---|
@@ -90,15 +103,6 @@ Give `place()` a CSV file or a table (pandas, GeoPandas or Polars) with one row 
 | `drainage_area_km2` | `area_km2` | helps a lot to choose the right river |
 | `agency` | `provider_id` | needed to find gauges that two agencies publish |
 | `station_name` | `name` | helps to find those |
-
-RivRetrieve's list works as it is. It needs Python 3.13.
-
-```python
-import rivretrieve as rr
-
-gauges = rr.metadata(rr.find(provider="ch_foen"))
-placed = gl.place(gauges)
-```
 
 ## What `place()` adds
 
