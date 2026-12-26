@@ -6,9 +6,9 @@ from 43 lists.
 
 | `sure` | right size | neighbours connected | share of all gauges |
 |---|---|---|---|
-| high | 90.0% of 25,067 | 99.5% of 8,466 | 52.7% |
-| middle | 81.7% of 16,495 | 90.9% of 5,914 | 25.4% |
-| low | 63.5% of 6,737 | 76.9% of 4,434 | 13.9% |
+| high | 90.1% of 24,428 | 99.5% of 8,384 | 52.3% |
+| middle | 81.8% of 17,129 | 91.0% of 5,991 | 25.7% |
+| low | 63.4% of 6,742 | 76.9% of 4,439 | 13.9% |
 | none | | | 8.1% |
 
 **Right size.** For about half of the gauges, the agency publishes how much land drains to

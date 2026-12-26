@@ -121,9 +121,9 @@ Every gauge gets a label. Tested on the 105,327 gauges in RivRetrieve's list:
 
 | `sure` | on a river of the right size | connected to its neighbour | share of all gauges |
 |---|---|---|---|
-| high | 90% | 99% | 53% |
-| middle | 82% | 91% | 25% |
-| low | 64% | 77% | 14% |
+| high | 90% | 99% | 52% |
+| middle | 82% | 91% | 26% |
+| low | 63% | 77% | 14% |
 
 The other 8% get no river. "Right size" is the hard case: for that test, the drained areas that
 agencies publish were hidden. Normally gaugelink uses them to choose the river.

@@ -198,6 +198,24 @@ def test_a_very_small_stream_by_position_is_not_sure(rivers):
     assert one(rivers, -5, 60.02).sure == "low"
 
 
+@pytest.mark.parametrize(
+    ("x", "drains", "sure"), [(29.5, 15, "middle"), (20.8, 99, "middle"), (20.6, 101, "high")]
+)
+def test_by_position_the_size_at_the_exact_spot_counts(rivers, x, drains, sure):
+    # 300 km2 drain to the lower end of this piece, but only a small part of that to its top.
+    out = one(rivers, x, 100)
+    assert (round(out.drains), out.sure) == (drains, sure)
+    assert (f"only {drains} km²" in out.why) == (sure != "high")
+
+
+@pytest.mark.parametrize(("x", "sure"), [(44, "low"), (26, "middle")])
+def test_a_spot_that_drains_less_than_10_km2_is_never_more_than_low(rivers, x, sure):
+    # This piece gets 6 km2 from above and drains 14 km2 at its lower end.
+    rivers.loc[rivers.HYRIV_ID == 20_000_102, ["UPLAND_SKM", "CATCH_SKM"]] = 14.0, 8.0
+    out = one(rivers, x, 0)
+    assert (out.drains < 10, out.sure) == (sure == "low", sure)
+
+
 # What comes back
 
 

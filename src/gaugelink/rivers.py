@@ -205,11 +205,11 @@ def _judge_by_position(gauge) -> tuple[str, str]:
         )
     if gauge.larger_km <= REACH_KM:
         why += f"; a river {gauge.larger_by:.0f} times larger is {_distance(gauge.larger_km)} away"
-    if gauge.upland < 100:
+    if gauge.drains < 100:
         why += f"; it drains only {_size(gauge.drains)} on the map"
-    if gauge.km <= 0.25 and gauge.larger_km > REACH_KM and gauge.upland >= 100:
+    if gauge.km <= 0.25 and gauge.larger_km > REACH_KM and gauge.drains >= 100:
         return "high", why
-    if gauge.km <= 0.5 and gauge.larger_km > 1 and gauge.upland >= 10:
+    if gauge.km <= 0.5 and gauge.larger_km > 1 and gauge.drains >= 10:
         return "middle", why
     return "low", why
 

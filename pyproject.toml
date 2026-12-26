@@ -36,7 +36,7 @@ Documentation = "https://github.com/sofia2027/gaugelink#readme"
 Issues = "https://github.com/sofia2027/gaugelink/issues"
 
 [tool.hatch.build.targets.sdist]
-exclude = ["/docs", "/notebooks"]
+include = ["/src", "/tests", "/benchmarks", "/examples", "/CHANGELOG.md"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/gaugelink"]
