@@ -81,8 +81,11 @@ def number(rivers) -> Network:
 
 
 def near(rivers, lat: np.ndarray, lon: np.ndarray) -> pd.DataFrame:
-    """All pieces within reach of each gauge: ``row`` of the gauge, row of the ``piece``,
-    ``km`` between them, and how far ``along`` the piece (0 is its upper end, 1 its lower)."""
+    """All pieces within reach of each gauge.
+
+    ``row`` of the gauge, row of the ``piece``, ``km`` between them, how far ``along`` the
+    piece (0 is its upper end, 1 its lower), and ``lat``, ``lon`` of that point on the river.
+    """
     lines = rivers.geometry.to_numpy()
     narrow = np.maximum(np.cos(np.radians(lat)), 0.01)  # degrees of longitude shrink northwards
     high = REACH_KM / KM_PER_DEGREE
@@ -92,16 +95,21 @@ def near(rivers, lat: np.ndarray, lon: np.ndarray) -> pd.DataFrame:
 
     # Redraw each piece in km, with its gauge at (0, 0).
     xy, line = shapely.get_coordinates(lines[piece], return_index=True)
-    x = (xy[:, 0] - lon[row][line]) * narrow[row][line] * KM_PER_DEGREE
+    x_scale = KM_PER_DEGREE * narrow[row]
+    x = (xy[:, 0] - lon[row][line]) * x_scale[line]
     y = (xy[:, 1] - lat[row][line]) * KM_PER_DEGREE
     drawn = shapely.linestrings(np.column_stack([x, y]), indices=line)
     gauge = shapely.points(0, 0)
+    along = shapely.line_locate_point(drawn, gauge, normalized=True)
+    point = shapely.line_interpolate_point(drawn, along, normalized=True)
     found = pd.DataFrame(
         {
             "row": row,
             "piece": piece,
             "km": shapely.distance(drawn, gauge),
-            "along": shapely.line_locate_point(drawn, gauge, normalized=True),
+            "along": along,
+            "lat": lat[row] + shapely.get_y(point) / KM_PER_DEGREE,
+            "lon": lon[row] + shapely.get_x(point) / x_scale,
         }
     )
     return found[found.km <= REACH_KM].reset_index(drop=True)
@@ -113,8 +121,8 @@ def choose(found, rivers, km_below, area, borrowed) -> pd.DataFrame:
     ``area`` is the published drainage area of each gauge, or missing. ``borrowed``
     tells whether it was published for the gauge's twin.
 
-    One row per gauge: ``piece`` (-1 for none), ``km``, ``along``, ``km_to_end`` of the
-    river, ``drains`` (km2 at that spot, on the map), ``sure`` and ``why``.
+    One row per gauge: ``piece`` (-1 for none), ``km``, ``lat``, ``lon``, ``km_to_end`` of
+    the river, ``drains`` (km2 at that spot, on the map), ``sure`` and ``why``.
     """
     upland = rivers.UPLAND_SKM.to_numpy(float)
     catch = rivers.CATCH_SKM.to_numpy(float)
@@ -151,7 +159,7 @@ def choose(found, rivers, km_below, area, borrowed) -> pd.DataFrame:
     out["sure"] = pd.Series([a[0] for a in answers], index=out.index, dtype=object)
     out["why"] = pd.Series([a[1] for a in answers], index=out.index, dtype=object)
     out["piece"] = piece.where(out.sure != "none", -1)
-    return out[["piece", "km", "along", "km_to_end", "drains", "sure", "why"]]
+    return out[["piece", "km", "lat", "lon", "km_to_end", "drains", "sure", "why"]]
 
 
 def _judge(gauge) -> tuple[str, str]:
@@ -164,9 +172,10 @@ def _judge(gauge) -> tuple[str, str]:
 
 
 def _judge_by_area(gauge) -> tuple[str, str]:
-    whose = "its twin's area" if gauge.borrowed else "the published area"
     if gauge.off > FITS_ROUGHLY:
-        return "none", f"{whose} ({_size(gauge.area)}) fits no river here"
+        whose = "its twin's" if gauge.borrowed else "the published"
+        return "none", f"no river here drains {whose} {_size(gauge.area)}"
+    whose = "its twin's area" if gauge.borrowed else "published area"
     if gauge.off <= FITS:
         why = f"{whose} fits, {_distance(gauge.km)} from the river"
     else:
@@ -190,10 +199,7 @@ def _judge_by_position(gauge) -> tuple[str, str]:
             f"{why}, at its end on the map, so the gauge may measure the sea or a larger river"
         )
     if gauge.larger_km <= REACH_KM:
-        why += (
-            f"; a larger river, {gauge.larger_by:.0f} times its size, "
-            f"is {_distance(gauge.larger_km)} away"
-        )
+        why += f"; a river {gauge.larger_by:.0f} times larger is {_distance(gauge.larger_km)} away"
     if gauge.upland < 100:
         why += f"; it drains only {_size(gauge.upland)} on the map"
     if gauge.km <= 0.25 and gauge.larger_km > REACH_KM and gauge.upland >= 100:

@@ -131,6 +131,9 @@ def _text_or_empty(frame: pd.DataFrame, role: str) -> np.ndarray:
 
 
 def _check_names(frame: pd.DataFrame) -> None:
+    twice = frame.columns[frame.columns.duplicated()]
+    if len(twice):
+        raise ValueError(f"This table has two columns called {twice[0]!r}. Please rename one.")
     taken = [c for c in NEW if c in frame and c != "gauge"]
     if "geometry" in frame and not isinstance(frame, gpd.GeoDataFrame):
         taken.append("geometry")

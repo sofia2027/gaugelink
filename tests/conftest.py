@@ -52,3 +52,33 @@ def make_rivers(first_id=20_000_000, east=0):
 @pytest.fixture
 def rivers():
     return make_rivers()
+
+
+#: Land around the river, and a strip of another region 8 km further east.
+LAND = {"europe": (-10, -60, 100, 110), "siberia": (108, -60, 200, 110)}
+
+
+@pytest.fixture
+def maps(monkeypatch):
+    """Made-up maps in place of the downloads. Gives the list of river maps that were read.
+
+    "asia" is the same river as "europe", moved 40 degrees east.
+    """
+
+    def rivers(region, **options):
+        read.append(region)
+        blocks = {"europe": (20_000_000, 0), "asia": (40_000_000, 40)}
+        return make_rivers(*blocks[region])
+
+    def basins(region, level, **options):
+        assert level == 1
+        west, south, east, north = LAND.get(region, LAND["europe"])
+        move = 0 if region in LAND else 40 if region == "asia" else 100
+        lat, lon = at(west, south), at(east, north)
+        land = box(lat[1] + move, lat[0], lon[1] + move, lon[0])
+        return gpd.GeoDataFrame({"HYBAS_ID": [1]}, geometry=[land], crs="EPSG:4326")
+
+    read = []
+    monkeypatch.setattr(pyhydrosheds, "rivers", rivers)
+    monkeypatch.setattr(pyhydrosheds, "basins", basins)
+    return read

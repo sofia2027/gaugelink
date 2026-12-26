@@ -76,6 +76,19 @@ def test_distance_to_the_line_and_place_along_it(rivers):
     assert found.along[0] == pytest.approx(1 / 3, abs=0.001)  # 10 of 30 km from the upper end
 
 
+def test_the_point_on_the_river(rivers):
+    lat, lon = at(40, 0.04)
+    found = rv.near(rivers, np.array([lat]), np.array([lon]))
+    assert (found.lat[0], found.lon[0]) == pytest.approx(at(40, 0), abs=1e-6)
+
+
+def test_the_point_on_a_river_with_a_bend_in_the_far_north():
+    line = LineString([(10, 70), (10.2, 70), (10.2, 70.2)])
+    river = gpd.GeoDataFrame(geometry=[line], crs="EPSG:4326")
+    found = rv.near(river, np.array([70.1]), np.array([10.21]))
+    assert (found.lat[0], found.lon[0]) == pytest.approx((70.1, 10.2), abs=1e-6)
+
+
 def test_only_rivers_within_5_km_are_found(rivers):
     lat, lon = map(np.array, zip(at(40, 4.9), at(40, 5.1)))
     assert list(rv.near(rivers, lat, lon).row) == [0]
@@ -167,7 +180,7 @@ def test_the_larger_river_wins_when_both_are_near(rivers):
 def test_a_larger_river_near_by_makes_it_less_sure(rivers, y, sure):
     out = one(rivers, 20.02, y)
     assert (out.river, out.sure) == (103, sure)
-    assert ("larger river" in out.why) == (sure != "high")
+    assert ("times larger" in out.why) == (sure != "high")
 
 
 @pytest.mark.parametrize(("x", "sure"), [(1.9, "low"), (2.1, "high")])

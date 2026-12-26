@@ -126,6 +126,12 @@ def test_an_own_column_with_a_name_place_needs_is_an_error(column):
         tables.read(gauges(**{column: "mine"}))
 
 
+def test_two_columns_with_one_name_are_explained():
+    table = pd.concat([gauges(), gauges()[["latitude"]]], axis=1)
+    with pytest.raises(ValueError, match="two columns called 'latitude'"):
+        tables.read(table)
+
+
 def test_a_table_that_was_placed_before_loses_its_old_results():
     old = gauges(gauge=["x:1", "x:2"], sure="high", branch_first=1.0, geometry="POINT (1 2)")
     read = tables.read(old)
