@@ -89,10 +89,13 @@ def to_pandas(table) -> pd.DataFrame:
     if isinstance(table, pd.DataFrame):
         return table.copy()
     if isinstance(table, (str, os.PathLike)):
-        header = pd.read_csv(table, nrows=0)
-        # As numbers, ids such as 05114000 would lose their zeros.
-        ids = {c: str for c in header if str(c).strip().lower() in (*NAMES["id"], "site")}
-        return pd.read_csv(table, dtype=ids)
+        try:
+            return _read_csv(table)
+        except UnicodeDecodeError:
+            raise ValueError(
+                f"Can't read the letters in {os.fspath(table)}. Save the file as UTF-8. In Excel, "
+                "that is the file type 'CSV UTF-8'."
+            ) from None
     if type(table).__module__.partition(".")[0] == "polars" and hasattr(table, "to_dict"):
         # Its own to_pandas() needs pyarrow, which many people don't have.
         return pd.DataFrame(table.to_dict(as_series=False))
@@ -100,6 +103,18 @@ def to_pandas(table) -> pd.DataFrame:
         "Give a table (pandas, GeoPandas or Polars) or the path of a CSV file, "
         f"not {type(table).__name__}."
     )
+
+
+def _read_csv(path) -> pd.DataFrame:
+    style = {}
+    header = pd.read_csv(path, nrows=0)
+    if len(header.columns) == 1 and ";" in header.columns[0]:
+        # Excel writes CSV files like this where a comma is the decimal sign.
+        style = {"sep": ";", "decimal": ","}
+        header = pd.read_csv(path, nrows=0, **style)
+    # As numbers, ids such as 05114000 would lose their zeros.
+    ids = {c: str for c in header if c.strip().lower() in (*NAMES["id"], "site")}
+    return pd.read_csv(path, dtype=ids, **style)
 
 
 def find(frame: pd.DataFrame, role: str):

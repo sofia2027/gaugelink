@@ -188,3 +188,25 @@ def test_the_table_you_give_is_not_changed():
 def test_something_that_is_no_table_is_explained():
     with pytest.raises(TypeError, match="table"):
         tables.read([1, 2, 3])
+
+
+@pytest.mark.parametrize("latitude", ["47,383163", "47.383163"])
+def test_a_csv_with_semicolons_as_excel_saves_it_in_much_of_europe(tmp_path, latitude):
+    path = tmp_path / "gauges.csv"
+    path.write_text(f"station_id;latitude;longitude;area_km2\n0247;{latitude};9,64124;6299,5\n")
+    gauges = tables.read(path)
+    assert list(gauges.ids) == ["0247"]
+    assert (gauges.lat[0], gauges.lon[0], gauges.area[0]) == (47.383163, 9.64124, 6299.5)
+
+
+def test_a_csv_that_excel_saved_as_utf8(tmp_path):
+    path = tmp_path / "gauges.csv"
+    path.write_text("station_id,station_name,lat,lon\n1,Köln,50.9,6.9\n", encoding="utf-8-sig")
+    assert list(tables.read(path).name) == ["Köln"]
+
+
+def test_a_csv_in_another_encoding_says_how_to_save_it(tmp_path):
+    path = tmp_path / "gauges.csv"
+    path.write_text("station_id;station_name;lat;lon\n1;Köln;50,9;6,9\n", encoding="cp1252")
+    with pytest.raises(ValueError, match="CSV UTF-8"):
+        tables.read(path)
