@@ -1,4 +1,5 @@
 from datetime import date
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -25,6 +26,22 @@ def moved(record, days):
 def only(result):
     assert len(result) == 1
     return result.iloc[0]
+
+
+# The example in the guide
+
+
+def test_the_souris_river():
+    """The same values, but one day apart from 2017 to 2019."""
+    file = Path(__file__).parents[1] / "examples" / "souris.csv"
+    flows = pd.read_csv(file, index_col="date", parse_dates=True)
+    found = gl.compare(flows.usa, flows.canada)
+    late = "b is 1 day late"
+    assert list(found.year) == [2016, 2017, 2018, 2019, 2020]
+    assert list(found.days) == [366, 365, 365, 365, 336]
+    assert list(found.agree) == [0.918, 0.403, 0.367, 0.392, 1]
+    assert list(found.agree_shifted) == [0.263, 1, 1, 0.997, 0.407]
+    assert list(found.verdict) == ["same", late, late, late, "same"]
 
 
 # The verdicts

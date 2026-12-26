@@ -133,27 +133,32 @@ agencies publish were hidden. Normally gaugelink uses them to choose the river.
 ## Do two records agree?
 
 When two agencies publish the same gauge, their numbers should match. `compare()` checks that
-per year, and also tries moving one record by one to three days. This example is made up: a
-record and a copy that runs a day late in 2021.
+per year, and also tries moving one record by one to three days. This is the Souris River near
+Sherwood, where it flows from Canada into the USA. Both countries publish this gauge:
 
 ```python
-import numpy as np
 import pandas as pd
 
-days = pd.date_range("2020-01-01", "2021-12-31")
-flow = pd.Series(np.random.default_rng(1).lognormal(3, 1, len(days)).round(1), index=days)
-copy = flow.where(days.year == 2020, flow.shift(1))
+souris = "https://raw.githubusercontent.com/sofia2027/gaugelink/main/examples/souris.csv"
+flow = pd.read_csv(souris, index_col="date", parse_dates=True)
 
-gl.compare(flow, copy)
+gl.compare(flow.usa, flow.canada)
 ```
 
 | year | days | agree | agree_shifted | shift | verdict |
 |---|---|---|---|---|---|
-| 2020 | 366 | 1.000 | 0.014 | 0 | same |
-| 2021 | 365 | 0.008 | 1.000 | 1 | b is 1 day late |
+| 2016 | 366 | 0.918 | 0.263 | 0 | same |
+| 2017 | 365 | 0.403 | 1.000 | 1 | b is 1 day late |
+| 2018 | 365 | 0.367 | 1.000 | 1 | b is 1 day late |
+| 2019 | 365 | 0.392 | 0.997 | 1 | b is 1 day late |
+| 2020 | 336 | 1.000 | 0.407 | 0 | same |
+
+From 2017 to 2019, the Canadian record (`b`) has the same values one day later. This looks like
+a small automatic slip in the dates.
 
 `agree` is the share of days on which both match, within 2%. `agree_shifted` is the same after
-moving one record. It takes the tables that `rr.fetch()` returns, too.
+moving one record. Days with almost no flow are left out. `compare()` takes the tables that
+`rr.fetch()` returns, too.
 
 ## Where it goes wrong
 
@@ -177,10 +182,12 @@ folder, and you can delete it to free the space.
 - **Rivers:** [HydroRIVERS](https://www.hydrosheds.org/products/hydrorivers) from HydroSHEDS,
   under its own [licence](https://data.hydrosheds.org/file/technical-documentation/HydroSHEDS_TechDoc_v1_4.pdf)
   (Appendix A). `gl.citation()` prints the text they ask for.
-- **Gauges in the example:** five agencies in Austria, France, Germany, the Netherlands and
+- **Gauges on the Rhine:** five agencies in Austria, France, Germany, the Netherlands and
   Switzerland, [listed here](https://github.com/sofia2027/gaugelink/tree/main/examples) with
   their terms.
-- **The list used for the example and the tests:** [RivRetrieve](https://doi.org/10.5281/zenodo.25577404)
+- **Flow of the Souris River:** U.S. Geological Survey, and Environment and Climate Change
+  Canada, [listed there too](https://github.com/sofia2027/gaugelink/tree/main/examples#souriscsv).
+- **The list used for the Rhine and the tests:** [RivRetrieve](https://doi.org/10.5281/zenodo.25577404)
   by Nicolas Lazaro and colleagues.
 - **Related work:** [Grey Nearing and colleagues](https://github.com/grey-nearing/geographical-bias-paper)
   merged 72 gauge archives into one list without doubles.
