@@ -185,10 +185,10 @@ def positions(frame: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
             points = points.to_crs(4326)
         lat, lon = points.y.to_numpy(float), points.x.to_numpy(float)
     else:
-        lat, lon = (_numbers(frame[c]) for c in columns)
-        for column, numbers in zip(columns, (lat, lon)):
+        lat, lon = (numbers(frame[c]) for c in columns)
+        for column, parsed in zip(columns, (lat, lon)):
             words = text(frame[column])
-            for i in np.flatnonzero(np.isnan(numbers) & (words != "")):
+            for i in np.flatnonzero(np.isnan(parsed) & (words != "")):
                 problem[i] = f"position {words[i]!r} isn't a number"
     missing = np.isnan(lat) | np.isnan(lon)
     problem[missing & (problem == "")] = "no position given"
@@ -202,7 +202,7 @@ def _areas(frame: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
     column = find(frame, "area")
     if column is None:
         return np.full(len(frame), np.nan), note
-    area, words = _numbers(frame[column]), text(frame[column])
+    area, words = numbers(frame[column]), text(frame[column])
     wrong = np.isnan(area) & (words != "")
     wrong |= (area < 0) | (area > LARGEST_AREA_KM2)
     for i in np.flatnonzero(area >= 8888):
@@ -218,5 +218,6 @@ def _is_filler(area: float) -> bool:
     return set(digits) in ({"8"}, {"9"})
 
 
-def _numbers(values: pd.Series) -> np.ndarray:
+def numbers(values: pd.Series) -> np.ndarray:
+    """Values as numbers. What is missing or no number becomes missing."""
     return pd.to_numeric(values, errors="coerce").to_numpy(dtype=float, na_value=np.nan)
