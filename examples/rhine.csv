@@ -1,0 +1,1194 @@
+provider_id,station_id,station_name,water_body_name,latitude,longitude,drainage_area_km2
+at_ehyd,200014,Bangs,Rhein,47.273747,9.534837,4654.41
+at_ehyd,200022,Gaschurn (VIW),Ill,46.990773,10.022412,145.37
+at_ehyd,200030,Gargellen,Suggadinbach,46.970662,9.91869,39.93
+at_ehyd,200048,,Litz,47.080303,9.913673,101.37
+at_ehyd,200055,Vandans (VIW),Ill,47.097356,9.867265,510.88
+at_ehyd,200105,Garsella,Lutz,47.226657,9.875897,95.66
+at_ehyd,200121,Frastanz,Ill,47.227458,9.612952,1268.06
+at_ehyd,200147,Gisingen,Ill,47.260358,9.578875,1278.17
+at_ehyd,200154,Laterns,Frutz,47.256932,9.728853,33.27
+at_ehyd,200162,Meiningen (Güfel),Ehbach,47.305656,9.579263,41.33
+at_ehyd,200196,Lustenau (Höchster Brücke),Rhein,47.451646,9.66266,6301.12
+at_ehyd,200204,Enz,Dornbirnerach,47.397156,9.761619,53.1
+at_ehyd,200212,Hoher Steg,Dornbirnerach,47.447875,9.70006,113.85
+at_ehyd,200220,Lustenau (Hofsteig),Rheintalbinnenkanal,47.434533,9.696244,78.51
+at_ehyd,200246,Hopfreben,Bregenzerach,47.285432,10.047548,40.87
+at_ehyd,200253,Au,Bregenzerach,47.327635,9.973389,147.07
+at_ehyd,200261,Mellau,Bregenzerach,47.354663,9.881125,227.36
+at_ehyd,200287,Schönenbach (Hengstig),Subersach,47.385893,10.040828,30.94
+at_ehyd,200295,Lingenau,Subersach,47.447445,9.932646,109.58
+at_ehyd,200303,Krumbach-Zwing,Weißach,47.502169,9.917945,200.15
+at_ehyd,200311,Thal (Martinsbrücke),Rotach,47.528274,9.874433,85.83
+at_ehyd,200329,Kennelbach,Bregenzerach,47.476204,9.775112,823.85
+at_ehyd,200345,Lochau,Ruggbach,47.536174,9.745718,6.79
+at_ehyd,200352,Unterhochsteg,Leiblach,47.537105,9.736157,102.42
+at_ehyd,200394,Unterhochsteg (Summenpegel),Leiblach mit Werkskanal,47.53357,9.728397,102.42
+at_ehyd,200410,Lauterach,Dornbirnerach,47.462739,9.681776,197.53
+at_ehyd,200428,Schwarzach,Schwarzach,47.447476,9.758936,17.54
+at_ehyd,200451,Hittisau (VKW),Bolgenach,47.462743,9.96383,80.42
+at_ehyd,200493,Reuthe,Bizauerbach,47.370766,9.895779,14.25
+at_ehyd,200501,Amerlügen,Samina,47.205977,9.614207,68.91
+at_ehyd,200527,Brederis,Ehbach,47.283681,9.59413,24.91
+at_ehyd,200550,Bersbuch,Bregenzerach,47.403472,9.875525,295.7
+at_ehyd,200568,Reuthe (Wehr),Bregenzerach,47.38708,9.881336,276.2
+at_ehyd,200576,Hohenems,Emsbach,47.372428,9.679068,7.42
+at_ehyd,200584,Kälberweide,Leckenbach,47.471974,10.022159,14.13
+at_ehyd,200592,Klösterle (ÖBB),Alfenz,47.128993,10.061839,66.47
+at_ehyd,200642,Sulz,Frutz,47.290498,9.628195,85.5
+at_ehyd,231662,Lorüns-Äule,Ill,47.132823,9.847762,534.59
+at_ehyd,231670,Nenzing,Ill,47.177398,9.737042,846.07
+at_ehyd,231688,Beschling,Ill,47.200304,9.678847,1135.78
+at_ehyd,231795,Bozenau,Bregenzerach,47.475688,9.846252,
+ch_foen,0058,"Unterseen, Gurben",Aare,46.681127,7.846043,
+ch_foen,0060,Champ du Moulin,Areuse,46.950015,6.753195,
+ch_foen,0070,Emmenmatt,Emme,46.954443,7.748796,
+ch_foen,0155,"Wiler, Limpachmündung",Emme,47.160076,7.54703,
+ch_foen,0185,Chur,Plessur,46.860286,9.509737,
+ch_foen,0201,"Klosters, Monbiel",Landquart,46.859,9.918048,
+ch_foen,0241,Baar,Lorze,47.198417,8.537967,
+ch_foen,0257,Engelberg,Engelberger Aa,46.816738,8.395857,
+ch_foen,0286,"Andermatt, Stäubenfall",Unteralpreuss,46.601017,8.658567,
+ch_foen,0308,"Goldach, Bleiche",Goldach,47.487214,9.47147,
+ch_foen,0352,"Linthal, Ausgleichsbecken KLL",Linth,46.916361,8.991536,
+ch_foen,0427,Weisstannen,Seez,46.992025,9.343564,
+ch_foen,0488,Latterbach,Simme,46.661708,7.578179,
+ch_foen,0491,"Bürglen, Galgenwäldli",Schächen,46.870896,8.651699,
+ch_foen,2001,"Basel, Schifflände",Rhein,47.559872,7.588364,
+ch_foen,2003,"La Neuveville, Port",Lac de Bienne,47.061831,7.093752,
+ch_foen,2004,Murten,Murtensee,46.930776,7.116958,713.0
+ch_foen,2005,Büren,Aare,47.140318,7.372189,
+ch_foen,2007,Le Pont,Lac de Joux,46.665325,6.324086,209.0
+ch_foen,2012,Rorschach,Bodensee (Obersee),47.479606,9.489626,
+ch_foen,2013,"Stein, Burg",Rhein,47.657268,8.859537,
+ch_foen,2014,Schmerikon,Zürichsee (Obersee),47.224803,8.940148,1583.0
+ch_foen,2015,"Luzern, Krummenfluh",Reuss,47.056746,8.2874,
+ch_foen,2016,Brugg,Aare,47.482478,8.194335,11681.0
+ch_foen,2017,Zug,Zugersee,47.167785,8.514334,250.0
+ch_foen,2018,Mellingen,Reuss,47.421003,8.271337,3386.0
+ch_foen,2019,Brienzwiler,Aare,46.745688,8.092187,555.0
+ch_foen,2023,Ringgenberg,Brienzersee,46.701358,7.898093,1137.0
+ch_foen,2025,Brunnen,Vierwaldstättersee,46.993544,8.603837,1007.0
+ch_foen,2029,"Brügg, Aegerten",Aare,47.122044,7.283365,8249.0
+ch_foen,2030,Thun,Aare,46.764561,7.61189,2459.0
+ch_foen,2031,Unterägeri,Ägerisee,47.138016,8.591662,48.0
+ch_foen,2032,Romanshorn,Bodensee (Obersee),47.564421,9.380996,10965.0
+ch_foen,2033,Ilanz,Vorderrhein,46.775807,9.206365,774.0
+ch_foen,2034,"Payerne, Caserne d'aviation",Broye,46.835905,6.936214,416.0
+ch_foen,2035,Rüdlingen,Rhein,47.575375,8.577938,
+ch_foen,2036,"Bad Ragaz, ARA",Rhein,47.018832,9.505031,
+ch_foen,2040,Oberbüchel,Rhein,47.274385,9.534225,
+ch_foen,2041,"Oberriet, Blatten",Rhein,47.307044,9.570709,6144.0
+ch_foen,2042,Rheineck,Alter Rhein,47.469232,9.590202,
+ch_foen,2043,Berlingen,Bodensee (Untersee),47.675446,9.017672,11534.0
+ch_foen,2044,Andelfingen,Thur,47.596578,8.681848,1702.0
+ch_foen,2052,Diessenhofen,Rhein,47.690416,8.748392,
+ch_foen,2056,Seedorf,Reuss,46.884114,8.620545,833.0
+ch_foen,2058,"Unterseen, Gurben, nur Hauptstation",Aare,46.681037,7.846043,
+ch_foen,2060,"Champ du Moulin, nur Hauptstation",Areuse,46.949925,6.753196,
+ch_foen,2061,Champ du Moulin,Canal d'amenée,46.951322,6.746215,
+ch_foen,2063,Murgenthal,Aare,47.266508,7.830522,10059.0
+ch_foen,2069,Rapperswil,Zürichsee,47.224941,8.815292,
+ch_foen,2070,"Emmenmatt, nur Hauptstation",Emme,46.954497,7.748876,443.0
+ch_foen,2071,Emmenmatt,Ilfiskanal,46.953581,7.751511,0.0
+ch_foen,2077,Felsberg,Rhein,46.84395,9.482447,
+ch_foen,2081,Pfäffikon,Pfäffikersee,47.363377,8.781796,
+ch_foen,2082,Greifensee,Greifensee,47.364437,8.674845,
+ch_foen,2083,Schloss Grynau,Linth,47.216592,8.970682,
+ch_foen,2084,Ingenbohl,Muota,47.000707,8.599233,317.0
+ch_foen,2085,Hagneck,Aare,47.055591,7.184279,5112.0
+ch_foen,2087,Andermatt,Reuss,46.642336,8.589655,190.0
+ch_foen,2088,Sarnen,Sarnersee,46.887637,8.242443,268.0
+ch_foen,2091,"Rheinfelden, Messstation",Rhein,47.560756,7.799884,34524.0
+ch_foen,2092,"Seerüti, Ruostelkopf",Klönthalersee,47.03614,8.995992,
+ch_foen,2093,"Spiez, Kraftwerk BKW",Thunersee,46.696796,7.664651,2452.0
+ch_foen,2097,Meisterschwanden,Hallwilersee,47.295773,8.22049,139.0
+ch_foen,2099,"Zürich, Unterhard",Limmat,47.390586,8.52548,2174.0
+ch_foen,2100,"Orbe, Les Granges",Orbe,46.723081,6.537496,
+ch_foen,2102,Sarnen,Sarneraa,46.896325,8.245223,269.0
+ch_foen,2103,Laufenburg,Rhein,47.555261,8.048904,
+ch_foen,2104,"Weesen, Biäsche",Linth,47.131607,9.088586,1062.0
+ch_foen,2106,"Münchenstein, Hofmatt",Birs,47.518358,7.618797,887.0
+ch_foen,2108,"Basel, Hafen St.Johann",Rhein,47.575797,7.583159,
+ch_foen,2109,Gsteig,Lütschine,46.66413,7.871656,381.0
+ch_foen,2110,"Mühlau, Hünenberg",Reuss,47.223279,8.396124,2902.0
+ch_foen,2112,Appenzell,Sitter,47.331955,9.410576,74.0
+ch_foen,2113,"Felsenau, K.W. Klingnau (U.W.)",Aare,47.594549,8.224956,17687.0
+ch_foen,2116,Koblenz,Rhein,47.607899,8.233798,15950.0
+ch_foen,2119,Fribourg,Sarine,46.803834,7.169137,1271.0
+ch_foen,2120,"Baden, Aue",Limmat,47.467706,8.30881,
+ch_foen,2122,"Moutier, La Charrue",Birse,47.283959,7.382317,186.0
+ch_foen,2124,Augst,Rhein,47.537256,7.710222,
+ch_foen,2125,Frauenthal,Lorze,47.215371,8.424961,262.0
+ch_foen,2126,Wängi,Murg,47.496403,8.952902,80.0
+ch_foen,2128,Augst,Rhein,47.536363,7.707827,
+ch_foen,2130,Laufenburg,Rhein (Oberwasser),47.556422,8.050538,34050.0
+ch_foen,2132,Neftenbach,Töss,47.518653,8.653336,343.0
+ch_foen,2133,Büren,Engelberger Aa,46.939824,8.393321,
+ch_foen,2135,"Bern, Schönau",Aare,46.933056,7.448153,2941.0
+ch_foen,2136,"Andeer, Bad Pignieu",Hinterrhein,46.617114,9.430772,
+ch_foen,2137,Gelfingen,Baldeggersee,47.209918,8.266492,73.0
+ch_foen,2138,St. Margrethen,Rhein,47.448027,9.65772,
+ch_foen,2139,St. Margrethen,Rheintaler Binnenkanal,47.449809,9.655792,175.0
+ch_foen,2140,"Bern, Felsenau",Aare,46.968264,7.438238,
+ch_foen,2141,Tiefencastel,Albula,46.662524,9.574131,529.0
+ch_foen,2142,Winznau,Aare,47.36491,7.922682,
+ch_foen,2143,Rekingen,Rhein,47.57038,8.32963,14767.0
+ch_foen,2145,Wildegg,Aare,47.416379,8.160282,
+ch_foen,2146,Rheinsfelden,Rhein,47.576205,8.475075,
+ch_foen,2147,Rheinsfelden,Rhein,47.574254,8.471979,
+ch_foen,2149,"Neuchâtel, Port",Lac de Neuchâtel,46.991073,6.933562,
+ch_foen,2150,Felsenbach,Landquart,46.97468,9.61237,614.0
+ch_foen,2151,Oberwil,Simme,46.655045,7.439435,344.0
+ch_foen,2152,"Luzern, Geissmattbrücke",Reuss,47.053937,8.298544,2254.0
+ch_foen,2155,"Wiler, Limpachmündung, nur Hauptstation",Emme,47.160058,7.547135,924.0
+ch_foen,2156,Gerlafingen,Werkkanal,47.163865,7.554489,0.0
+ch_foen,2157,Gerlafingen,Strackbach,47.160485,7.560693,13.0
+ch_foen,2158,Bütschwil,Thur,47.358017,9.081521,
+ch_foen,2159,"Belp, Mülimatt",Gürbe,46.885212,7.501793,116.0
+ch_foen,2160,"Broc, Château d'en bas",Sarine,46.602802,7.093035,636.0
+ch_foen,2168,Sempach,Sempachersee,47.134358,8.18916,75.0
+ch_foen,2169,Bernhardzell,Sitter,47.484623,9.327104,
+ch_foen,2172,Lotzwil,Langete,47.189222,7.792774,
+ch_foen,2176,"Zürich, Sihlhölzli",Sihl,47.367742,8.526061,343.0
+ch_foen,2179,"Thörishaus, Sensematt",Sense,46.88846,7.351236,351.0
+ch_foen,2181,Halden,Thur,47.505838,9.211525,1085.0
+ch_foen,2185,"Chur, nur Hauptstation",Plessur,46.860286,9.509737,264.0
+ch_foen,2186,"Chur, Sand",Mühlbach,46.843077,9.54051,
+ch_foen,2190,Schmitter,Rhein,47.390653,9.646651,
+ch_foen,2191,"Eggiwil, Bächlern",Emme,46.850157,7.804773,
+ch_foen,2193,Malters,Kleine Emme,47.044544,8.2195,
+ch_foen,2197,Alp Sutglatschèr,Rein da Sumvitg,46.654594,8.987865,
+ch_foen,2198,Bad Ragaz,Tamina,47.002772,9.502439,
+ch_foen,2199,Basel,Wiese,47.577885,7.595565,442.0
+ch_foen,2200,Zweilütschinen,Weisse Lütschine,46.63124,7.899717,165.0
+ch_foen,2201,"Klosters, Monbiel, nur Hauptstation",Landquart,46.85891,9.918044,
+ch_foen,2202,Liestal,Ergolz,47.4881,7.7342,261.0
+ch_foen,2205,"Untersiggenthal, Stilli",Aare,47.515936,8.234746,17553.0
+ch_foen,2207,Luzern,Vierwaldstättersee,47.05491,8.319737,2243.0
+ch_foen,2208,"Ligerz, Klein Twann",Bielersee,47.091678,7.15309,8236.0
+ch_foen,2209,Zürich,Zürichsee,47.354582,8.550611,1825.0
+ch_foen,2211,Kreuzlingen,Bodensee (Obersee),47.652463,9.182375,
+ch_foen,2213,"Disentis, Fontanivas",Vorderrhein,46.69388,8.851827,
+ch_foen,2214,Disentis,Medelserrhein,46.69537,8.855005,
+ch_foen,2215,Laupen,Saane,46.909251,7.234578,1862.0
+ch_foen,2218,Rheinklingen,Rhein,47.676105,8.811565,
+ch_foen,2219,Oberried / Lenk,Simme,46.425931,7.474416,35.0
+ch_foen,2220,"Basel, St. Alban",Rhein,47.55509,7.599377,
+ch_foen,2223,Peiden-Bad,Glenner,46.717019,9.199755,
+ch_foen,2224,Hinterrhein,Hinterrhein,46.529699,9.204612,
+ch_foen,2226,Vals Platz,Valserrhein,46.618346,9.180086,
+ch_foen,2228,Hilterfingen,Thunersee,46.737015,7.655438,
+ch_foen,2232,Adelboden,Allenbach,46.485882,7.551852,29.0
+ch_foen,2233,"Kiental, Schwand",Gornernbach,46.547014,7.757419,
+ch_foen,2234,"Gasterntal, Staldi",Kander,46.449347,7.712987,
+ch_foen,2235,"Neuhausen, Rheinfallbecken",Rhein,47.679901,8.612949,
+ch_foen,2241,"Baar, nur Hauptstation",Lorze,47.198327,8.537965,
+ch_foen,2242,Baar,Mühlebach,47.197803,8.531554,
+ch_foen,2243,"Baden, Limmatpromenade",Limmat,47.475651,8.309537,2394.0
+ch_foen,2245,Räzliberg,Trübbach,46.416383,7.487026,
+ch_foen,2250,Olten,Aare,47.351486,7.906215,
+ch_foen,2251,"Plaffeien, Schwyberg",Rotenbach,46.686366,7.281594,2.0
+ch_foen,2252,"Plaffeien, Schwyberg",Schwändlibach,46.690313,7.286315,1.0
+ch_foen,2257,Engelberg,Engelberger Aa,46.816648,8.395855,
+ch_foen,2258,Engelberg,Erlenbach,46.8174,8.392003,
+ch_foen,2260,Engelberg,Grundwasser,46.818428,8.398115,
+ch_foen,2266,Kerzers,Bibere,46.967458,7.192649,
+ch_foen,2275,Isenthal,Chlitalbach,46.909415,8.56212,
+ch_foen,2276,Isenthal,Grosstalbach,46.910065,8.561018,44.0
+ch_foen,2280,Realp,Witenwasserenreuss,46.58754,8.494888,
+ch_foen,2281,Realp,Furkareuss,46.591071,8.497306,
+ch_foen,2282,"Wasen, Kurzeneialp",Sperbelgraben,47.015786,7.842727,1.0
+ch_foen,2283,"Wasen, Riedbad",Rappengraben,47.016347,7.890277,1.0
+ch_foen,2286,"Andermatt, Stäubenfall, Hauptentsander",Unteralpreuss,46.600927,8.658565,
+ch_foen,2287,"Andermatt, Stäubenfall, Nachentsander",Unteralpreuss,46.60093,8.658304,
+ch_foen,2288,"Neuhausen, Flurlingerbrücke",Rhein,47.682442,8.625791,11930.0
+ch_foen,2289,"Basel, Rheinhalle",Rhein,47.559679,7.616518,35878.0
+ch_foen,2290,St-Sulpice,Areuse,46.91041,6.559148,104.0
+ch_foen,2291,Noiraigue,Noiraigue,46.955873,6.72553,
+ch_foen,2297,Frauenfeld,Murg,47.568775,8.894384,
+ch_foen,2298,Seewis,Taschinasbach,47.0194,9.652946,
+ch_foen,2299,"Erstfeld, Bodenberg",Alpbach,46.811367,8.598914,
+ch_foen,2300,"Euthal, Rüti",Minster,47.080553,8.813782,59.0
+ch_foen,2301,Euthal,Eubach,47.097615,8.817817,
+ch_foen,2302,Gross,Grossbach,47.11214,8.776352,
+ch_foen,2303,"Jonschwil, Mühlau",Thur,47.413687,9.077579,493.0
+ch_foen,2305,"Herisau, Zellersmühle",Glatt,47.398091,9.257135,17.0
+ch_foen,2306,Stein,Sitter,47.360834,9.362175,
+ch_foen,2307,Sonceboz,Suze,47.19673,7.172362,127.0
+ch_foen,2308,"Goldach, Bleiche, nur Hauptstation",Goldach,47.486697,9.470707,50.0
+ch_foen,2309,"Horn, Farbmühle",Mühlebach,47.489379,9.467571,
+ch_foen,2310,"Steinach, Mattenhof",Steinach,47.496947,9.439583,
+ch_foen,2312,"Salmsach, Hungerbühl",Aach,47.55045,9.357191,47.0
+ch_foen,2313,"Hundwil, Äschentobel",Urnäsch,47.339151,9.293494,
+ch_foen,2323,Trun,Ferrerabach,46.756722,8.980523,
+ch_foen,2324,"Realp, Wasserfassung Lochberg",Lochbachableitung,46.607673,8.492018,
+ch_foen,2325,"Göscheneralp, Stollenmündung",Zuleitung Urserental,46.642132,8.486811,
+ch_foen,2326,Wasserfassung Val Madris,Stollen Val Madris-Valle di Lei,46.41778,9.497225,
+ch_foen,2327,"Davos, Kriegsmatte",Dischmabach,46.775459,9.877315,43.0
+ch_foen,2328,Amden,Beerenbach,47.142476,9.178284,
+ch_foen,2330,Campsut,Averserrhein,46.487997,9.475791,
+ch_foen,2331,"Stein, Iltishag",Thur,47.1912,9.233587,
+ch_foen,2332,Wiggen,Älplerreuss,46.656653,8.530863,
+ch_foen,2335,La Sarraz,Augine,46.663073,6.514586,
+ch_foen,2337,"Klosters, Zentrale BK",Betriebswasser Zentrale Klosters,46.861279,9.895848,
+ch_foen,2338,"Schindellegi, Geissboden",Sihl,47.168645,8.736278,
+ch_foen,2339,Trittwald,Mönchalpbachableitung,46.839057,9.882898,
+ch_foen,2340,"Lenk, Iffigenfall",Iffigenbach,46.410815,7.444494,
+ch_foen,2343,"Huttwil, Häberenbad",Langete,47.122571,7.828456,60.0
+ch_foen,2348,"Davos, Ober Laret",Stützbachableitung,46.840813,9.851108,
+ch_foen,2352,"Linthal, Ausgleichsbecken KLL, nur Hauptstation",Linth,46.916361,8.991563,147.0
+ch_foen,2353,"Linthal, Wasserrückgabe KLL",Betriebswasser KLL,46.917193,8.992571,0.0
+ch_foen,2354,"Einsiedeln, Egg",Sihl,47.155201,8.778945,
+ch_foen,2355,"Davos, Frauenkirch",Landwasser,46.757845,9.789919,184.0
+ch_foen,2357,"Gams, Gigenlochsteg",Simmi,47.195198,9.412448,
+ch_foen,2358,"Kaltbrunn, Steinenbrugg",Steinenbach,47.207525,9.038676,
+ch_foen,2362,Bürglen,Schächen,46.877452,8.686221,
+ch_foen,2369,"Yvonand, La Mauguettaz",Menthue,46.776753,6.724343,105.0
+ch_foen,2371,"Le Chenit, Frontière",Orbe,46.550831,6.153414,46.0
+ch_foen,2372,"Mollis, Linthbrücke",Linth,47.101093,9.071993,600.0
+ch_foen,2374,"Mogelsberg, Aachsäge",Necker,47.364235,9.121343,88.0
+ch_foen,2375,"Gross, Säge",Grossbach,47.107402,8.766022,
+ch_foen,2377,"Grüsch, Wasserfassung Lietha",Taschinasbach,46.987582,9.646373,
+ch_foen,2378,"Orbe, Le Chalet",Orbe,46.727691,6.523329,343.0
+ch_foen,2385,"Oberriet, Blatten",Rheintaler Binnenkanal,47.307701,9.567283,
+ch_foen,2386,Frauenfeld,Murg,47.568685,8.894382,213.0
+ch_foen,2387,Fürstenau,Hinterrhein,46.714995,9.447431,1577.0
+ch_foen,2390,Lienz,Rheintaler Binnenkanal,47.275175,9.525398,
+ch_foen,2391,Schaffhausen,Rhein,47.695006,8.639928,
+ch_foen,2392,Rheinau,Rhein (Oberwasser),47.639142,8.601879,11950.0
+ch_foen,2393,Albbruck-Dogern,Rhein,47.585368,8.133066,
+ch_foen,2394,Säckingen,Rhein,47.558497,7.956797,
+ch_foen,2395,Ryburg-Schwörstadt,Rhein,47.586233,7.833703,
+ch_foen,2396,Birsfelden,Rhein,47.560581,7.626433,
+ch_foen,2397,Flumenthal,Aare,47.228117,7.591005,
+ch_foen,2398,Bannwil,Aare,47.230362,7.732567,
+ch_foen,2399,Aarau,Aare,47.394784,8.035609,
+ch_foen,2400,Auenstein,Aare,47.411803,8.113711,
+ch_foen,2405,"Dommartin, La Scie",Menthue,46.646037,6.707814,
+ch_foen,2409,"Eggiwil, Heidbüel",Emme,46.87127,7.804681,124.0
+ch_foen,2410,Ruggell,Liechtensteiner Binnenkanal,47.243438,9.522546,116.0
+ch_foen,2412,"Vuippens, Château",Sionge,46.65844,7.07845,43.0
+ch_foen,2413,"Klosters, Auelti",Landquart,46.858049,9.936897,
+ch_foen,2414,"Mosnang, Rietholz",Rietholzbach,47.376149,9.012087,3.0
+ch_foen,2415,Rheinsfelden,Glatt,47.573508,8.475899,417.0
+ch_foen,2416,"Hitzkirch, Richensee",Aabach,47.219945,8.249127,73.0
+ch_foen,2417,Oberkirch,Suhre,47.15724,8.115329,76.0
+ch_foen,2418,Tiefencastel,Julia,46.660295,9.575912,325.0
+ch_foen,2424,Village-Neuf,Rhin,47.61732,7.568041,
+ch_foen,2425,"Littau, Reussbühl",Kleine Emme,47.06671,8.284069,
+ch_foen,2426,Mels,Seez,47.046565,9.418217,106.0
+ch_foen,2427,Weisstannen,Seez,46.991935,9.343561,
+ch_foen,2428,"Vättis, Gigerwald",Seezableitung,46.914568,9.385465,
+ch_foen,2429,"Ramsen, Wilen",Biber,47.696728,8.813232,
+ch_foen,2430,"Sumvitg, Encardens",Rein da Sumvitg,46.64996,8.990515,22.0
+ch_foen,2431,Vättis,Tamina,46.907876,9.434459,
+ch_foen,2434,"Olten, Hammermühle",Dünnern,47.350343,7.892798,234.0
+ch_foen,2435,"Bad Ragaz, Badtobel",Tamina,46.996924,9.497348,
+ch_foen,2436,"Alpnach, Chilch Erli",Chli Schliere,46.944244,8.276771,22.0
+ch_foen,2437,"Ecublens, Eschiens",Parimbot,46.604438,6.813017,7.0
+ch_foen,2446,"Gampelen, Zihlbrücke",Zihlkanal,47.020968,7.034049,2695.0
+ch_foen,2447,Sugiez,Canal de la Broye,46.963665,7.114566,713.0
+ch_foen,2448,Witzwil,Entwässerungskanal Neuhof,46.970171,7.065564,
+ch_foen,2449,"Burgdorf, Lochbach",Emme,47.033125,7.638869,
+ch_foen,2450,Zofingen,Wigger,47.283527,7.935427,366.0
+ch_foen,2451,Weisstannen,Gaffarabachableitung,46.96932,9.356166,
+ch_foen,2452,"Sennwald, Schleuse Salez",Rhein,47.237056,9.513737,
+ch_foen,2453,"Wartau, Schleuse Weite",Rhein,47.092226,9.51669,
+ch_foen,2454,"Maienfeld, GW-Profil",Rhein,46.98514,9.536869,
+ch_foen,2456,"Felsberg, GW-Profil",Rhein,46.840454,9.466578,
+ch_foen,2457,"Ringgenberg, Goldswil",Aare,46.693938,7.879622,1138.0
+ch_foen,2458,Valangin,Seyon,47.011502,6.904082,112.0
+ch_foen,2467,Gümmenen,Saane,46.943655,7.242997,1881.0
+ch_foen,2468,"St. Gallen, Bruggen/Au",Sitter,47.414441,9.327583,261.0
+ch_foen,2469,Hondrich,Kander,46.666648,7.671098,491.0
+ch_foen,2470,"Roggwil, Buechägerten",Rot,47.235081,7.838242,
+ch_foen,2471,"Murgenthal, Walliswil",Murg,47.25241,7.826297,183.0
+ch_foen,2472,"Burgistein, Pfandersmatt",Gürbe,46.788063,7.515773,
+ch_foen,2473,"Diepoldsau, Rietbrücke",Rhein,47.383163,9.64124,6299.0
+ch_foen,2477,"Zug, Letzi",Lorze,47.180619,8.50211,100.0
+ch_foen,2478,"Soyhières, Bois du Treuil",Birse,47.392509,7.396055,569.0
+ch_foen,2479,Delémont,Sorne,47.367418,7.352838,
+ch_foen,2481,"Buochs, Flugplatz",Engelberger Aa,46.972738,8.4053,228.0
+ch_foen,2484,"Lauerz, Chlostermatt",Lauerzersee,47.030893,8.59703,72.0
+ch_foen,2487,"Werthenstein, Chappelboden",Kleine Emme,47.034901,8.068526,311.0
+ch_foen,2488,"Latterbach, nur Hauptstation",Simme,46.661789,7.578193,563.0
+ch_foen,2489,Wimmis,Betriebswasser KW Simmenflue,46.672727,7.623019,
+ch_foen,2491,"Bürglen, Galgenwäldli, nur Hauptstation",Schächen,46.870913,8.651817,108.0
+ch_foen,2492,"Bürglen, EW Altdorf",Dorfbachableitung,46.877017,8.664104,0.0
+ch_foen,2495,"Lenk, Rezlibergweid",Simme,46.419169,7.492947,
+ch_foen,2497,Nebikon,Luthern,47.19016,7.973896,105.0
+ch_foen,2498,Castrisch,Glenner,46.77359,9.21064,381.0
+ch_foen,2499,Muotathal,Schlichenden Brünnen,46.973142,8.784429,31.0
+ch_foen,2500,Ittigen,Worble,46.97333,7.478004,67.0
+ch_foen,2569,"BKW Kander, Hondrich",Kander,46.672898,7.667465,
+ch_foen,2602,Domat/Ems,Rhein,46.837705,9.456115,3229.0
+ch_foen,2603,Langnau,Ilfis,46.937983,7.797701,187.0
+ch_foen,2604,Biberbrugg,Biber,47.153328,8.720714,32.0
+ch_foen,2608,Neuenkirch,Sellenbodenbach,47.112675,8.210176,10.0
+ch_foen,2609,Einsiedeln,Alp,47.150934,8.739277,47.0
+ch_foen,2610,Vicques,Scheulte,47.348229,7.431863,73.0
+ch_foen,2613,"Weil, Palmrainbrücke",Rhein,47.601423,7.594624,36452.0
+ch_foen,2615,"Basel, Klingentalfähre",Rhein,47.56169,7.586615,35972.0
+ch_foen,2622,"Baden, Gebenstorf",Limmat,47.494903,8.241903,
+ch_foen,2631,"Hinterrhein, Schiessplatz",Hinterrhein,46.523311,9.181279,42.0
+ch_foen,2632,"Chur, Aquädukt",Obertorer Mühlbach,46.845278,9.537304,0.0
+ch_foen,2634,Emmen,Kleine Emme,47.070862,8.277262,478.0
+ch_foen,2635,"Einsiedeln, Gross",Grossbach,47.106479,8.765683,9.0
+ch_foen,2640,"Delémont, Pré-Guillaume",Sorne,47.364242,7.351095,214.0
+ch_foen,2642,"Neuchâtel, Nid-du-Crô",Lac de Neuchâtel,46.996501,6.951037,2679.0
+ch_foen,2646,Emdthal,Kander,46.652474,7.682807,487.0
+ch_foen,2649,"Bürglen, KW Schächen",Ableitung EWA,46.877017,8.664104,
+ch_foen,2650,"Chur, Kantonsschule",Untertorer Mühlbach,46.847297,9.535625,0.0
+ch_foen,2701,Seemittel,Bodensee (Obersee),47.563563,9.431993,
+ch_foen,2702,Seemittel,Thunersee,46.698853,7.726281,
+ch_foen,2703,Niveau moyen,Lac de Neuchâtel,46.949873,6.913196,
+ch_foen,2704,Seemittel,Bielersee,47.058549,7.109568,
+ch_foen,2706,Seemittel,Zürichsee,47.213369,8.758751,
+ch_foen,2809,Eggiwil GIUB,Emme,46.871252,7.80472,
+ch_foen,2855,Wiler GIUB,Emme,47.160346,7.54703,
+ch_foen,2870,Emmenmatt GIUB,Emme,46.954803,7.748798,
+ch_foen,4003,"Bühler, Au",Rotbach,47.374412,9.402664,
+ch_foen,4241,PW Breite,Gelterkinden,47.467072,7.859294,
+ch_foen,4244,Sagenacker,Sissach,47.4579,7.808562,
+ch_foen,4245,Zivilschutzkeller,Sissach,47.465253,7.809873,
+ch_foen,4247,Häspach,Lausen,47.471672,7.775549,
+ch_foen,4248,Altmarkt,Liestal,47.477068,7.750032,
+ch_foen,4250,Nelkenstrasse,Liestal,47.484231,7.741808,
+ch_foen,4251,Weiermatt,Liestal,47.493457,7.724782,
+ch_foen,4252,Migros,Füllinsdorf,47.50389,7.724957,
+ch_foen,4253,Wanne,Füllinsdorf,47.512665,7.722456,
+ch_foen,4254,"Hülften, LHG",Pratteln,47.522455,7.716891,
+ch_foen,4255,Hausmatt,Pratteln,47.531267,7.713989,
+ch_foen,4258,Hardwald,Pratteln,47.527065,7.678301,
+ch_foen,4259,Rangierbahnhof,Muttenz,47.531083,7.660976,
+ch_foen,4260,Bahnhof,Aesch,47.467521,7.602762,
+ch_foen,4261,Streif,Aesch,47.471864,7.603452,
+ch_foen,4262,Pentapharm,Aesch,47.481602,7.605206,
+ch_foen,4263,Altersheim,Reinach,47.492538,7.599256,
+ch_foen,4265,Widenhof,Arlesheim,47.501444,7.610537,
+ch_foen,4266,Cementfabrik,Münchenstein,47.509819,7.615343,
+ch_foen,4268,Asprain,Muttenz,47.520732,7.624554,
+ch_foen,4270,Schänzli,Muttenz,47.539269,7.624047,
+ch_foen,4271,Hardstrasse,Birsfelden,47.551288,7.627981,
+ch_foen,4272,Rheinparkstrasse,Birsfelden,47.556905,7.625065,
+ch_foen,4273,Hanro,Liestal,47.474674,7.740533,
+ch_foen,4274,Elektra Birseck,Münchenstein,47.515337,7.618229,
+ch_foen,4275,SBB-Birsbrücke,Münchenstein,47.49082,7.61804,
+ch_foen,4277,Gemeindeverwaltung,Allschwil,47.553048,7.545048,
+ch_foen,4278,Hagnau,Birsfelden,47.544613,7.623455,
+ch_foen,4279,Bruggmatt,Böckten,47.461753,7.826944,
+ch_foen,4308,Oberwil,Birsig,47.513183,7.558895,
+ch_foen,4309,"Bubendorf, Morgental",Hintere Frenke,47.459356,7.733962,
+ch_foen,4310,Allschwil,Dorfbach,47.5534,7.543043,
+ch_foen,4311,Binningen,Birsig,47.538438,7.575022,
+ch_foen,4312,Oberwil,Marchbach,47.512823,7.559425,
+ch_foen,4313,Buckten,Homburgerbach,47.407033,7.845094,
+ch_foen,4314,Zeglingen,Eibach,47.422916,7.902733,
+ch_foen,4315,Augst,Violenbach,47.535928,7.720308,
+ch_foen,4316,Maisprach,Buuserbach,47.52387,7.843995,
+ch_foen,4317,Liestal,Orisbach,47.485259,7.73384,
+ch_foen,4318,"Bubendorf, Dorf",Hintere Frenke,47.448737,7.736289,
+ch_foen,4319,"Bubendorf,Talhaus",Vordere Frenke,47.449962,7.749158,
+ch_foen,4320,Waldenburg,Vordere Frenke,47.383494,7.749301,
+ch_foen,4321,Sissach,Diegterbach,47.463994,7.809851,
+ch_foen,4322,Thürnen,Homburgerbach,47.458176,7.828642,
+ch_foen,4323,Gelterkinden,Eibach,47.462568,7.858913,
+ch_foen,4324,Ormalingen,Ergolz,47.469557,7.865999,
+ch_foen,4325,Itingen,Ergolz,47.469551,7.787341,
+ch_foen,4326,Diegten,Diegterbach,47.399682,7.811126,
+ch_foen,4327,Ormalingen,Hemmikerbach,47.471209,7.881134,
+ch_foen,4329,Reigoldswil,Hintere Frenke,47.405584,7.690077,
+ch_foen,4547,Blattwag,Sihl,47.174548,8.674019,
+ch_foen,6501,Felsberg A,"Rhein, Grundwasser",46.842361,9.4656,
+ch_foen,6504,Felsberg D,"Rhein, Grundwasser",46.833344,9.471686,
+ch_foen,6505,"Maienfeld, Sarelli","Rhein, Grundwasser",46.983373,9.535091,
+ch_foen,6507,Maienfeld B,"Rhein, Grundwasser",46.986093,9.538879,
+ch_foen,6511,"Davos, Boden","Dischmabach, Grundwasser",46.769067,9.883718,
+ch_foen,6517,"Wartau, Weite A","Rhein, Grundwasser",47.094787,9.504403,
+ch_foen,6518,"Wartau, Weite C","Rhein, Grundwasser",47.094502,9.515197,
+ch_foen,6519,"Sennwald, Salez A","Rhein, Grundwasser",47.245192,9.486438,
+ch_foen,6521,"Sennwald, Salez D","Rhein, Grundwasser",47.237574,9.509926,
+ch_foen,6522,"Wartau, Weite B","Rhein, Grundwasser",47.095336,9.508905,
+ch_foen,6523,"Sennwald, Salez C","Rhein, Grundwasser",47.23973,9.505121,
+ch_foen,6525,Münchenstein,"Birs, Grundwasser",47.517801,7.618131,
+ch_foen,6526,Oberwichtrach,"Aare, Grundwasser",46.835143,7.575808,
+ch_foen,6527,"Hünenberg, Stadelmatt A","Reuss, Grundwasser",47.22137,8.398467,
+ch_foen,6528,"Hünenberg, Stadelmatt B","Reuss, Grundwasser",47.220693,8.40091,
+ch_foen,6529,"Hünenberg, Stadelmatt C","Reuss, Grundwasser",47.219719,8.409805,
+ch_foen,6530,"Hünenberg, Stadelmatt D","Reuss, Grundwasser",47.220293,8.416417,
+ch_foen,6535,Kestenholz,"Dünnerngäu, Grundwasser",47.289582,7.753383,
+ch_foen,6537,"Wilchingen, Tobel","Klettgau, Grundwasser",47.671195,8.453496,
+ch_foen,6539,"Emmen, Täschlerhüsli","Reuss, Grundwasser",47.100243,8.334262,
+ch_foen,6540,"Malters, Schachen","Kleine Emme, Grundwasser",47.048672,8.240486,
+ch_foen,6542,"Ermensee, Chilchfeld","Aabach, Grundwasser",47.227879,8.250436,
+ch_foen,7008,Thielle,Alte Zihl,47.014948,7.033424,
+ch_foen,7128,"Bad Ragaz, nur Hauptstation",Rhein,47.010658,9.509189,
+ch_foen,7310,Sachseln,Sarnersee,46.869114,8.234729,
+ch_foen,7341,Mosen,Hallwilersee,47.245507,8.224748,
+ch_foen,7571,"Bern, Dählhölzli",Aare,46.933182,7.447956,
+ch_foen,7636,"Felsenbach, Klus",Landquart,46.974895,9.613378,
+ch_foen,7681,Thörishaus,Sense,46.88889,7.349542,
+ch_foen,7719,Liestal,Ergolz,47.488316,7.734122,
+ch_foen,7721,Stilli,Aare,47.51251,8.231947,
+ch_foen,8019,Bad Ragaz,Rhein,47.010748,9.509192,
+ch_foen,8099,Gerlafingen,Emme,47.165643,7.55746,
+de_pegelonline,0309cd61-90c9-470e-99d4-2ee4fb2c5f84,BINGEN,RHEIN,49.970342,7.899668,
+de_pegelonline,05ca0e33-5c71-4368-b824-2243fcff656c,WANNE EICKEL SCHLEUSE OW,RHEIN-HERNE-KANAL,51.54816,7.165994,
+de_pegelonline,06b978dd-8c4d-48ac-a0c8-2c16681ed281,RHEINWEILER,RHEIN,47.711059,7.529275,
+de_pegelonline,06c498e3-786a-48be-83be-6a6293ea3b8c,DATTELN SCHLEUSE UW,WESEL-DATTELN-KANAL,51.671378,7.353662,
+de_pegelonline,0e065a22-9a0b-4f1d-b813-22fe6321bb1a,WERTHEIM,MAIN,49.760945,9.518304,
+de_pegelonline,12a3037f-cbf3-49d3-8da5-77fb38730bba,RUHRWEHR OW,RUHR,51.445923,6.757437,
+de_pegelonline,12f63015-c66a-4e89-a69b-ddd069872d40,OBERHAUSEN SCHLEUSE UW,RHEIN-HERNE-KANAL,51.478972,6.815457,
+de_pegelonline,130a3761-e060-482e-944c-f2a75d6744b7,ESSLINGEN SCHLEUSE UP,NECKAR,48.732391,9.311061,
+de_pegelonline,14699a51-aaa5-4ae4-98a6-d35aa9a80ec3,HÜNXE SCHLEUSE UW,WESEL-DATTELN-KANAL,51.648299,6.769074,
+de_pegelonline,15a50d2b-d662-4368-a6c9-297a37305d3b,SCHEIDT SCHLEUSE OP,LAHN,50.337613,7.929587,
+de_pegelonline,16578824-88de-4700-ab09-f61dbb1182bd,ALKEN,MOSEL,50.250187,7.446099,
+de_pegelonline,1cc71bb2-99e5-4479-8ae9-8375568ed22c,LISDORF UP,SAAR,49.298685,6.764638,
+de_pegelonline,1d26e504-7f9e-480a-b52c-5932be6549ab,KAUB,RHEIN,50.085438,7.764962,
+de_pegelonline,1e237d42-66cb-4145-ab99-c8fde205b281,WESTSPANGE,SAAR,49.23661,6.980389,
+de_pegelonline,1ed983c3-114c-4fcc-a1db-61d336cf045f,STEINBACH,MAIN,50.01105,9.602081,
+de_pegelonline,20640279-2334-4acd-afb5-c8f3afc18379,SANKT ALDEGUND UP,MOSEL,50.089316,7.133994,
+de_pegelonline,23045f8b-e7e8-4534-8162-b7dba81764db,WANNE EICKEL SCHLEUSE UW,RHEIN-HERNE-KANAL,51.547248,7.158004,
+de_pegelonline,23517de9-9b81-4a34-ab82-adff6443c235,HESSIGHEIM SCHLEUSE UP,NECKAR,48.993138,9.192174,
+de_pegelonline,23af9b02-5c82-4f6e-acb8-f92a06e5e4da,KEHL-KRONENHOF,RHEIN,48.56332,7.807692,
+de_pegelonline,24fe419b-ed78-45d0-af54-05108098854a,CRAMBERG SCHLEUSE OP,LAHN,50.342655,7.955811,
+de_pegelonline,25582d3f-dc5f-4c70-bd08-e84fd13201ca,MANNHEIM NECKAR,NECKAR,49.49435,8.469365,
+de_pegelonline,27eed51b-c0a4-417e-926b-bb4194bfb341,KROTZENBURG,MAIN,50.079717,8.953596,
+de_pegelonline,29cb44a2-5004-4419-b419-51c77add55cc,NASSAU SCHLEUSE OP,LAHN,50.317103,7.788009,
+de_pegelonline,2cb8ae5b-c5c9-4fa8-bac0-bb724f2754f4,SPEYER,RHEIN,49.323807,8.448705,
+de_pegelonline,2f025389-fac8-4557-94d3-7d0428878c86,REES,RHEIN,51.756953,6.395692,
+de_pegelonline,2f7cb553-73a0-4fb8-816e-af276ca4ccb7,LAUFFEN SCHLEUSE UP,NECKAR,49.073941,9.160596,
+de_pegelonline,2ff6379d-d168-4022-8da0-16846d45ef9b,BOPPARD,RHEIN,50.232914,7.592132,
+de_pegelonline,3046493f-971f-4d22-9f29-7ef8e3b645a4,PANNERDENSE KOP,RHEIN,51.869724,6.040078,
+de_pegelonline,31750a0f-24a8-4bc3-9e84-f058c05b70d8,DIEZ SCHLEUSE UP,LAHN,50.375812,8.00259,
+de_pegelonline,31c32a38-aced-410c-b6a0-87506d14361f,ESSLINGEN WEHR OP,NECKAR,48.731527,9.313485,
+de_pegelonline,32807065-b887-49f0-935a-80033e5f3cb0,LEUN NEU,LAHN,50.54512,8.35523,
+de_pegelonline,34af0fca-d2c6-4243-a924-9ce1b3b6452d,FÜRFURT SCHLEUSE UP,LAHN,50.426976,8.251936,
+de_pegelonline,355b02d2-c578-46d9-a56b-8046d470cb95,KLEINHEUBACH,MAIN,49.716138,9.225244,
+de_pegelonline,36fb2c81-5fc0-4f2c-8f37-347c822a4b59,SCHLOSSBRÜCKE MÜLHEIM,RUHR,51.426761,6.875965,
+de_pegelonline,3944c1fd-39f5-47b1-bb6e-323db05d70e8,ZIEGELHAUSEN AMS,NECKAR,49.416607,8.761896,
+de_pegelonline,3abb36d1-d5b1-41a6-bd59-5b943d828c58,CRAMBERG SCHLEUSE UP,LAHN,50.34282,7.955217,
+de_pegelonline,3bec53ca-444e-4014-a7b0-07b3591e954b,TRIER UP,MOSEL,49.732189,6.626853,
+de_pegelonline,3c7cfb10-c866-404b-b11c-0d79986f865a,OBERNAU,MAIN,49.9338,9.129075,
+de_pegelonline,3de69bf8-dcbb-4afb-a15b-a8683a6a689c,ASTHEIM,MAIN,49.85841,10.217656,
+de_pegelonline,3ef81fc0-33dc-4f67-8bb8-3f66975292d5,KLEINOSTHEIM_WUK,MAIN,50.008238,9.040709,
+de_pegelonline,3f64ff08-ca37-4567-ba64-a387a9358d0c,KOBLENZ OP,MOSEL,50.367912,7.58074,
+de_pegelonline,427318d0-ee8d-4d9b-89f1-e8a8685b5d8c,GELSENKIRCHEN SCHLEUSE UW,RHEIN-HERNE-KANAL,51.529792,7.053885,
+de_pegelonline,42c11b7a-d5ff-4372-b5ee-3b755ea4cb6f,BESIGHEIM WEHR UP,NECKAR,49.004211,9.148117,
+de_pegelonline,42ecae60-eeb3-4b41-9721-46b3f12d04b8,SCHWEINFURT NEUER HAFEN,MAIN,50.030983,10.221858,
+de_pegelonline,456974a8-8cc8-4349-ba9f-b272ee6dcf3b,MARBACH SCHLEUSE UP,NECKAR,48.937097,9.250082,
+de_pegelonline,4627475d-ccda-4d53-8f13-28527c49eaf5,MAINFLINGEN,MAIN,50.015365,9.033733,
+de_pegelonline,46d8ed02-73fd-4958-8e2e-006c047d0576,BESIGHEIM SKA,NECKAR,49.007332,9.15241,
+de_pegelonline,46f3bfc1-05ee-4809-bdd3-1a46b0a17fb7,NIJMEGEN HAVEN,WAAL,51.852455,5.850674,
+de_pegelonline,48780245-36f2-453e-b430-5fa838851d6d,DUISBURG-MEIDERICH SCHLEUSE UW,RHEIN-HERNE-KANAL,51.45237,6.779116,
+de_pegelonline,4b386a6a-996e-4a4a-a440-15d6b40226d4,GIESSEN KLÄRWERK,LAHN,50.575038,8.648602,
+de_pegelonline,4c00a166-7d6d-48d7-b4dc-673b96b4041e,ROCKENAU SKA,NECKAR,49.438255,9.005024,
+de_pegelonline,4c7d796a-39f2-4f26-97a9-3aad01713e29,KOBLENZ,RHEIN,50.35864,7.604741,
+de_pegelonline,4dbce62d-a015-4011-afcd-423bb8d4b7a1,HAMM OW,DATTELN-HAMM-KANAL,51.693782,7.842759,
+de_pegelonline,4dd743e9-3040-4f11-8c7c-d5c5789d80b4,DATTELN SCHLEUSE OW,WESEL-DATTELN-KANAL,51.662988,7.364979,
+de_pegelonline,4e7a6cfa-7548-4f7f-a97a-eb0694881003,MARBURG,LAHN,50.798719,8.764489,
+de_pegelonline,4ef9dd9c-b32b-43fc-bc5e-3849d4ab7ecc,HAMM UW,DATTELN-HAMM-KANAL,51.684812,7.815789,
+de_pegelonline,50881379-70ca-4e85-9bf2-752a7e5aea8c,METTLACH UP,SAAR,49.491992,6.587414,
+de_pegelonline,5389b878-fad5-4f37-bb87-e6cb36b7078b,RUST,RHEIN,48.257469,7.682373,
+de_pegelonline,550eb7e9-172e-48e4-ae1e-d1b761b42223,SANKT GOAR,RHEIN,50.152557,7.712615,
+de_pegelonline,57090802-c51a-4d09-8340-b4453cd0e1f5,MANNHEIM,RHEIN,49.48394,8.455165,
+de_pegelonline,5735892a-ec65-4b29-97c5-50939aa9584e,ANDERNACH,RHEIN,50.44339,7.392056,
+de_pegelonline,57c8e437-560c-4a5b-a9a0-b8e109804546,NIEDERBIEL SCHLEUSE KANAL OP,LAHN,50.5471,8.425671,
+de_pegelonline,57db82c7-2785-44d0-bede-21de0686a6be,BESIGHEIM SCHLEUSE UP,NECKAR,49.007751,9.154354,
+de_pegelonline,583420a8-8903-485e-8c35-003814506838,FANKEL UP,MOSEL,50.128054,7.227244,
+de_pegelonline,593647aa-9fea-43ec-a7d6-6476a76ae868,BONN,RHEIN,50.736398,7.108045,
+de_pegelonline,5b9f8134-8bf0-4b51-a548-72a36303bbc2,GELSENKIRCHEN SCHLEUSE OW,RHEIN-HERNE-KANAL,51.532228,7.059888,
+de_pegelonline,5c1b6183-eaaf-436c-b863-8a191d9e1f5a,HÜNXE SCHLEUSE OW,WESEL-DATTELN-KANAL,51.648569,6.780465,
+de_pegelonline,5db8ab4b-315b-466e-b9d5-5ba5a19f5f08,DORSTEN SCHLEUSE UW,WESEL-DATTELN-KANAL,51.663001,6.998495,
+de_pegelonline,64f735fd-88b6-42ea-9cdd-dc18d3806c34,KALKOFEN NEU,LAHN,50.317832,7.889816,
+de_pegelonline,6610cf2e-7bfd-4686-b9ac-b105f492d708,DORSTEN SCHLEUSE OW,WESEL-DATTELN-KANAL,51.662803,7.010732,
+de_pegelonline,664d68ea-c4f0-4975-8856-a04d3e4c241f,LAHNSTEIN SCHLEUSE OP,LAHN,50.307894,7.6165,
+de_pegelonline,665be0fe-5e38-43f6-8b04-02a93bdbeeb4,OESTRICH,RHEIN,50.002866,8.030048,
+de_pegelonline,66ff3eb4-513b-478b-abd2-2f5126ea66fd,FRANKFURT OSTHAFEN,MAIN,50.105737,8.714995,
+de_pegelonline,68198b48-8a0f-4fa3-85fe-3aad94233a10,FANKEL OP,MOSEL,50.121763,7.229433,
+de_pegelonline,69308142-f78e-4877-9af8-e7221b01d303,GREVENMACHER UP,MOSEL,49.675048,6.441409,
+de_pegelonline,6b6b31e2-e5c7-4c85-8405-b8d0b6e158c4,LAHNSTEIN SCHLEUSE UP,LAHN,50.308032,7.612957,
+de_pegelonline,6b774802-fcb5-49ae-8ecb-ecaf1a278b1c,PLITTERSDORF,RHEIN,48.885967,8.135927,
+de_pegelonline,6bb310e3-5c89-439b-85e2-54a44a70cc67,SCHODEN UP,SAAR,49.639524,6.573535,
+de_pegelonline,6e183f4b-a506-4706-aeed-cf33b34e76ad,PLEIDELSHEIM SCHLEUSE UP,NECKAR,48.960569,9.196365,
+de_pegelonline,7068d262-f466-44e1-9bfa-832fcc16c433,CANNSTATT SCHLEUSE UP,NECKAR,48.802089,9.209456,
+de_pegelonline,707ef20a-440d-4599-8dca-385eb5c3d020,SERRIG UP,SAAR,49.565452,6.589894,
+de_pegelonline,768df4e9-ed5a-4141-901b-e25ac404d559,COCHEM,MOSEL,50.144515,7.167666,
+de_pegelonline,787e5d63-61e2-48cc-acf0-633e2bf923f2,OTTENHEIM,RHEIN,48.384644,7.732657,
+de_pegelonline,7dfe4776-c0d4-459f-ad15-72d44ab7d2c6,SCHEIDT SCHLEUSE UP,LAHN,50.337311,7.929973,
+de_pegelonline,80e002d8-bc6a-4685-9aab-88edbfc069e0,OBERTÜRKHEIM SCHLEUSE UP,NECKAR,48.753696,9.26451,
+de_pegelonline,827b2685-47ec-44df-a90f-980f5e0c1591,HEIDELBERG UP,NECKAR,49.414688,8.717737,
+de_pegelonline,844a620f-f3b8-4b6b-8e3c-783ae2aa232a,WORMS,RHEIN,49.631837,8.377519,
+de_pegelonline,845944f8-39e7-42e2-b200-e60c0b982f37,NECKARSULM WEHR UP,NECKAR,49.189737,9.215457,
+de_pegelonline,8559d1a0-4a03-410a-8910-44a089a07df8,LAUFFEN,NECKAR,49.072331,9.159787,
+de_pegelonline,87207dcd-5f3d-4672-a660-5a3b1563baa4,ENKIRCH OP,MOSEL,49.97808,7.122974,
+de_pegelonline,88e972e1-88a0-4eb9-847c-0925e5999a46,PHILIPPSBURG,RHEIN,49.255274,8.428827,
+de_pegelonline,89038b42-8181-48df-a0cd-2ca3913f2d68,LIMBURG SCHLEUSE UP,LAHN,50.391513,8.065189,
+de_pegelonline,8a2e3048-7bb0-4d8e-bf8a-3fc85a2d4b89,BEIHINGEN WEHR UP,NECKAR,48.943649,9.20962,
+de_pegelonline,8b802863-402e-4bb9-8d39-976d27519796,ZELTINGEN OP,MOSEL,49.948424,7.027701,
+de_pegelonline,8f695e71-5747-4fba-8962-c3873f549b89,KOCHENDORF SCHLEUSE UP,NECKAR,49.22565,9.215439,
+de_pegelonline,8f7e5f92-1153-4f93-acba-ca48670c8ca9,DÜSSELDORF,RHEIN,51.225498,6.769891,
+de_pegelonline,915d76e1-3bf9-4e37-9a9a-4d144cd771cc,WÜRZBURG,MAIN,49.796209,9.925969,
+de_pegelonline,94f6eff1-4f3f-4850-82e0-a086198e9ffd,BASEL-RHEINHALLE,RHEIN,47.559486,7.616666,
+de_pegelonline,9598e4cb-0849-401e-bba0-689234b27644,EMMERICH,RHEIN,51.829252,6.245594,
+de_pegelonline,9beb7290-7585-4578-998e-9c7c11d7365e,HOLLERICH SCHLEUSE UP,LAHN,50.304568,7.833097,
+de_pegelonline,9ceb358c-bb9d-4807-b081-49cd048f5c72,DAUSENAU SCHLEUSE OP,LAHN,50.321436,7.743761,
+de_pegelonline,9da1ad2b-88db-4cbb-8132-eddfab07d5ba,BREISACH,RHEIN,48.043211,7.57257,
+de_pegelonline,9de0843a-2b79-40e5-b312-31d86e91ce4d,OBERESSLINGEN WEHR UP,NECKAR,48.721795,9.341293,
+de_pegelonline,a37a9aa3-45e9-4d90-9df6-109f3a28a5af,MAINZ,RHEIN,50.003995,8.275319,
+de_pegelonline,a392113c-d040-4b36-b47d-9099275bb308,WINTRICH UP,MOSEL,49.87571,6.94662,
+de_pegelonline,a5c880a3-c4cb-41c6-a8be-ca9c3f23a295,MÜDEN OP,MOSEL,50.184151,7.327187,
+de_pegelonline,a5ca02fb-9a83-4da5-80f0-0e7007350af8,UNTERTÜRKHEIM SCHLEUSE UP,NECKAR,48.778013,9.243163,
+de_pegelonline,a6ee8177-107b-47dd-bcfd-30960ccc6e9c,KÖLN,RHEIN,50.936949,6.9633,
+de_pegelonline,a7034573-06b3-4490-bb7e-6aa70724a0ba,KALKOFEN SCHLEUSE OP,LAHN,50.314072,7.89635,
+de_pegelonline,a73a9cb4-5bc2-4d42-b7cd-191d5e1ee307,MARBACH WEHR UP,NECKAR,48.928805,9.23964,
+de_pegelonline,a77aad00-caa0-44a2-95cb-8afd9c4ff00c,TRUNSTADT,MAIN,49.929696,10.755205,
+de_pegelonline,a7ffcc9e-fecd-431c-8044-e004682d023f,FLAESHEIM SCHLEUSE UW,WESEL-DATTELN-KANAL,51.720382,7.238069,
+de_pegelonline,a919f57f-8378-42d8-82f8-b87eaf008641,FAULBACH,MAIN,49.784985,9.438827,
+de_pegelonline,a9ca43e9-ef92-4f1c-ac02-a6c8ccad7b9f,SANKT ARNUAL,SAAR,49.214872,7.022665,
+de_pegelonline,aa9179c1-17ef-4c61-a48a-74193fa7bfdf,KONSTANZ,BODENSEE,47.66075,9.181039,
+de_pegelonline,abd34ee6-a578-4639-b73d-fa4e08f40345,RUWER,MOSEL,49.783052,6.704234,
+de_pegelonline,ac6c4362-1fb1-4b7a-9406-016bed804804,HERNE OW,RHEIN-HERNE-KANAL,51.5646,7.245824,
+de_pegelonline,b02be240-1364-4c97-8bb6-675d7d842332,IFFEZHEIM,RHEIN,48.852149,8.116902,
+de_pegelonline,b45359df-c020-4314-adb1-d1921db642da,OBERWINTER,RHEIN,50.61369,7.210222,
+de_pegelonline,b6c6d5c8-e2d5-4469-8dd8-fa972ef7eaea,MAXAU,RHEIN,49.038977,8.305564,
+de_pegelonline,b85b17cc-0569-45b2-9c84-07b57f0c442f,RUNKEL SCHLEUSE UP,LAHN,50.405275,8.15857,
+de_pegelonline,b9975ea1-5b45-4e27-abb8-4c3f7878b1f7,HERNE UW,RHEIN-HERNE-KANAL,51.603102,7.306141,
+de_pegelonline,bb5560fc-7995-40a2-b92f-3d828c67dcfa,WINCHERINGEN,MOSEL,49.606791,6.404457,
+de_pegelonline,be7ce40e-5fff-42df-8386-b42694ca86da,PLOCHINGEN,NECKAR,48.707434,9.41919,
+de_pegelonline,c005afb9-175d-4c7a-a9c3-7766f929d81f,BAD EMS SCHLEUSE UP,LAHN,50.335097,7.696354,
+de_pegelonline,c0594fb5-77ff-4287-9b8d-7ff326afe9ff,HATTINGEN,RUHR,51.39975,7.161034,
+de_pegelonline,c0f51e35-d0e8-4318-afaf-c5fcbc29f4c1,DUISBURG-RUHRORT,RHEIN,51.455345,6.727927,
+de_pegelonline,c263ea53-ca4d-41f5-b3f5-6178fec302aa,PERL,MOSEL,49.472575,6.369035,
+de_pegelonline,c40912fd-8217-41d0-be2d-3e4073f0df35,DETZEM OP,MOSEL,49.807019,6.852174,
+de_pegelonline,c5b6243d-5b7e-4ec6-be61-2009085388d0,DEIZISAU SCHLEUSE UP,NECKAR,48.716533,9.381863,
+de_pegelonline,cb4789e4-0c13-45ff-8173-c3803f5e6e93,WINTRICH OP,MOSEL,49.881801,6.955301,
+de_pegelonline,cbfae6bc-7978-4aac-9207-7939c8080507,OBERESSLINGEN SCHLEUSE UP,NECKAR,48.727459,9.321207,
+de_pegelonline,cedc9b0c-274a-44f1-8e68-5d035bc90c94,HOLLERICH SCHLEUSE OP,LAHN,50.30472,7.833037,
+de_pegelonline,cf2af1a4-41a9-4a48-871b-f241daad04cc,HOFEN SCHLEUSE UP,NECKAR,48.838965,9.225975,
+de_pegelonline,d0abe01a-f5e4-4d04-9518-d1c75fcd1706,LEHMEN OP,MOSEL,50.273211,7.457041,
+de_pegelonline,d28e7ed1-3317-41c5-bec6-725369ed1171,NIERSTEIN-OPPENHEIM,RHEIN,49.864981,8.352376,
+de_pegelonline,d31767ef-2cf8-4046-9881-d5651d81ade8,WERRIES OW,DATTELN-HAMM-KANAL,51.695153,7.870046,
+de_pegelonline,d6dc44d1-63ac-4871-b175-60ac4040069a,BRAUBACH,RHEIN,50.270501,7.645667,
+de_pegelonline,d867e7e9-feb9-4d36-8757-4afd865e697b,ZELTINGEN UP,MOSEL,49.95018,7.016038,
+de_pegelonline,d9b441a5-a585-4ac4-ae65-351a5fce3aa5,HORKHEIM WEHR UP,NECKAR,49.099646,9.152703,
+de_pegelonline,db1684c1-7ffc-4e8a-b8cf-8240a0d03519,RAUNHEIM,MAIN,50.016157,8.448287,
+de_pegelonline,dc1bb420-ec60-4bc3-bce2-b3869a2513df,LEHMEN UP,MOSEL,50.278471,7.457696,
+de_pegelonline,dc344605-c507-4054-b4e3-293cf0602bc4,DETZEM UP,MOSEL,49.824109,6.841297,
+de_pegelonline,dc407f1e-e25f-4995-9feb-5bacc8658149,NEUWIED STADT,RHEIN,50.424277,7.457453,
+de_pegelonline,dfdf753b-75bd-46f0-8cde-15545be9bfba,STADTBREDIMUS UP,MOSEL,49.563032,6.372089,
+de_pegelonline,dfdfb4ff-370c-4795-a44e-0c2503674932,ALDINGEN SCHLEUSE UP,NECKAR,48.867159,9.261128,
+de_pegelonline,e020e651-e422-46d3-ae28-34887c5a4a8e,KONSTANZ-RHEIN,RHEIN,47.667889,9.172858,
+de_pegelonline,e251f943-ce2f-4003-b208-e2797aa72202,OBERHAUSEN SCHLEUSE OW,RHEIN-HERNE-KANAL,51.482137,6.821447,
+de_pegelonline,e4d6a271-c0a9-44cd-8066-7f7311fb0b99,SANKT ALDEGUND OP,MOSEL,50.085996,7.133286,
+de_pegelonline,ea62ec5f-9a88-4e6a-9062-847bf8347e51,DIEZ SCHLEUSE OP,LAHN,50.376206,8.002428,
+de_pegelonline,eadedeb6-c31e-483f-b6c4-ca0153359ad7,DIEZ HAFEN,LAHN,50.372388,8.005067,
+de_pegelonline,eae91991-768c-4713-8cca-3b18d4af885e,DAUSENAU SCHLEUSE UP,LAHN,50.321143,7.743333,
+de_pegelonline,eb28e62a-5009-4e07-9d63-225e31abe62d,REHLINGEN UP,SAAR,49.376259,6.699107,
+de_pegelonline,edc67ca3-b597-402a-9037-ff39ee816452,MÜDEN UP,MOSEL,50.182423,7.33687,
+de_pegelonline,ee861944-647f-4242-bf61-60f9b9d75fb7,ENKIRCH UP,MOSEL,49.978067,7.122932,
+de_pegelonline,eeaba884-d4c5-4a83-88fb-adcd79adbc50,HANWEILER,SAAR,49.114328,7.065613,
+de_pegelonline,efccb5e1-4f8b-4c26-a5d4-a7c02bd93c0d,SCHODEN SKA,SAAR,49.63852,6.574561,
+de_pegelonline,efe13a3d-f239-4655-9c13-4ac56dfa4478,LOBITH,RHEIN,51.849827,6.112447,
+de_pegelonline,f18e81da-1fec-4308-a881-6defa7c6d18b,DUISBURG-MEIDERICH SCHLEUSE OW,RHEIN-HERNE-KANAL,51.451718,6.775962,
+de_pegelonline,f2295e77-acc0-4c24-b762-90391a38059d,BAD EMS WEHR OP,LAHN,50.331878,7.710901,
+de_pegelonline,f33c3cc9-dc4b-4b77-baa9-5a5f10704398,WESEL,RHEIN,51.646143,6.60682,
+de_pegelonline,f4854a4c-490a-43df-bc06-d2711ddf9b70,POPPENWEILER SCHLEUSE UP,NECKAR,48.91082,9.244102,
+de_pegelonline,f5bc4a51-004f-4e5e-99b9-e6ae888d57de,LÜDINGHAUSEN,DORTMUND-EMS-KANAL,51.798113,7.401947,
+de_pegelonline,f6be7857-56b3-4db3-84e5-89e0c45985ed,BODENHEIM,RHEIN,49.93565,8.342776,
+de_pegelonline,f833a494-961b-42d3-9843-e4e61607b5be,FLAESHEIM SCHLEUSE OW,WESEL-DATTELN-KANAL,51.71662,7.246876,
+de_pegelonline,fc1072e4-61d4-4e89-bc70-c7e8860fd208,GUNDELSHEIM UP,NECKAR,49.281399,9.153622,
+de_pegelonline,fe72ee98-88e9-4d19-aba1-f97f61b7d4de,FREMERSDORF,SAAR,49.408935,6.648424,
+de_pegelonline,ff02f181-491c-4925-ad13-07edd2ddb3f1,BAMBERG,MAIN-DONAU-KANAL,49.881997,10.906809,
+fr_hubeau,02000011,LE VIEUX RHIN A KEMBS,,47.660769,7.522628,
+fr_hubeau,02001000,L'AUGRABEN A BARTENHEIM,,47.638792,7.514387,
+fr_hubeau,02001025,LE RIEDGRABEN A LANDSER,,47.681603,7.386962,
+fr_hubeau,02001047,LE SCHAFTEU A RHINAU,,48.252696,7.675199,
+fr_hubeau,02001700,LE RHIN A GAMBSHEIM,,48.681534,7.919778,
+fr_hubeau,02002000,L'ILL A CARSPACH,,47.615523,7.218093,
+fr_hubeau,02003350,LA LARGUE A SEPPOIS-LE-BAS,,47.539524,7.175099,
+fr_hubeau,02005700,LA DOLLER A REININGUE,,47.74562,7.23275,
+fr_hubeau,02010000,LA THUR A STAFFELFELDEN,,47.826924,7.264899,
+fr_hubeau,02016050,LA LAUCH A BUHL (AVAL),,47.923437,7.196837,
+fr_hubeau,02018000,LA LAUCH A HERRLISHEIM-PRES-COLMAR,,48.015926,7.330822,
+fr_hubeau,02018780,LA PETITE FECHT A STOSSWIHR (B),,48.054064,7.061533,
+fr_hubeau,02021000,LA FECHT A GUEMAR,,48.187013,7.400877,
+fr_hubeau,02022650,LE RIEDBRUNNEN A COLMAR (LINDEN MATTEN),,48.161542,7.448527,
+fr_hubeau,02025500,L'ILL A HUTTENHEIM,,48.355282,7.580242,
+fr_hubeau,02028000,L'ANDLAU A ANDLAU,,48.394856,7.402674,
+fr_hubeau,02028300,LA SCHERNETZ A EPFIG,,48.338566,7.460148,
+fr_hubeau,02030200,L'EHN A MEISTRATZHEIM,,48.457251,7.552835,
+fr_hubeau,02032000,LA BRUCHE A GRESSWILLER,,48.535257,7.436695,
+fr_hubeau,02037400,LA SOUFFEL A MUNDOLSHEIM (AMONT),,48.643532,7.70443,
+fr_hubeau,02038000,L'ILL A LA WANTZENAU,,48.654604,7.830923,
+fr_hubeau,02041650,LA ZINSEL DU NORD A ZINSWILLER,,48.918549,7.592575,
+fr_hubeau,02043600,LA ZORN A STEINBOURG,,48.764391,7.420964,
+fr_hubeau,02045000,LA MODER A DRUSENHEIM,,48.761339,7.951421,
+fr_hubeau,02045150,LA SAUER A LEMBACH,,49.044334,7.757043,
+fr_hubeau,02045350,L'EBERBACH A WALBOURG,,48.884089,7.776456,
+fr_hubeau,02046000,LA SAUER A BEINHEIM,,48.865722,8.085855,
+fr_hubeau,02047500,LA LAUTER A WEILER,,49.043169,7.902768,
+fr_hubeau,02049900,LA CLEURIE A CLEURIE,,48.057897,6.703357,
+fr_hubeau,02051600,LE NEUNE A LAVELINE-DEVANT-BRUYERE,,48.185082,6.76098,
+fr_hubeau,02056200,LA MOSELLE A TONNOY,,48.550465,6.246151,
+fr_hubeau,02057250,LE MADON A MATTAINCOURT,,48.277512,6.135466,
+fr_hubeau,02057600,LE BRENON A AUTREY,,48.528747,6.139676,
+fr_hubeau,02065090,LA PLAINE A RAON-SUR-PLAINE,,48.512307,7.101765,
+fr_hubeau,02065280,LA PLAINE A CELLES-SUR-PLAINE (LA SOYE),,48.465564,6.957758,
+fr_hubeau,02067150,LA MEURTHE A SAINT-CLEMENT,,48.523719,6.59831,
+fr_hubeau,02067800,LA VEZOUZE A THIEBAUMENIL,,48.5795,6.628376,
+fr_hubeau,02068800,LA MORTAGNE A SAINT-MAURICE-SUR-MORTAGNE,,48.397292,6.58458,
+fr_hubeau,02070750,LE SANON A HENAMENIL,,48.67329,6.559461,
+fr_hubeau,02072700,LA MEURTHE A TOMBLAINE,,48.688957,6.206745,
+fr_hubeau,02076800,LA MOSELLE A VANDIERES,,48.954806,6.050662,
+fr_hubeau,02081000,LA SEILLE A MULCEY,,48.796382,6.669594,
+fr_hubeau,02081100,LA PETITE SEILLE A HABOUDANGE,,48.878848,6.595834,
+fr_hubeau,02082350,LA SEILLE A CHEMINOT,,48.94101,6.124334,
+fr_hubeau,02085325,L'ORNE A GUSSAINVILLE,,49.171828,5.681327,
+fr_hubeau,02089000,L'ORNE A ROSSELANGE,,49.253896,6.065819,
+fr_hubeau,02094700,LE RUISSEAU D'OUDRENNE A KOENIGSMACKER,,49.398393,6.310556,
+fr_hubeau,02094800,LE RUISSEAU D'ALTBACH A BEYREN-LES-SIERCK,,49.470401,6.305805,
+fr_hubeau,02094900,LA MOSELLE A SIERCK,,49.449069,6.346835,
+fr_hubeau,02094920,LE RUISSEAU D'APACH A APACH,,49.458636,6.387452,
+fr_hubeau,02094930,LE RUISSEAU DES QUATRE MOULINS A VOLMERANGE,,49.454521,6.078353,
+fr_hubeau,02094970,LA SARRE BLANCHE A TURQUESTEIN-BLANCRUPT,,48.547907,7.126952,
+fr_hubeau,02096900,LA SARRE A KESKASTEL,,48.969735,7.038917,
+fr_hubeau,02096950,L'ALBE A INSMING,,48.96434,6.877592,
+fr_hubeau,02100600,LA HORN A LIEDERSCHIEDT,,49.12725,7.472257,
+fr_hubeau,02106410,LA NIED A GUERSTLING,,49.329465,6.575781,
+fr_hubeau,02106430,LE REMEL A NEUNKIRCHEN-LES-BOUZONVILLE,,49.341823,6.567123,
+fr_hubeau,A021005050,Le Rhin en Suisse [Bâle (Rheinhalle)],Le Rhin,47.55697,7.606153,35878.0
+fr_hubeau,A022020001,L'Augraben à Hégenheim,Ruisseau l'Augraben,47.564377,7.528982,15.0
+fr_hubeau,A022065001,Le ruisseau le Liesbach à Blotzheim,Ruisseau le Liesbach,47.587489,7.508168,8.2
+fr_hubeau,A023010001,[Le Liesbach] à Saint-Louis [Langenhaeuser],,47.603575,7.545294,
+fr_hubeau,A023020001,Le ruisseau l'Augraben à Saint-Louis [Michelfelden],Ruisseau l'Augraben,47.59698,7.556488,
+fr_hubeau,A023020101,Le ruisseau l'Augraben à Bartenheim [La Chaussée],Ruisseau l'Augraben,47.639124,7.514202,
+fr_hubeau,A026000101,[bassin contre coulées de boues] à Steinbrunn-le-Haut,,47.659487,7.336372,
+fr_hubeau,A026000201,Le ruisseau Weiherbachgraben [bassin contre coulées de boues] à Landser,Ruisseau Weiherbachgraben,47.68385,7.375373,
+fr_hubeau,A034002201,Le canal du Rhône au Rhin à Sausheim,Canal du Rhone au Rhin,47.78966,7.4023,
+fr_hubeau,A034030201,Le canal d'irrigation de la Hardt à Hombourg,Canal d'Irrigation de la Hardt,47.758724,7.480875,
+fr_hubeau,A034030301,"Le canal du Rhône au Rhin [canal dit ""déclassé""] à Hirtzfelden",Canal du Rhône au Rhin,47.899843,7.462997,
+fr_hubeau,A034030401,"Le canal du Rhône au Rhin [canal dit ""déclassé""] à Obersaasheim",Canal du Rhône au Rhin,47.992089,7.514938,
+fr_hubeau,A040000101,Le Rhin en Allemagne [Breisach],Le Rhin,48.043105,7.572528,
+fr_hubeau,A041030001,Le ruisseau le Muhlbach de Schoenau à Schœnau [Ried],Ruisseau le Muhlbach de Schoenau,48.221808,7.647875,
+fr_hubeau,A052033001,Le ruisseau le Neuergraben à Diebolsheim [Ried],Ruisseau le Neuergraben,48.289669,7.665815,50.0
+fr_hubeau,A060005050,Le Rhin en Allemagne [Kehl-Kronenhof],Le Rhin,48.56318,7.804631,
+fr_hubeau,A060005101,Le Rhin à Strasbourg [EDF - Pont de l'Europe],Le Rhin,48.525505,7.796698,39649.0
+fr_hubeau,A061005050,Le Rhin à Strasbourg [sémaphore nord] - Débitmètre fermé,Le Rhin,48.59254,7.802871,39650.0
+fr_hubeau,A061005051,Le Rhin à Strasbourg [sémaphore nord],Le Rhin,48.59254,7.802871,39650.0
+fr_hubeau,A100003001,L'Ill à Oltingue,L'Ill,47.488084,7.392949,38.6
+fr_hubeau,A100003101,L'Ill à Oltingue [Huttingue - fermée],L'Ill,47.478018,7.384941,44.0
+fr_hubeau,A104003001,Le ruisseau le Feldbach à Hirsingue,Ruisseau le Feldbach,47.590251,7.253992,18.0
+fr_hubeau,A105003001,L'Ill à Altkirch,L'Ill,47.626075,7.238848,233.0
+fr_hubeau,A106000101,Le Thalbach à Berentzwiller,Ruisseau le Thalbach,47.585871,7.383929,15.0
+fr_hubeau,A107020001,Le Thalbach à Wittersdorf,Ruisseau le Thalbach,47.622322,7.275243,70.0
+fr_hubeau,A108003001,L'Ill à Tagolsheim,L'Ill,47.652609,7.265158,325.0
+fr_hubeau,A108003002,L'Ill à Tagolsheim,L'Ill,47.654636,7.266428,325.0
+fr_hubeau,A110020001,La Largue à Courtavon,La Largue,47.462079,7.197514,13.6
+fr_hubeau,A112010001,La Largue à Friesen,La Largue,47.564189,7.15484,91.0
+fr_hubeau,A112010002,La Largue à Friesen - Pont RD17,La Largue,47.562221,7.157963,91.0
+fr_hubeau,A112020001,La Largue à Dannemarie,La Largue,47.631656,7.10824,129.0
+fr_hubeau,A113030001,Le Traubach à Traubach-le-Bas - Ancienne,Ruisseau le Traubach,47.65486,7.104532,19.0
+fr_hubeau,A113030002,Le Traubach à Traubach-le-Bas,Ruisseau le Traubach,47.65486,7.104532,19.0
+fr_hubeau,A115020001,La Largue à Spechbach-le-Bas,La Largue,47.66217,7.223093,239.0
+fr_hubeau,A115084001,La Largue à Illfurth,La Largue,47.672408,7.246258,275.0
+fr_hubeau,A116003001,L'Ill à Mulhouse - Illberg,L'Ill,47.735334,7.322482,666.0
+fr_hubeau,A116003002,L'Ill à Didenheim,L'Ill,47.717635,7.306627,666.0
+fr_hubeau,A116003003,L'Ill à Brunstatt - Ancienne,L'Ill,47.731405,7.319518,666.0
+fr_hubeau,A116003004,L'Ill à Brunstatt,L'Ill,47.728956,7.314733,666.0
+fr_hubeau,A116003101,[L'Ancienne Ill] à Illzach,,47.765766,7.350425,
+fr_hubeau,A116003201,Le canal du Rhône au Rhin [Barrage de Zillisheim] à Zillisheim - Débit barrage de Zillisheim,Canal du Rhone au Rhin,47.697091,7.292027,
+fr_hubeau,A120020001,Le ruisseau de l'Alfeld à Sewen [Village],Ruisseau de l'Alfeld,47.806839,6.906196,11.3
+fr_hubeau,A120020101,La Doller à Sewen [Lerchenmatt],La Doller,47.800124,6.887821,3.3
+fr_hubeau,A120020201,La Doller à Sewen [Lerchenmatt amont],La Doller,47.800575,6.88891,5.2
+fr_hubeau,A120020301,La Doller à Sewen - Ancienne,La Doller,47.801825,6.895208,8.9
+fr_hubeau,A120020302,La Doller à Sewen,La Doller,47.800706,6.889294,8.9
+fr_hubeau,A120020501,La Doller à Sewen [Village],La Doller,47.806699,6.907429,
+fr_hubeau,A120050001,Le ruisseau de l'Alfeld à Sewen [Lac d'Alfeld],Ruisseau de l'Alfeld,47.817401,6.874408,
+fr_hubeau,A121000101,La Doller à Kirchberg,La Doller,47.793125,6.961421,60.0
+fr_hubeau,A122069001,Le ruisseau le Bourbach à Bourbach-le-Bas,Ruisseau le Bourbach,47.775283,7.058462,13.0
+fr_hubeau,A122201001,La Doller à Masevaux,La Doller,47.771364,7.002925,92.5
+fr_hubeau,A122201002,La Doller à Lauw,La Doller,47.765329,7.007845,92.5
+fr_hubeau,A123050001,Le ruisseau le Michelbach à Michelbach,Ruisseau le Michelbach,47.761037,7.106683,3.05
+fr_hubeau,A124020001,[Le canal Walch] à Burnhaupt-le-Haut [Pont d'Aspach],,47.744149,7.149783,
+fr_hubeau,A124020101,La Doller à Burnhaupt-le-Haut,La Doller,47.743688,7.147783,143.0
+fr_hubeau,A124052001,Le ruisseau le Baerenbach à Schweighouse-Thann,Ruisseau le Baerenbach,47.754997,7.172174,23.5
+fr_hubeau,A125020001,La Doller à Reiningue,La Doller,47.745487,7.232178,180.0
+fr_hubeau,A125020101,Le ruisseau le Dollerbaechlein à Pfastatt,Ruisseau le Dollerbaechlein,47.758114,7.303347,208.0
+fr_hubeau,A125020201,La Doller à Burnhaupt-le-Haut,La Doller,47.747206,7.253871,6.1
+fr_hubeau,A130000101,L'Ill à Sausheim,L'Ill,47.776633,7.35439,917.0
+fr_hubeau,A132030201,Le ruisseau le Dollerbaechlein à Reiningue,Ruisseau le Dollerbaechlein,47.748231,7.254434,
+fr_hubeau,A133003001,L'Ill à Ensisheim,L'Ill,47.866883,7.348211,1038.0
+fr_hubeau,A133043101,Le ruisseau Quatelbach à Mulhouse,Ruisseau Quatelbach,47.762506,7.35592,
+fr_hubeau,A133043301,Le ruisseau Quatelbach à Illzach,Ruisseau Quatelbach,47.769718,7.357086,
+fr_hubeau,A140020001,La Thur à Kruth [point IV],La Thur,47.943791,6.956372,
+fr_hubeau,A140020002,La Thur à Kruth [point IV] - 1,La Thur,47.943697,6.956473,
+fr_hubeau,A140202001,La Thur à Wildenstein,La Thur,47.976601,6.960847,7.6
+fr_hubeau,A142035101,Le ruisseau Rimbachruntz à Mollau,Ruisseau Rimbachruntz,47.871806,6.971994,0.77
+fr_hubeau,A143020001,La Thur à Willer-sur-Thur,La Thur,47.841498,7.071326,159.0
+fr_hubeau,A143020002,La Thur à Willer-sur-Thur,La Thur,47.841529,7.072008,159.0
+fr_hubeau,A143020003,La Thur à Willer-sur-Thur - Passerelle de la Gare,La Thur,47.84329,7.069428,159.0
+fr_hubeau,A143069001,Le ruisseau Wissbach à Willer-sur-Thur,Ruisseau Wissbach,47.851523,7.079793,21.0
+fr_hubeau,A146020001,La Thur à Ensisheim,La Thur,47.868549,7.336813,273.0
+fr_hubeau,A146020101,La Thur à Ensisheim [2],La Thur,47.860149,7.325091,272.0
+fr_hubeau,A146020301,La Thur à Staffelfelden,La Thur,47.827122,7.264433,249.0
+fr_hubeau,A146020302,La Thur à Pulversheim,La Thur,47.842763,7.28632,249.0
+fr_hubeau,A147003001,L'Ill à Oberhergheim,L'Ill,47.967633,7.398568,1290.0
+fr_hubeau,A147003101,L'Ill à Horbourg-Wihr [Pont de Horbourg],L'Ill,48.07208,7.394348,1320.0
+fr_hubeau,A147004001,L'Ill à Sundhoffen,L'Ill,48.041719,7.417832,1316.0
+fr_hubeau,A147004101,L'Ill à Meyenheim,L'Ill,47.913221,7.35988,
+fr_hubeau,A150020001,La Lauch à Linthal,La Lauch,47.941664,7.107787,28.3
+fr_hubeau,A150020002,La Lauch à Linthal - Saegmatten [Ancienne],La Lauch,47.940513,7.104868,28.3
+fr_hubeau,A150020003,La Lauch à Linthal - Schmeitzruntz,La Lauch,47.93649,7.092326,28.3
+fr_hubeau,A150020101,La Lauch à Linthal [Lac de la Lauch],La Lauch,47.935003,7.045813,5.2
+fr_hubeau,A150066001,La Lauch à Linthal [Schmeitzruntz],La Lauch,47.93707,7.096649,7.5
+fr_hubeau,A151020001,La Lauch à Buhl,La Lauch,47.922403,7.198284,68.1
+fr_hubeau,A151058001,Le ruisseau de Murbach à Buhl,Ruisseau de Murbach,47.922317,7.177723,7.6
+fr_hubeau,A152020001,La Lauch à Guebwiller,La Lauch,47.911077,7.212039,79.9
+fr_hubeau,A153030001,Le ruisseau l'Ohmbach à Westhalten [1],Ruisseau l'Ohmbach,47.953788,7.259975,41.2
+fr_hubeau,A153030002,Le ruisseau l'Ohmbach à Westhalten [1] - 2,Ruisseau l'Ohmbach,47.95126,7.26754,41.2
+fr_hubeau,A153030003,Le ruisseau l'Ohmbach à Westhalten [1] - 3,Ruisseau l'Ohmbach,47.953788,7.259975,41.2
+fr_hubeau,A156020001,La Lauch à Eguisheim,La Lauch,48.034372,7.347261,304.0
+fr_hubeau,A156020101,La Lauch à Rouffach,La Lauch,47.960327,7.310438,261.0
+fr_hubeau,A157022201,La Vieille Thur à Sainte-Croix-en-Plaine,La Vieille Thur,48.031053,7.354137,
+fr_hubeau,A157022401,La Vieille Thur à Ungersheim,La Vieille Thur,47.858884,7.311247,
+fr_hubeau,A160095201,Le ruisseau de Logelbach à Turckheim,Ruisseau de Logelbach,48.083538,7.26138,
+fr_hubeau,A161003001,L'Ill à Colmar [Ladhof],L'Ill,48.102531,7.384986,1784.0
+fr_hubeau,A161003101,Le canal de Colmar [Rigole d'alimentation de l'ill depuis le canal de Colmar_VNF] à Colmar - VNF_Débit d'alimentation et de soutien d'étiage de L'ill,Canal de Colmar,48.09495,7.386279,
+fr_hubeau,A200000101,La Fecht [Source] à Mittlach - source,La Fecht,47.997448,7.023559,
+fr_hubeau,A200000102,La Fecht [Source] à Mittlach - suivi des débits,La Fecht,47.997448,7.023559,
+fr_hubeau,A201010001,La Fecht à Muhlbach-sur-Munster,La Fecht,48.02442,7.090609,74.0
+fr_hubeau,A201010101,La Fecht à Metzeral,La Fecht,48.014,7.072251,68.6
+fr_hubeau,A202030001,La Petite Fecht à Stosswihr,Ruisseau la Petite Fecht,48.051812,7.110804,45.8
+fr_hubeau,A202030101,Le ruisseau de la Schlucht à Stosswihr [Sofflat],Ruisseau de la Schlucht,48.05094,7.043378,5.6
+fr_hubeau,A202030201,La Petite Fecht à Stosswihr [Grossmatt],Ruisseau la Petite Fecht,48.054243,7.065215,15.4
+fr_hubeau,A202030301,La Petite Fecht à Stosswihr - La Petite Fecht [aval RNN] à Stosswihr,Ruisseau la Petite Fecht,48.051836,7.046941,
+fr_hubeau,A203053001,Le ruisseau le Krebsbach à Soultzbach-les-Bains,Ruisseau le Krebsbach,48.043148,7.202235,24.0
+fr_hubeau,A204010001,La Fecht à Turckheim,La Fecht,48.085355,7.273658,231.0
+fr_hubeau,A204010101,La Fecht à Wintzenheim [La Forge],La Fecht,48.063426,7.232119,211.0
+fr_hubeau,A204010201,La Fecht à Wihr-au-Val,La Fecht,48.047566,7.207962,195.0
+fr_hubeau,A204010301,La Fecht [Dérivation Rive Gauche] à Wihr-au-Val - Dérivation,La Fecht,48.04891,7.207273,
+fr_hubeau,A204010401,La Fecht [Totale] à Wihr-au-Val - Station fictive,La Fecht,48.048226,7.207829,195.0
+fr_hubeau,A210020101,La Weiss à Orbey,La Weiss,48.126926,7.161617,33.6
+fr_hubeau,A211030001,La Béhine à Lapoutroie,La Bechine,48.151186,7.171245,38.4
+fr_hubeau,A212020001,La Weiss à Kaysersberg,La Weiss,48.154908,7.230915,120.0
+fr_hubeau,A212020002,La Weiss à Kaysersberg - Fréland-Gare [Ancienne],La Weiss,48.156624,7.215457,120.0
+fr_hubeau,A213020001,La Weiss à Sigolsheim,La Weiss,48.13044,7.30979,164.0
+fr_hubeau,A214010001,La Fecht à Ostheim,La Fecht,48.159713,7.369708,447.0
+fr_hubeau,A214010101,La Fecht à Bennwihr - ancienne,La Fecht,48.133381,7.353594,424.0
+fr_hubeau,A214010102,La Fecht à Bennwihr,La Fecht,48.132906,7.35303,424.0
+fr_hubeau,A215030001,Le ruisseau le Strengbach à Ribeauvillé,Ruisseau le Strengbach,48.200033,7.301209,31.7
+fr_hubeau,A215030101,Le ruisseau le Strengbach à Aubure,Ruisseau le Strengbach,48.21202,7.204665,0.8
+fr_hubeau,A215030301,Le ruisseau le Strengbach à Ribeauvillé - Le ruisseau le Strengbach à Ribeauvillé [aval ville],Ruisseau le Strengbach,48.186998,7.342032,
+fr_hubeau,A216010001,La Fecht à Guémar,La Fecht,48.187145,7.402653,514.0
+fr_hubeau,A216010201,[Dérivation de la Fecht] à Guémar - Dérivation,,48.186164,7.422824,
+fr_hubeau,A220000101,L'Ill à Illhaeusern,L'Ill,48.184666,7.432607,
+fr_hubeau,A222000101,Le ruisseau le Riedbrunnen à Colmar [Ried],Ruisseau le Riedbrunnen,48.161651,7.448495,
+fr_hubeau,A223030201,Le canal Vauban à Volgelsheim,Canal Vauban,48.010643,7.523278,
+fr_hubeau,A225020001,"Le ruisseau la Blind à Riedwihr [Pont D 21b, Ried]",Ruisseau la Blind,48.126225,7.446763,
+fr_hubeau,A226020001,Le ruisseau la Blind à Baldenheim [Ried],Ruisseau la Blind,48.255909,7.513109,
+fr_hubeau,A226020101,Le ruisseau la Blind à Ohnenheim,Ruisseau la Blind,48.189128,7.491112,
+fr_hubeau,A231020001,Le Giessen à Thanvillé,Le Giessen,48.318897,7.349004,99.0
+fr_hubeau,A232021001,La Liepvrette à Sainte-Marie-aux-Mines [Échery],La Liepvrette,48.232064,7.161557,18.8
+fr_hubeau,A232054001,Le ruisseau du Chaufour à Sainte-Marie-aux-Mines [Échery],Ruisseau du Chaufour,48.231255,7.162248,8.1
+fr_hubeau,A232070001,Le ruisseau Robinot à Sainte-Marie-aux-Mines [Brif],Ruisseau Robinot,48.243427,7.162292,6.4
+fr_hubeau,A232070301,La Liepvrette à Sainte-Marie-aux-Mines - La Liepvrette à Sainte-Marie-aux-Mines [Échery],La Liepvrette,48.232586,7.161481,
+fr_hubeau,A234021001,La Liepvrette à Lièpvre,La Liepvrette,48.27011,7.292618,108.0
+fr_hubeau,A234021101,La Liepvrette à la Vancelle [Hurst],La Liepvrette,48.278531,7.345265,127.0
+fr_hubeau,A235020001,Le Giessen à Sélestat - Pont RD1083,Le Giessen,48.271833,7.459819,260.0
+fr_hubeau,A235020002,Le Giessen à Sélestat - Amont,Le Giessen,48.272841,7.456647,260.0
+fr_hubeau,A235020003,Le Giessen à Sélestat - Aval,Le Giessen,48.278697,7.475315,260.0
+fr_hubeau,A236003001,L'Ill à Kogenheim,L'Ill,48.337015,7.546574,3056.0
+fr_hubeau,A236003301,Le ruisseau le Hanfgraben à Muttersholtz [Ried],Ruisseau le Hanfgraben,48.255577,7.522891,
+fr_hubeau,A236003302,Le ruisseau le Hanfgraben à Baldenheim [Ried],Ruisseau le Hanfgraben,48.25056,7.522997,
+fr_hubeau,A237003001,L'Ill à Osthouse,L'Ill,48.397643,7.651113,3160.0
+fr_hubeau,A237047001,Le ruisseau Hanfgraben à Sand,Ruisseau Hanfgraben,48.37263,7.627987,
+fr_hubeau,A237047101,L'Ill à Sand,L'Ill,48.379347,7.61777,
+fr_hubeau,A238077201,Le canal de décharge de l'Ill à Erstein,Canal de Decharge de l'Ill,48.41108,7.6738,
+fr_hubeau,A242020001,"La Zembs à Erstein [Krafft, Ried]",La Zembs,48.405555,7.687711,
+fr_hubeau,A251020001,L'Andlau à Andlau,L'Andlau,48.385861,7.421545,41.8
+fr_hubeau,A254020001,L'Andlau à Schaeffersheim,L'Andlau,48.442398,7.590513,158.0
+fr_hubeau,A261020001,L'Ehn à Niedernai,Ruisseau l'Ehn,48.451952,7.511774,57.6
+fr_hubeau,A270011001,La Bruche à Saulxures,La Bruche,48.404131,7.154609,39.0
+fr_hubeau,A271037001,Le ruisseau de la Chergoutte à Waldersbach [Belmont],Ruisseau de la Chergoutte,48.394149,7.243822,3.33
+fr_hubeau,A271071001,Le ruisseau la Rothaine à Natzwiller,Ruisseau la Rothaine,48.433789,7.266441,7.5
+fr_hubeau,A273011001,La Bruche à Russ [Wisches] - Ancienne,La Bruche,48.504758,7.274644,229.0
+fr_hubeau,A273011002,La Bruche à Russ [Wisches],La Bruche,48.504737,7.274851,229.0
+fr_hubeau,A273038001,Le ruisseau Bass de Russ à Russ,Ruisseau Bass de Russ,48.49614,7.253961,5.2
+fr_hubeau,A275038001,Le ruisseau la Magel à Rosheim [Rossberg],Ruisseau la Magel,48.492735,7.344242,1.0
+fr_hubeau,A275071001,Le ruisseau de Baschney à Grendelbruch,Ruisseau de Baschney,48.485177,7.319031,2.7
+fr_hubeau,A276011001,La Bruche [totale] à Mutzig,La Bruche,48.532779,7.448491,432.0
+fr_hubeau,A276011002,La Bruche [totale] à Mutzig,La Bruche,48.532779,7.448491,432.0
+fr_hubeau,A276075201,Le canal Couleaux à Mutzig,Canal Couleaux,48.534529,7.446035,
+fr_hubeau,A280020001,La Mossig à Wangenbourg-Engenthal [Engenthal],La Mossig,48.634867,7.30545,10.0
+fr_hubeau,A282000101,La Mossig à Wasselonne - Station partenaire commune Wasselonne,La Mossig,48.633727,7.426402,
+fr_hubeau,A284020001,La Mossig à Soultz-les-Bains,La Mossig,48.572843,7.488955,163.0
+fr_hubeau,A285011001,La Bruche à Wolxheim,La Bruche,48.566513,7.514301,615.0
+fr_hubeau,A286011001,La Bruche à Holtzheim - Ancienne,La Bruche,48.556803,7.633487,680.0
+fr_hubeau,A286011002,La Bruche à Oberschaeffolsheim - Ancienne,La Bruche,48.568728,7.656892,680.0
+fr_hubeau,A286011003,La Bruche à Holtzheim,La Bruche,48.558713,7.636942,680.0
+fr_hubeau,A286011101,Le ruisseau le Muhlbach à Osthoffen,Ruisseau le Muhlbach,48.583846,7.552493,
+fr_hubeau,A286011201,Le ruisseau le Muhlbach à Breuschwickersheim,Ruisseau le Muhlbach,48.577897,7.597445,
+fr_hubeau,A293020001,La Souffel à Mundolsheim,La Souffel,48.639518,7.730215,119.0
+fr_hubeau,A302009050,Le Rhin à Lauterbourg,Le Rhin,48.958118,8.195814,49300.0
+fr_hubeau,A312000101,La Moder à Obermodern-Zutzendorf,La Moder,48.844606,7.5446,144.0
+fr_hubeau,A315010001,La Moder à Schweighouse-sur-Moder [amont],La Moder,48.826175,7.730016,282.0
+fr_hubeau,A315020001,La Zinsel du Nord à Schweighouse-sur-Moder,La Zinsel du Nord,48.83018,7.725576,339.0
+fr_hubeau,A325021001,Le Falkensteinbach à Gundershoffen,Ruisseau le Falkensteinbach,48.895542,7.656669,192.0
+fr_hubeau,A330010001,La Moder à Schweighouse-sur-Moder,La Moder,48.822388,7.742593,622.0
+fr_hubeau,A331010001,La Moder à Kaltenhouse,La Moder,48.791401,7.842964,679.0
+fr_hubeau,A341020001,La Zorn à Saverne,La Zorn,48.728811,7.332793,185.0
+fr_hubeau,A343021001,La Zinsel du Sud à Eckartswiller [Oberhof],La Zinsel du Sud,48.799588,7.310495,92.3
+fr_hubeau,A348020001,La Zorn à Waltenheim-sur-Zorn,La Zorn,48.749634,7.633682,688.0
+fr_hubeau,A349020001,La Zorn à Hœrdt [2],La Zorn,48.711312,7.78089,750.0
+fr_hubeau,A349020002,La Zorn à Hœrdt [2] - 1,La Zorn,48.711759,7.774014,750.0
+fr_hubeau,A350010001,La Moder à Drusenheim,La Moder,48.761294,7.952085,1541.0
+fr_hubeau,A355005050,Le Rhin en Allemagne [Plittersdorf],Le Rhin,48.885498,8.136369,
+fr_hubeau,A361011001,La Sauer à Gœrsdorf,La Sauer,48.959106,7.757499,192.0
+fr_hubeau,A369011001,La Sauer à Beinheim - Forêt,La Sauer,48.859936,8.06849,541.0
+fr_hubeau,A369011002,La Sauer à Beinheim,La Sauer,48.865818,8.08589,541.0
+fr_hubeau,A373020001,Le Seltzbach à Niederrœdern,Ruisseau le Seltzbach,48.903598,8.048649,202.0
+fr_hubeau,A375005050,Le Rhin en Allemagne [Maxau],Le Rhin,49.038558,8.305047,
+fr_hubeau,A380020001,La Lauter à Wissembourg [Weiler],La Lauter,49.043419,7.903052,278.0
+fr_hubeau,A402061001,La Moselle à Fresse-sur-Moselle,La Moselle,47.866921,6.796285,71.0
+fr_hubeau,A405062001,La Moselle à Rupt-sur-Moselle,La Moselle,47.909445,6.685918,152.0
+fr_hubeau,A410000201,La Moselotte à la Bresse - Station de la Moselotte à La Bresse [Pont de Bramont],La Moselotte,48.003584,6.929248,
+fr_hubeau,A414020201,La Moselotte à Vagney [Zainvillers],La Moselotte,47.993393,6.715933,184.0
+fr_hubeau,A414020202,La Moselotte à Vagney [Zainvillers] - Ancienne,La Moselotte,47.995755,6.712743,184.0
+fr_hubeau,A417301001,La Cleurie à Cleurie,Ruisseau de la Cleurie,48.053183,6.690263,63.0
+fr_hubeau,A420063001,La Moselle à Saint-Nabord - Noirgueux,La Moselle,48.067078,6.611131,626.0
+fr_hubeau,A420063002,La Moselle à Remiremont,La Moselle,48.019772,6.597121,626.0
+fr_hubeau,A420063003,La Moselle à Remiremont - Pont Prieur,La Moselle,48.01901,6.599352,626.0
+fr_hubeau,A420063004,La Moselle à Remiremont - Pont Prieur,La Moselle,48.067078,6.611131,626.0
+fr_hubeau,A430000101,La Vologne à Xonrupt-Longemer [longemer1],La Vologne,48.059117,6.979568,6.0
+fr_hubeau,A430000201,Le ruisseau du Pheny à Gérardmer,,48.064378,6.85203,
+fr_hubeau,A430000301,La Vologne à Xonrupt-Longemer [longemer2],La Vologne,48.077882,6.941613,13.34
+fr_hubeau,A430000401,[ruisseau de xettes] à Gérardmer,,48.072216,6.861648,1.28
+fr_hubeau,A430000501,[ruisseau de la rochotte] à Gérardmer,,48.067073,6.864081,1.97
+fr_hubeau,A430000601,Le ruisseau du Pheny à Gérardmer - Le Pheny à Gérardmer [aval],Ruisseau du Pheny,48.064059,6.851949,
+fr_hubeau,A433301001,Le Neune à Laveline-devant-Bruyères,Ruisseau le Neune,48.185384,6.751787,96.0
+fr_hubeau,A436203001,La Vologne à Cheniménil,La Vologne,48.132892,6.603385,355.0
+fr_hubeau,A436203002,La Vologne à Cheniménil - Ancienne,La Vologne,48.13384,6.604512,355.0
+fr_hubeau,A440000201,Le ruisseau la Niche à Arches [Aneumenil],Ruisseau la Niche,48.100475,6.534353,
+fr_hubeau,A443064001,La Moselle à Épinal,La Moselle,48.165666,6.452981,1217.0
+fr_hubeau,A443064002,La Moselle à Épinal - Pont de Pierre,La Moselle,48.175203,6.449269,1217.0
+fr_hubeau,A444201001,Le Durbion à Vaxoncourt,Le Durbion,48.303968,6.409177,145.0
+fr_hubeau,A444201101,Le ruisseau le Saint-Oger à Deyvillers,Ruisseau le St-Oger,48.198305,6.521628,
+fr_hubeau,A455000201,La Moselle à Châtel-sur-Moselle,La Moselle,48.312435,6.391243,1491.0
+fr_hubeau,A463201001,L'Avière à Frizon,L'Aviere,48.29252,6.3671,105.0
+fr_hubeau,A500201001,L'Euron à Saint-Boingt,L'Euron,48.413934,6.442433,36.9
+fr_hubeau,A502000101,Le ruisseau le Loro à Villacourt,Ruisseau le Loro,48.450164,6.367018,
+fr_hubeau,A511061001,La Moselle à Tonnoy,La Moselle,48.536107,6.260215,1976.0
+fr_hubeau,A511061002,La Moselle à Velle-sur-Moselle,La Moselle,48.532281,6.263786,1976.0
+fr_hubeau,A511061003,La Moselle à Saint-Mard,La Moselle,48.506136,6.292144,1976.0
+fr_hubeau,A523011001,Le Madon à Begnécourt [Moulin d'Heucheloup],Le Madon,48.213999,6.149772,171.0
+fr_hubeau,A524201001,La Gitte à Velotte-et-Tatignécourt,Ruisseau la Gitte,48.259608,6.174695,114.0
+fr_hubeau,A526102001,Le Madon à Mirecourt - Crues,Le Madon,48.303258,6.136365,381.0
+fr_hubeau,A526102002,Le Madon à Mirecourt - Essai,Le Madon,48.302196,6.136369,381.0
+fr_hubeau,A526102003,Le Madon à Mirecourt - Ancienne,Le Madon,48.305331,6.137338,381.0
+fr_hubeau,A530301001,Le Colon à Xaronval,Le Colon,48.37497,6.192202,62.1
+fr_hubeau,A542201001,Le Brenon à Autrey,Le Brenon,48.53064,6.139586,139.0
+fr_hubeau,A542201101,Le Brenon à Houdreville,Le Brenon,48.505735,6.110971,136.0
+fr_hubeau,A543101001,Le Madon à Pulligny,Le Madon,48.545356,6.131546,943.0
+fr_hubeau,A550061001,La Moselle à Pont-Saint-Vincent,La Moselle,48.607446,6.100578,3070.0
+fr_hubeau,A562201001,La Bouvade à Bicqueley,La Bouvade,48.626437,5.909211,71.0
+fr_hubeau,A572301001,Le ruisseau l'Ingressin à Toul,Ruisseau l'Ingressin,48.676817,5.882087,54.7
+fr_hubeau,A573061001,La Moselle à Toul,La Moselle,48.669764,5.896402,3338.0
+fr_hubeau,A573061002,La Moselle à Toul - Toul aval 1,La Moselle,48.672838,5.898377,3338.0
+fr_hubeau,A573061003,La Moselle à Toul - Toul aval 2,La Moselle,48.67616,5.902471,3338.0
+fr_hubeau,A573061004,La Moselle à Toul - Historique,La Moselle,48.671504,5.896675,3338.0
+fr_hubeau,A584201001,Le Terrouin à Villey-Saint-Étienne,Le Terrouin,48.743751,5.991128,169.0
+fr_hubeau,A600101001,La Meurthe à Fraize,La Meurthe,48.18473,7.002529,67.0
+fr_hubeau,A600101101,La Meurthe à Plainfaing - La Meurthe à Plainfaing,La Meurthe,48.115312,7.039077,
+fr_hubeau,A605102001,La Meurthe à Saint-Dié-des-Vosges,La Meurthe,48.284422,6.956897,374.0
+fr_hubeau,A605102002,La Meurthe à Saint-Dié-des-Vosges - Historique,La Meurthe,48.284864,6.948963,374.0
+fr_hubeau,A605102003,La Meurthe à Saint-Dié-des-Vosges - Aval,La Meurthe,48.284383,6.956286,374.0
+fr_hubeau,A614201001,Le Rabodeau à Moyenmoutier,Le Rabodeau,48.381673,6.884612,153.0
+fr_hubeau,A615103001,La Meurthe à Raon-l'Étape,La Meurthe,48.402032,6.845062,727.0
+fr_hubeau,A623201001,La Plaine à Raon-l'Étape [La Trouche],La Plaine,48.41632,6.877879,116.0
+fr_hubeau,A626341001,Le ruisseau le Laxat à Hériménil,Ruisseau le Laxat,48.556568,6.509209,10.7
+fr_hubeau,A631101001,La Meurthe à Baccarat - aval,La Meurthe,48.449237,6.738613,939.0
+fr_hubeau,A631101003,La Meurthe à Baccarat - amont,La Meurthe,48.447733,6.740049,939.0
+fr_hubeau,A631101004,La Meurthe à Baccarat - Historique,La Meurthe,48.448965,6.738675,939.0
+fr_hubeau,A634101001,La Meurthe à Lunéville - Aval,La Meurthe,48.582851,6.481033,1105.0
+fr_hubeau,A634101002,La Meurthe à Lunéville - Amont,La Meurthe,48.582728,6.481852,1105.0
+fr_hubeau,A634101003,La Meurthe à Lunéville - Historique,La Meurthe,48.58286,6.481345,1105.0
+fr_hubeau,A640000101,La Vezouze à Cirey-sur-Vezouze,La Vezouze,48.582757,6.943052,76.0
+fr_hubeau,A643112001,La Vezouze à Blâmont - aval,La Vezouze,48.588128,6.843908,114.0
+fr_hubeau,A643112002,La Vezouze à Blâmont - amont,La Vezouze,48.588299,6.845033,114.0
+fr_hubeau,A643112003,La Vezouze à Frémonville,La Vezouze,48.587789,6.878771,114.0
+fr_hubeau,A644301001,Le ruisseau le Vacon à Barbas,Ruisseau le Vacon,48.576241,6.841379,35.4
+fr_hubeau,A648000101,La Blette à Montigny,La Blette,48.518136,6.800409,60.49
+fr_hubeau,A654111001,La Vezouze à Thiébauménil,La Vezouze,48.580949,6.624853,458.0
+fr_hubeau,A654301001,Le ruisseau des Amis à Marainviller,Ruisseau des Amis,48.597117,6.626502,35.6
+fr_hubeau,A657111001,La Vezouze à Lunéville,La Vezouze,48.594883,6.486774,559.0
+fr_hubeau,A657111002,La Vezouze à Lunéville - Historique,La Vezouze,48.597048,6.489138,559.0
+fr_hubeau,A662121201,La Mortagne à Autrey - Gare,La Mortagne,48.295897,6.686053,100.0
+fr_hubeau,A662121202,La Mortagne à Sainte-Hélène,La Mortagne,48.294773,6.686838,100.0
+fr_hubeau,A664031001,L'Arentèle à Sainte-Hélène - Pont Rouge,Ruisseau l'Arentele,48.308642,6.641837,55.0
+fr_hubeau,A664031002,L'Arentèle à Saint-Gorgon,Ruisseau l'Arentele,48.324169,6.645964,55.0
+fr_hubeau,A664031003,L'Arentèle à Saint-Gorgon - Aval,Ruisseau l'Arentele,48.325251,6.64718,55.0
+fr_hubeau,A670121001,La Mortagne à Roville-aux-Chênes,La Mortagne,48.368763,6.613858,300.0
+fr_hubeau,A673121001,La Mortagne à Moyen,La Mortagne,48.482589,6.566799,482.0
+fr_hubeau,A673122001,La Mortagne à Gerbéviller,La Mortagne,48.487068,6.524472,493.0
+fr_hubeau,A673122002,La Mortagne à Gerbéviller - Historique,La Mortagne,48.497563,6.510937,493.0
+fr_hubeau,A676101001,La Meurthe à Damelevières,La Meurthe,48.563225,6.383943,2280.0
+fr_hubeau,A681201001,Le Sanon à Lagarde,Le Sanon,48.68861,6.717402,73.0
+fr_hubeau,A686000101,Le Sanon à Crévic,Le Sanon,48.640577,6.410318,268.0
+fr_hubeau,A687201001,Le Sanon à Dombasle-sur-Meurthe,Le Sanon,48.627545,6.34156,284.0
+fr_hubeau,A690381001,Le ruisseau le Petit Rhône à Saint-Nicolas-de-Port,Ruisseau le Petit Rhone,48.61891,6.299661,21.4
+fr_hubeau,A692101001,La Meurthe à Laneuveville-devant-Nancy [la Madeleine],La Meurthe,48.642507,6.272227,2780.0
+fr_hubeau,A694102001,La Meurthe à Malzéville - débitmètre,La Meurthe,48.710667,6.179269,2960.0
+fr_hubeau,A694102003,La Meurthe à Malzéville - Ancienne,La Meurthe,48.704819,6.188937,2960.0
+fr_hubeau,A694102004,La Meurthe à Malzéville - Limni,La Meurthe,48.710667,6.179269,2960.0
+fr_hubeau,A695301001,L'Amezule à Lay-Saint-Christophe,L'Amezule,48.74685,6.198256,84.8
+fr_hubeau,A701061001,La Moselle à Custines,La Moselle Canalisee,48.789668,6.12175,6830.0
+fr_hubeau,A703062001,La Moselle à Blénod-lès-Pont-à-Mousson,La Moselle,48.863713,6.077695,6925.0
+fr_hubeau,A712201001,L'Esch à Jezainville,Ruisseau d'Esche,48.866376,6.043284,231.0
+fr_hubeau,A721301001,Le ruisseau le Trey à Vandières,Ruisseau de Trey,48.953802,6.031705,38.7
+fr_hubeau,A735201001,Le Rupt de Mad à Onville,Ruisseau le Rupt de Mad,49.012193,5.961533,358.0
+fr_hubeau,A740000101,La Moselle à Corny-sur-Moselle - Débitmètre,La Moselle Canalisee,49.031119,6.054053,7762.0
+fr_hubeau,A740000102,La Moselle à Corny-sur-Moselle - limnimètre,La Moselle Canalisee,49.031106,6.05423,7762.0
+fr_hubeau,A742000201,Le ruisseau de Montvaux à Châtel-Saint-Germain - Le Montvaux à Chatel Saint Germain [lavoir],Ruisseau de Montvaux,49.125798,6.079405,13.0
+fr_hubeau,A742000301,Le ruisseau de Montvaux à Sainte-Ruffine - Le Montvaux à sainte Ruffine [Goglo],Ruisseau de Montvaux,49.108484,6.09877,25.0
+fr_hubeau,A742000401,Le ruisseau de Montvaux à Moulins-lès-Metz - Le Montvaux à moulins les Metz [château],Ruisseau de Montvaux,49.104213,6.108067,26.0
+fr_hubeau,A743061001,La Moselle à Metz [Pont des Morts],La Moselle,49.122322,6.167186,7878.0
+fr_hubeau,A758102001,La Seille à Moyenvic,La Seille,48.780883,6.567827,352.0
+fr_hubeau,A758102002,La Seille à Vic-sur-Seille,La Seille,48.783361,6.53233,352.0
+fr_hubeau,A764201001,La Petite Seille à Château-Salins,La Petite Seille,48.817726,6.505677,143.0
+fr_hubeau,A770101001,La Seille à Chambrey,La Seille,48.783979,6.457076,560.0
+fr_hubeau,A782101001,La Seille à Nomeny,La Seille,48.88816,6.227563,925.0
+fr_hubeau,A786431001,Le ruisseau de Cherisey à Verny,Ruisseau de Cherisey,49.006014,6.206791,18.2
+fr_hubeau,A788101001,La Seille à Metz - Pont Lothaire aval,La Seille,49.100774,6.188152,1280.0
+fr_hubeau,A788101002,La Seille à Metz - Pont Lothaire amont,La Seille,49.100486,6.188175,1280.0
+fr_hubeau,A793061001,La Moselle à Hauconcourt,La Moselle,49.223252,6.197408,9387.0
+fr_hubeau,A793061002,La Moselle à Hagondange,La Moselle,49.255894,6.184818,9387.0
+fr_hubeau,A800621001,Le Ru de Vaux à Morgemoulin,Ruisseau de Vaux,49.234439,5.58187,42.0
+fr_hubeau,A802101001,L'Orne à Étain,L'Orne,49.21361,5.632484,135.0
+fr_hubeau,A807101001,L'Orne à Boncourt,L'Orne,49.162566,5.830467,399.0
+fr_hubeau,A812020101,L'Yron à Jarny [Droitaumont],L'Yron,49.14233,5.876081,154.0
+fr_hubeau,A812200001,L'Yron à Hannonville-Suzémont,L'Yron,49.098776,5.837081,131.0
+fr_hubeau,A818201001,L'Yron à Jarny [La Cartoucherie],L'Yron,49.156008,5.862013,383.0
+fr_hubeau,A820101001,L'Orne à Jarny [Labry],L'Orne,49.167701,5.881716,827.0
+fr_hubeau,A830020101,Le Woigot à Tucquegnieux,Ruisseau le Woigot,49.295329,5.88349,17.0
+fr_hubeau,A830082101,[Débordement minier dans le Woigot] à Mancieulles [CENTRE - C05 - Gal. du Woigot - BSS000KNBU],,49.278251,5.895733,
+fr_hubeau,A831030001,La Vallée à Mance,Ruisseau de la Vallee,49.268624,5.927075,35.0
+fr_hubeau,A832201001,Le Woigot à Briey,Ruisseau le Woigot,49.246953,5.933378,75.0
+fr_hubeau,A840101001,L'Orne à Moyeuvre-Grande,L'Orne,49.248631,6.041719,1144.0
+fr_hubeau,A840601001,[Débordement minier (inactif) dans l'Orne] à Moyeuvre-Grande [SUD - S05 - Gal. du tunnel de Moyeuvre - BSS000KNWD],,49.24775,6.032047,
+fr_hubeau,A841040101,[Débordement minier dans le Conroy] à Neufchef [CENTRE - C03 - Gal. de Bois d'Avril - BSS000KNJG],,49.310522,6.005484,
+fr_hubeau,A842020101,Le Conroy à Moyeuvre-Petite,Ruisseau le Conroy,49.285515,6.003351,69.0
+fr_hubeau,A843101001,L'Orne à Rosselange,L'Orne,49.256392,6.072001,1238.0
+fr_hubeau,A850061001,La Moselle à Uckange,La Moselle,49.316716,6.172719,10770.0
+fr_hubeau,A850061002,La Moselle à Uckange - Uckange essai,La Moselle,49.323014,6.169266,10770.0
+fr_hubeau,A851020501,[Débordement minier dans la Fensch] à Knutange [NORD - N14bis - Gal. des eaux de la Paix - BSS000HSBU],,49.345239,6.028179,
+fr_hubeau,A860304001,Le Veymerange à Thionville,Ruisseau le Veymerange,49.343331,6.15402,23.0
+fr_hubeau,A860304101,Le Veymerange à Terville - Le Veymerange à Terville,Ruisseau le Veymerange,49.343108,6.153263,19.0
+fr_hubeau,A861202001,La Fensch à Knutange,La Fensch,49.343537,6.035394,28.6
+fr_hubeau,A864030001,La Kiesel à Hettange-Grande,Ruisseau la Kiesel,49.395285,6.167345,43.0
+fr_hubeau,A871000101,Le Canner à Bettelainville - La Canner à Bettelainville,Ruisseau le Canner,49.250358,6.34053,32.8
+fr_hubeau,A873201001,Le Canner à Kœnigsmacker,Ruisseau le Canner,49.391885,6.27236,110.0
+fr_hubeau,A882000101,Le ruisseau de Boler à Gavisse - La boler à Gavisse,Ruisseau de Boler,49.431073,6.284603,58.0
+fr_hubeau,A885301001,Le ruisseau de Montenach à Sierck-les-Bains,Ruisseau de Montenach,49.435192,6.362941,47.0
+fr_hubeau,A888301001,Le ruisseau d'Apach à Manderen,Ruisseau d'Apach,49.440738,6.435471,7.2
+fr_hubeau,A890201001,L'Alzette à Audun-le-Tiche,L'Alzette,49.486755,5.96782,22.1
+fr_hubeau,A891030101,Le Kayl à Ottange,Ruisseau Kaelbach,49.445259,6.024385,42.3
+fr_hubeau,A891030102,Le Kayl à Ottange,Ruisseau Kaelbach,49.445259,6.024385,42.3
+fr_hubeau,A900105050,La Sarre à Laneuveville-lès-Lorquin,La Sarre,48.654579,7.008689,72.0
+fr_hubeau,A900105301,La Sarre à Lorquin - mesure de débit prélevé par VNF sur la sarre rouge,La Sarre,48.658589,7.011586,
+fr_hubeau,A900105302,La Sarre à Lorquin - Mesure de débit laissé par VNF à la sarre blanche après prélèvement,La Sarre,48.658589,7.011586,
+fr_hubeau,A901305050,La Sarre Rouge à Vasperviller,La Sarre Rouge,48.640085,7.06429,89.0
+fr_hubeau,A901305201,La Sarre Rouge à Nitting - Mesure de débit prélevé par VNF sur la Sarre Rouge,La Sarre Rouge,48.666114,7.033054,
+fr_hubeau,A901305202,La Sarre Rouge à Nitting - Mesure de débit laissé par VNF à la Sarre Rouge après prélèvement,La Sarre Rouge,48.666114,7.033054,
+fr_hubeau,A902101050,La Sarre à Hermelange,La Sarre,48.680322,7.014472,186.0
+fr_hubeau,A902101060,La Sarre à Hermelange - Ancienne,La Sarre,48.680322,7.014472,186.0
+fr_hubeau,A902102050,La Sarre à Sarrebourg,La Sarre,48.737125,7.050125,262.0
+fr_hubeau,A902102101,Le ruisseau de Gondrexange à Imling,Ruisseau de Gondrexange,48.709217,7.01947,
+fr_hubeau,A903000101,La Bievre à Réding,La Bievre,48.742836,7.085513,73.0
+fr_hubeau,A906215050,L'Isch à Postroff,L'Isch,48.849791,7.071531,147.0
+fr_hubeau,A907105050,La Sarre à Diedendorf,La Sarre,48.877289,7.055086,733.0
+fr_hubeau,A909106050,La Sarre à Keskastel,La Sarre,48.969738,7.038949,879.0
+fr_hubeau,A919205040,L'Albe à Sarralbe - Rech [Ancienne],L'Albe,48.982734,7.011638,406.0
+fr_hubeau,A919205050,L'Albe à Sarralbe - Eich,L'Albe,48.997419,7.0195,406.0
+fr_hubeau,A920107050,La Sarre à Sarralbe [centre],La Sarre,49.005197,7.03383,1303.0
+fr_hubeau,A923205030,L'Eichel à Diemeringen - Ancienne,Ruisseau l'Eichel,48.93976,7.187563,153.0
+fr_hubeau,A923205040,L'Eichel à Diemeringen,Ruisseau l'Eichel,48.941999,7.188167,153.0
+fr_hubeau,A926000101,L'Eichel à Oermingen,Ruisseau l'Eichel,49.000468,7.130287,277.0
+fr_hubeau,A930108040,La Sarre à Wittring,La Sarre,49.053225,7.150066,1716.0
+fr_hubeau,A931108050,La Sarre à Sarreinsming,La Sarre,49.086785,7.106763,1760.0
+fr_hubeau,A931108060,La Sarre à Sarreguemines - Centre,La Sarre,49.112328,7.071046,1760.0
+fr_hubeau,A931109050,La Sarre à Sarreguemines [Welferding],La Sarre,49.122383,7.044142,3740.0
+fr_hubeau,A932215050,L'Horn à Bousseviller,La Horn,49.127103,7.472093,95.0
+fr_hubeau,A937203050,La Blies en Allemagne [Blieskastel],La Blies,49.236744,7.263564,
+fr_hubeau,A937204050,La Blies en Allemagne [Reinheim],La Blies,49.136002,7.183912,
+fr_hubeau,A937205040,La Blies à Bliesbruck - fermée,La Blies,49.116256,7.177735,1815.0
+fr_hubeau,A937205050,La Blies à Bliesbruck - Pont,La Blies,49.116256,7.177735,1815.0
+fr_hubeau,A937205051,La Blies à Bliesbruck,La Blies,49.116147,7.175524,1815.0
+fr_hubeau,A937205301,La Blies à Frauenberg,La Blies,49.139233,7.128721,
+fr_hubeau,A940000101,La Sarre en Allemagne [Hanweiler],La Sarre,49.113598,7.06278,3674.0
+fr_hubeau,A953205050,Le Rosselle à Forbach,Ruisseau la Rosselle,49.187318,6.859058,190.0
+fr_hubeau,A953205060,Le Rosselle à Forbach - Ancienne,Ruisseau la Rosselle,49.187318,6.859058,190.0
+fr_hubeau,A961205050,La Bisten à Creutzwald,La Bisten,49.225789,6.688741,55.0
+fr_hubeau,A973121001,La Nied [Française] à Ancerville,La Nied,49.028617,6.383258,331.0
+fr_hubeau,A973731001,Le ruisseau Elvon à Bazoncourt,Ruisseau Elvon,49.036729,6.383486,16.2
+fr_hubeau,A975201001,La Nied [Française] à Condé-Northen [Pontigny],La Nied,49.146784,6.421311,499.0
+fr_hubeau,A983201001,La Nied Allemande à Faulquemont,La Nied Allemande,49.046536,6.61425,187.0
+fr_hubeau,A986201001,La Nied Allemande à Varize,La Nied Allemande,49.142442,6.446071,364.0
+fr_hubeau,A994202001,La Nied à Filstroff,La Nied,49.324381,6.545267,1170.0
+fr_hubeau,A994202002,La Nied à Bouzonville,La Nied,49.301285,6.539043,1170.0
+fr_hubeau,U204052001,La Jougnena à Jougne [La Ferrière] - amont,La Jougnena,46.739147,6.379423,33.0
+fr_hubeau,U204052002,La Jougnena à Jougne [La Ferrière],La Jougnena,46.733332,6.382565,33.0
+fr_hubeau,V240901001,L'Orbe aux Rousses,L'Orbe,46.516988,6.107204,19.0
+nl_rws,alblasserdam,Alblasserdam,,51.856606,4.656146,
+nl_rws,alblasserdam.pijlstoep,"Alblasserdam, Pijlstoep",,51.865838,4.645151,
+nl_rws,amerongen.beneden,"Amerongen, beneden",,51.974,5.404,
+nl_rws,amerongen.boven,"Amerongen, boven",,51.9753,5.4125,
+nl_rws,amerongen.eckenwiel,"Amerongen, Eck en Wiel",,51.983031,5.455764,
+nl_rws,andel.maas,"Andel, Maas",,51.794083,5.050327,
+nl_rws,andel.waal,"Andel, Waal",,51.794799,5.049162,
+nl_rws,arnhem.nederrijn,"Arnhem, Nederrijn",,51.975408,5.912023,
+nl_rws,bazeldijk,Bazeldijk,,51.900515,4.995334,
+nl_rws,benedenleeuwen,Beneden Leeuwen,,51.887902,5.499341,
+nl_rws,bergstoep.lek,"Bergstoep, Lek",,51.915782,4.775433,
+nl_rws,botlek.geulhaven,Botlek Geulhaven,,51.891814,4.312531,
+nl_rws,bovenleeuwen,Boven Leeuwen,,51.899393,5.579717,
+nl_rws,brakel,Brakel,,51.826764,5.104336,
+nl_rws,brienenoord,Brienenoord,,51.899898,4.525587,
+nl_rws,culemborg,Culemborg,,51.961,5.214,
+nl_rws,dalem,Dalem,,51.822,5.016527,
+nl_rws,dodewaard,Dodewaard,,51.900512,5.630518,
+nl_rws,dordrecht.oudemaas.benedenmerwede,"Dordrecht Oude Maas, Beneden Merwede",,51.82,4.671,
+nl_rws,driel.beneden,"Driel, beneden",,51.962992,5.802606,
+nl_rws,driel.boven,"Driel, boven",,51.96584,5.810635,
+nl_rws,erlecombeneden,Erlecom beneden,,51.860731,5.947704,
+nl_rws,erlecomboven,Erlecom boven,,51.862612,5.985328,
+nl_rws,goidschalxoord.oudemaas.meetboeiom1,"Goidschalxoord, Oude Maas, meetboei OM1",,51.830749,4.455269,
+nl_rws,gorinchem,Gorinchem,,51.826922,4.97552,
+nl_rws,gorinchembinnen,Gorinchem binnen,,51.836716,4.974415,
+nl_rws,gouda,Gouda,,52.00538,4.711439,
+nl_rws,gouda.hanepraaisluis,"Gouda, Hanepraaisluis",,52.007193,4.714179,
+nl_rws,gouda.hollandscheijssel,Gouda Hollandsche IJssel,,52.00658,4.71972,
+nl_rws,gouda.voorhaven,"Gouda, voorhaven",,51.996723,4.691184,
+nl_rws,gouderak,Gouderak,,51.985555,4.672432,
+nl_rws,haastrecht,Haastrecht,,52.002122,4.773018,
+nl_rws,hagestein,Hagestein,,51.990866,5.132711,
+nl_rws,hagestein.beneden,"Hagestein, beneden",,51.993,5.1315,
+nl_rws,hagestein.boven,"Hagestein, boven",,51.9895,5.1352,
+nl_rws,hardinxveld,Hardinxveld,,51.815838,4.876714,
+nl_rws,heinenoord,Heinenoord,,51.831949,4.455795,
+nl_rws,heinenoord.goidschalxoord,"Heinenoord, Goidschalxoord",,51.830298,4.451622,
+nl_rws,herwijnen,Herwijnen,,51.826765,5.104771,
+nl_rws,hollandscheijssel.0,"Hollandsche IJssel, 0",,52.008971,4.726533,
+nl_rws,hollandscheijssel.1,"Hollandsche IJssel, 1",,52.006863,4.717782,
+nl_rws,hollandscheijssel.10,"Hollandsche IJssel, 10",,51.960758,4.641021,
+nl_rws,hollandscheijssel.11,"Hollandsche IJssel, 11",,51.952959,4.644308,
+nl_rws,hollandscheijssel.13,"Hollandsche IJssel, 13",,51.936977,4.634363,
+nl_rws,hollandscheijssel.14,"Hollandsche IJssel, 14",,51.934631,4.620501,
+nl_rws,hollandscheijssel.15,"Hollandsche IJssel, 15",,51.926475,4.614403,
+nl_rws,hollandscheijssel.16,"Hollandsche IJssel, 16",,51.926655,4.600966,
+nl_rws,hollandscheijssel.17,"Hollandsche IJssel, 17",,51.921952,4.58859,
+nl_rws,hollandscheijssel.18,"Hollandsche IJssel, 18",,51.916286,4.579025,
+nl_rws,hollandscheijssel.19,"Hollandsche IJssel, 19",,51.910282,4.568625,
+nl_rws,hollandscheijssel.19p7,"Hollandsche IJssel, 19.7",,51.908232,4.559579,
+nl_rws,hollandscheijssel.2,"Hollandsche IJssel, 2",,52.001768,4.707096,
+nl_rws,hollandscheijssel.7,"Hollandsche IJssel, 7",,51.97581,4.654714,
+nl_rws,hollandscheijssel.8,"Hollandsche IJssel, 8",,51.971895,4.642422,
+nl_rws,hollandscheijssel.9,"Hollandsche IJssel, 9",,51.967482,4.631218,
+nl_rws,hollandseijssel.km12.ntb,"Hollandse IJssel, km 12, ntb",,51.944901,4.636616,
+nl_rws,hoogvliet,Hoogvliet,,51.879571,4.326418,
+nl_rws,huissen.nederrijn,"Huissen, Nederrijn",,51.933324,5.962108,
+nl_rws,jaarsveld,Jaarsveld,,51.969939,4.978721,
+nl_rws,kinderdijk.lek,Kinderdijk Lek,,51.8883,4.62599,
+nl_rws,kinderdijk.lek.km984,"Kinderdijk, Lek, km 984",,51.880817,4.626168,
+nl_rws,kinderdijk.lek.km988,"Kinderdijk, Lek, km 988",,51.890778,4.637621,
+nl_rws,kinderdijk.linkeroever.km988.8,Kinderdijk Linkeroever (kilometer 988.8),,51.8883,4.62599,
+nl_rws,krimpenaandeijssel.hollandscheijssel,"Krimpen aan de IJssel, Hollandsche IJssel",,51.9165,4.579,
+nl_rws,krimpenaandeijssel.km15.ro,"Krimpen aan de IJssel, km 15, ro",,51.924528,4.612227,
+nl_rws,krimpenaandelek.lek,"Krimpen aan de Lek, Lek",,51.890722,4.628906,
+nl_rws,lageweg.hollandscheijssel.groen12,Lichtopstand Rood 12 Hollandsche IJssel,,51.945129,4.636945,
+nl_rws,lageweg.hollandscheijssel.groen18,Lichtopstand Groen 18 Hollandsche IJssel,,51.957339,4.644601,
+nl_rws,lageweg.hollandscheijssel.groen26,Lichtopstand Groen 26 Hollandsche IJssel,,51.971488,4.641844,
+nl_rws,lageweg.hollandscheijssel.groen30,Lichtopstand Groen 30 Hollandsche IJssel,,51.978059,4.664449,
+nl_rws,lageweg.hollandscheijssel.groen35,Lichtopstand Rood 35 Hollandsche IJssel,,51.994356,4.684584,
+nl_rws,lek.km985,"Lek, km. 985",,51.89257,4.678719,
+nl_rws,lek.km986,"Lek, km. 986",,51.889596,4.665546,
+nl_rws,lek.km987,"Lek, km. 987",,51.889579,4.651282,
+nl_rws,lek.km988,"Lek, km. 988",,51.891114,4.636642,
+nl_rws,lek.km989,"Lek, km. 989",,51.889324,4.622596,
+nl_rws,lekkerkerk.lek,"Lekkerkerk, Lek",,51.89392,4.691018,
+nl_rws,lexkesveer,Lexkesveer,,51.961091,5.689393,
+nl_rws,lobith.bovenrijn.haven,"Lobith, Bovenrijn, haven",,51.857505,6.083651,
+nl_rws,lobith.bovenrijn.tolkamer,"Lobith, Bovenrijn, Tolkamer",,51.8495,6.1024,
+nl_rws,lobith.ponton,"Lobith, ponton",,51.854205,6.091178,
+nl_rws,loevestein.waal.km951.ro,"Loevestein, Waal, km 951, ro",,51.821595,5.022418,
+nl_rws,maassluis,Maassluis,,51.917507,4.249788,
+nl_rws,millingenaanderijn,Millingen a/d Rijn,,51.872957,6.034838,
+nl_rws,millingenaanderijn.pannerdensekop,Millingen a/d Rijn Pannerdense Kop,,51.872,6.0417,
+nl_rws,moordrecht.zuid.km6ntb,"Moordrecht, zuid, km 6 ntb",,51.978721,4.663182,
+nl_rws,nieuwemaas.990,"Nieuwe Maas, 990",,51.891361,4.608411,
+nl_rws,nieuwemaas.991,"Nieuwe Maas, 991",,51.894192,4.594793,
+nl_rws,nieuwemaas.992,"Nieuwe Maas, 992",,51.900321,4.584136,
+nl_rws,nieuwemaas.993,"Nieuwe Maas, 993",,51.903592,4.570854,
+nl_rws,nieuwemaas.994,"Nieuwe Maas, 994",,51.905101,4.556614,
+nl_rws,nieuwemaas.995,"Nieuwe Maas, 995",,51.903912,4.544909,
+nl_rws,nieuwewaterweg.meetboeinw2,"Nieuwe Waterweg, meetboei NW2",,51.89844,4.296041,
+nl_rws,nieuwpoort.lek,Nieuwpoort Lek,,51.939076,4.863898,
+nl_rws,nijmegen,Nijmegen,,51.850241,5.85991,
+nl_rws,nijmegen.maaswaalkanaal.inlaatweurt,Nijmegen Maaswaalkanaal Inlaat Weurt,,51.84111,5.81146,
+nl_rws,nijmegen.waal,"Nijmegen, Waal",,51.853,5.854,
+nl_rws,noord.981,"Noord, 981",,51.859825,4.650897,
+nl_rws,noord.982,"Noord, 982",,51.866749,4.641462,
+nl_rws,noord.983,"Noord, 983",,51.873297,4.632278,
+nl_rws,noord.984,"Noord, 984",,51.881185,4.626074,
+nl_rws,ochten,Ochten,,51.903374,5.563024,
+nl_rws,opperduit.lek,Opperduit Lek,,51.89628,4.719806,
+nl_rws,pannerden.pannerdenschkanaal,"Pannerden, Pannerdensch kanaal",,51.87475,6.03778,
+nl_rws,pannerden.regelwerk.beneden,"Pannerden, regelwerk, beneden",,51.888635,6.029691,
+nl_rws,pannerden.regelwerk.boven,"Pannerden, regelwerk, boven",,51.888013,6.030013,
+nl_rws,papendrecht,Papendrecht,,51.822533,4.723611,
+nl_rws,parksluis,Parksluis,,51.906535,4.464452,
+nl_rws,pernis,Pernis,,51.896583,4.390528,
+nl_rws,poortershaven.ro,"Poortershaven, ro",,51.940318,4.202026,
+nl_rws,poortugaal,Poortugaal,,51.842247,4.396084,
+nl_rws,puttershoek,Puttershoek,,51.811648,4.565993,
+nl_rws,ravenswaay.beneden,"Ravenswaay, beneden",,51.946648,5.376294,
+nl_rws,remmerden,Remmerden,,51.969655,5.535344,
+nl_rws,rhenen.grebbeberg,Rhenen Grebbeberg,,51.949389,5.589806,
+nl_rws,rijswijk.betuwepand,"Rijswijk, Betuwepand",,51.950645,5.368877,
+nl_rws,rijswijk.drielandenpunt,Rijswijk Drielandenpunt,,51.95187,5.35958,
+nl_rws,rotterdam.brienenoordbrug,"Rotterdam, Brienenoordbrug",,51.90525,4.542468,
+nl_rws,rotterdam.ijzerwerkerkade,Rotterdam IJzerwerkerkade,,51.89947,4.51838,
+nl_rws,rotterdam.kuip,Rotterdam Kuip,,51.899467,4.518375,
+nl_rws,rotterdam.lekhaven,"Rotterdam, Lekhaven",,51.904099,4.429597,
+nl_rws,rotterdam.nieuwemaas.boerengat,"Rotterdam, Nieuwe Maas, Boerengat",,51.9184,4.5003,
+nl_rws,rozenburgsesluis.noordzijde,"Rozenburgsesluis, noordzijde",,51.895774,4.228892,
+nl_rws,rozenburgsesluis.zuidzijde,"Rozenburgsesluis, zuidzijde",,51.891244,4.229823,
+nl_rws,schoonhoven,Schoonhoven,,51.942,4.85,
+nl_rws,schuwacht.lek,"Schuwacht, Lek",,51.89061,4.656626,
+nl_rws,sintandries.waal,"Sint Andries, Waal",,51.798608,5.357049,
+nl_rws,sintandries.waalbeneden,"Sint Andries, Waal beneden",,51.820778,5.32266,
+nl_rws,sintandries.waalboven,"Sint Andries, Waal boven",,51.809396,5.370366,
+nl_rws,sliedrecht,Sliedrecht,,51.816118,4.784182,
+nl_rws,slikkerveer,Slikkerveer,,51.892348,4.602728,
+nl_rws,spijkenisse.beerenplaat,"Spijkenisse, Beerenplaat",,51.839573,4.420907,
+nl_rws,spijkenisse.oudemaas,"Spijkenisse, Oude Maas",,51.861661,4.333954,
+nl_rws,spijkenisse.oudemaas.brug,"Spijkenisse, Oude Maas, Brug",,51.859612,4.33986,
+nl_rws,streefkerk,Streefkerk,,51.907628,4.751275,
+nl_rws,streefkerk.lek,"Streefkerk, Lek",,51.904785,4.739312,
+nl_rws,tiel.haven,"Tiel, haven",,51.887763,5.441528,
+nl_rws,tiel.waal,"Tiel, Waal",,51.882384,5.440687,
+nl_rws,veen,Veen,,51.780042,5.111874,
+nl_rws,vianen,Vianen,,51.995281,5.098542,
+nl_rws,vlaardingen,Vlaardingen,,51.899639,4.349048,
+nl_rws,vreeswijk,Vreeswijk,,52.009863,5.107405,
+nl_rws,waal.linkeroever,"Waal, linkeroever",,51.853846,5.879398,
+nl_rws,waal.rechteroever,"Waal, rechteroever",,51.855478,5.876077,
+nl_rws,westervoort.hondbroekschepleij.ijssel,Westervoort Hondsbroeksche Pleij IJssel,,51.959934,5.950237,
+nl_rws,westervoort.hondsbroekschepleij.geul,"Westervoort, Hondsbroeksche Pleij, Geul",,51.956117,5.953158,
+nl_rws,westervoort.hondsbroekschepleij.ijssel,"Westervoort, Hondsbroeksche Pleij, IJssel",,51.959933,5.950239,
+nl_rws,westervoort.ijsselkop,Westervoort IJsselkop,,51.9507,5.953,
+nl_rws,wijkbijduurstede,Wijk bij Duurstede,,51.964437,5.342533,
+nl_rws,zaltbommel,Zaltbommel,,51.815154,5.244645,
+nl_rws,zoelen,Zoelen,,51.921115,5.42994,
+nl_rws,zoelen.beuningengemaal,Zoelen Beuningengemaal,,51.92096,5.43391,
