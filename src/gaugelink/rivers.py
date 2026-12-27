@@ -21,6 +21,9 @@ REACH_WITHOUT_AREA_KM = 1.0
 #: How far a published area may lie outside what the piece drains.
 FITS = np.log(1.2)
 FITS_ROUGHLY = np.log(1.5)
+#: Below a split, an agency may count only part of the land above it, but not less than this
+#: part of all the land. A gauge that drains less may be on a brook that the map leaves out.
+SMALLEST_PART = 0.05
 
 #: What a km of distance costs, against an area that is off by a factor (natural log).
 COST_PER_KM = 0.15
@@ -134,7 +137,15 @@ def choose(found, rivers, km_below, area, borrowed) -> pd.DataFrame:
     all_near = found.assign(upland=upland[found.piece], area=area[found.row])
     least = np.maximum(all_near.upland - catch[found.piece], 0.5)
     off = np.maximum(np.log(least / all_near.area), np.log(all_near.area / all_near.upland))
-    all_near["off"] = off.clip(lower=0)
+    own = rivers.get("OWN_SKM", rivers.UPLAND_SKM).to_numpy(float)[found.piece]
+    smallest = np.maximum(own / np.exp(FITS), SMALLEST_PART * all_near.upland)
+    all_near["part"] = (
+        (own < all_near.upland)
+        & all_near.area.between(smallest, least)
+        & (off > FITS_ROUGHLY)
+        & (all_near.km <= REACH_WITHOUT_AREA_KM)
+    )
+    all_near["off"] = off.clip(lower=0).mask(all_near.part, FITS_ROUGHLY)
     known = all_near.area.notna()
     all_near["score"] = np.where(
         known,
@@ -181,7 +192,9 @@ def _judge_by_area(gauge) -> tuple[str, str]:
         whose = "its twin's" if gauge.borrowed else "the published"
         return "none", f"no river here drains {whose} {_size(gauge.area)}"
     whose = "its twin's area" if gauge.borrowed else "published area"
-    if gauge.off <= FITS:
+    if gauge.part:
+        why = f"{whose} counts only part of the land above a split, {_distance(gauge.km)} from the river"
+    elif gauge.off <= FITS:
         why = f"{whose} fits, {_distance(gauge.km)} from the river"
     else:
         percent = 100 * np.expm1(gauge.off)

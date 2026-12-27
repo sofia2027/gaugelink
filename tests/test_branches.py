@@ -273,6 +273,25 @@ def test_a_gauge_on_a_missing_bit_finds_its_branch(placed):
     assert placed.branch_first.dtype == placed.branch_last.dtype == "Int64"
 
 
+@pytest.mark.parametrize(
+    "x, y, area, river_id",
+    [
+        (28, -13, 5_000, 20_000_221),  # on South, where 10,320 km2 drain to
+        (39, -2, 5_000, 20_000_221),  # on its missing bit
+        (28, -13, 300, None),  # so little may belong to a brook that the map leaves out
+        (29, -14.1, 5_000, None),  # 1.5 km from South
+        (30, 0, 5_000, None),  # on the main river
+        (8, 0.3, 5_000, None),  # below the place where North joins it again
+    ],
+)
+def test_an_agency_may_count_only_part_of_the_land_above_a_split(split_map, x, y, area, river_id):
+    gauge = gl.place(table([("a", x, y)]).assign(drainage_area_km2=area)).iloc[0]
+    assert gauge.sure == ("middle" if river_id else "none")
+    if river_id:
+        assert (gauge.river_id, gauge.drains_km2) == (river_id, area)
+        assert gauge.why.startswith("published area counts only part of the land above a split")
+
+
 def test_a_gauge_on_the_maps_own_pieces_keeps_its_numbers(placed, monkeypatch):
     numbers = ["river_id", "km_to_mouth", "branch_first", "branch_last"]
     on_map = ~placed.gauge.isin(["gap", "gap2"])

@@ -138,6 +138,16 @@ def test_no_river_with_the_right_size(rivers):
 
 
 @pytest.mark.parametrize(
+    ("area", "sure"), [(6_500, "none"), (7_000, "middle"), (30_000, "middle"), (59_000, "high")]
+)
+def test_below_a_split_the_area_counts_the_rivers_own_land_or_more(rivers, area, sure):
+    # This piece has 8,000 km2 of its own. The other 52,000 km2 are above a split.
+    rivers["OWN_SKM"] = rivers.UPLAND_SKM
+    rivers.loc[rivers.HYRIV_ID == 20_000_102, "UPLAND_SKM"] = 60_000.0
+    assert one(rivers, 35, 0, area).sure == sure
+
+
+@pytest.mark.parametrize(
     ("y", "sure"), [(0.9, "high"), (1.1, "middle"), (1.9, "middle"), (2.1, "low")]
 )
 def test_the_further_away_the_less_sure(rivers, y, sure):

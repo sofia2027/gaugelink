@@ -10,7 +10,8 @@ six columns, checks every split against the map, and saves the list.
 
 Leave ``last_id`` empty when the branch keeps its name until it joins its river again, or until
 the sea. The tool fills it in. Where the branch flows into another river before that, write
-down the last piece above that place. The column "bigger river after" helps to find it.
+down the last piece above that place. The column "bigger river after" helps to find it. Where
+the branch gives its name to the river that it joins, write down the last piece with that name.
 
 Where two branches come together, the one that is first in the list gives its name to the rest.
 """
@@ -83,8 +84,8 @@ def check(by_hand, found, river_map, network) -> pd.DataFrame:
 
     rows = []
     for i, split in enumerate(found.itertuples()):
-        way, joins = _way(split.starts, split.leaves, below, network)
         last = row([by_hand.last_id.iloc[i]])[0]
+        way, joins = _way(split.starts, split.leaves, below, network, last)
         problem = []
         if joins and below[way[-1]] == split.leaves:
             problem.append("the branch flows back into the river above the split")
@@ -123,12 +124,12 @@ def _rows(river_map):
     return row, row(river_map.NEXT_DOWN)
 
 
-def _way(start: int, leaves: int, below, network) -> tuple[list[int], bool]:
+def _way(start: int, leaves: int, below, network, last: int = -1) -> tuple[list[int], bool]:
     """The pieces from the start of a branch down to where it joins its river again or ends, and
-    whether it joins."""
+    whether it joins. Further down when its ``last`` piece is below that place."""
     way = [start]
     while (following := below[way[-1]]) >= 0:
-        if _is_above(network, leaves, following):
+        if _is_above(network, leaves, following) and (last < 0 or last in way):
             return way, True
         way.append(following)
     return way, False

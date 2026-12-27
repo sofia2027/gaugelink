@@ -96,7 +96,8 @@ def add(river_map, network, splits) -> tuple[gpd.GeoDataFrame, rivers.Network]:
 
     ``splits`` has the splits of this region. The extra pieces have the ``HYRIV_ID`` of the
     piece they flow into. Their numbers are that piece's ``first`` twice, a range with nothing
-    in it: no side stream flows into them.
+    in it: no side stream flows into them. ``OWN_SKM`` is the land without any branches, as the
+    map has it.
     """
     if not len(splits):
         return river_map, network
@@ -116,11 +117,13 @@ def add(river_map, network, splits) -> tuple[gpd.GeoDataFrame, rivers.Network]:
             "LENGTH_KM": found.km.to_numpy(),
             "CATCH_SKM": 0.0,
             "UPLAND_SKM": _above_split(found, drains, river_map),
+            "OWN_SKM": 0.0,
         },
         geometry=found.line.to_numpy(),
         crs=river_map.crs,
     )
-    longer = pd.concat([river_map[_FROM_MAP].assign(UPLAND_SKM=drains), bits], ignore_index=True)
+    river_map = river_map[_FROM_MAP].assign(UPLAND_SKM=drains, OWN_SKM=river_map.UPLAND_SKM)
+    longer = pd.concat([river_map, bits], ignore_index=True)
     upper_end = network.km_below[starts] + river_map.LENGTH_KM.to_numpy(float)[starts]
     return longer, rivers.Network(
         first=np.append(first, first[starts]),
