@@ -29,11 +29,11 @@ PIECES = [
     (223, (44, -12), (36, -6), 30, 30, 221),
     (231, (33, 13), (20, 30), 40, 40, 0),
 ]
-#   branch  leaves at  more points of the missing bit  leaves piece  starts with piece
+#   branch  leaves at  more points of the missing bit  leaves piece  first and last piece
 SPLITS = [
-    ("North", (58, 0), [], 202, 211),
-    ("South", (40, 0), [(38, -4)], 202, 221),
-    ("Third", (36, 9.6), [], 212, 231),
+    ("North", (58, 0), [], 202, 211, 212),
+    ("South", (40, 0), [(38, -4)], 202, 221, 222),
+    ("Third", (36, 9.6), [], 212, 231, 231),
 ]
 
 
@@ -66,6 +66,7 @@ def listed(splits=SPLITS):
             "via": ["; ".join("{} {}".format(*at(*p)) for p in s[2]) for s in splits],
             "river_id": [20_000_000 + s[3] for s in splits],
             "branch_id": [20_000_000 + s[4] for s in splits],
+            "last_id": [20_000_000 + s[5] for s in splits],
             "source": "made up",
         }
     )
@@ -108,7 +109,7 @@ def test_the_list_of_splits_is_complete():
 
 def test_splits_gives_a_copy_without_the_numbers_for_walking():
     mine = gl.splits()
-    assert list(mine.columns) == ["region", "river", "branch", "lat", "lon", "river_id", "branch_id", "source"]
+    assert list(mine.columns) == [c for c in branches.BY_HAND if c != "via"]
     mine.loc[:, "branch"] = "changed"
     assert "changed" not in set(gl.splits().branch)
 
@@ -132,18 +133,22 @@ def test_the_pieces_of_a_branch_drain_the_land_above_the_split():
 
 FED_TWICE = {
     "by one piece": (
-        [("North", (58, 0), [], 202, 211), ("Late", (45, 0), [], 202, 212)],
+        [("North", (58, 0), [], 202, 211, 212), ("Late", (45, 0), [], 202, 212, 212)],
         {211: 10_075, 212: 10_307.5},
         {"North": 10_025, "Late": 10_187.5},
     ),
     "by two pieces, one above the other": (
-        [("North", (70, 0), [], 201, 211), ("Late", (45, 0), [], 202, 212)],
+        [("North", (70, 0), [], 201, 211, 212), ("Late", (45, 0), [], 202, 212, 212)],
         {211: 7_550, 212: 10_307.5},
         {"North": 7_500, "Late": 10_187.5},
     ),
     # South gets 10,250 km2 from the main river, and 64 more that only North has.
     "by the river and by its other branch": (
-        [("North", (58, 0), [], 202, 211), ("South", (40, 0), [], 202, 221), ("Side", (36, 9.6), [], 212, 222)],
+        [
+            ("North", (58, 0), [], 202, 211, 212),
+            ("South", (40, 0), [], 202, 221, 222),
+            ("Side", (36, 9.6), [], 212, 222, 222),
+        ],
         {212: 10_145, 221: 10_360, 222: 10_624},
         {"South": 10_250, "Side": 10_089},
     ),
@@ -287,6 +292,19 @@ def test_downstream_follows_every_branch(placed):
     }
 
 
+def test_the_name_of_a_branch_ends_where_it_flows_into_another_river(placed, monkeypatch):
+    # The same river, but its lowest piece on that side belongs to the river that South meets.
+    splits = numbered([(*s[:5], 221) if s[0] == "South" else s for s in SPLITS])
+    before = gl.downstream(placed, "top")
+    monkeypatch.setattr(branches, "known", lambda: splits)
+    down = gl.downstream(placed, "top")
+    _, branch = walked(down)
+    assert (branch["gap2"], branch["south"], branch["sea"]) == ("South", "South", "")
+    pd.testing.assert_frame_equal(down.drop(columns="branch"), before.drop(columns="branch"))
+    links = linked(gl.links(placed))
+    assert links["gap2", "south"][1] == "South" and links["south", "sea"][1] == ""
+
+
 def test_downstream_from_a_branch_stays_on_it(placed):
     assert list(gl.downstream(placed, "south").gauge) == ["sea"]
     assert list(gl.downstream(placed, "main").gauge) == ["mouth"]
@@ -420,6 +438,7 @@ def test_many_splits_in_a_row_are_quick(monkeypatch):
             "leaves_km": [1000.0 - 10 * i for i in range(count)],
             "starts_first": [100 + 10 * i for i in range(count)],
             "starts_km": [1000.5 - 10 * i for i in range(count)],
+            "ends_first": [100 + 10 * i for i in range(count)],
         }
     )
     monkeypatch.setattr(branches, "known", lambda: splits)

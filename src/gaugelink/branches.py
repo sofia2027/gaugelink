@@ -19,13 +19,14 @@ from . import rivers
 
 #: What is written down for each split. The branch leaves the river at ``lat``, ``lon`` on the
 #: piece ``river_id``, and starts on the map with the piece ``branch_id``. In between it is
-#: missing. ``via`` has more points of that bit, as "lat lon; lat lon".
-BY_HAND = ["region", "river", "branch", "lat", "lon", "via", "river_id", "branch_id", "source"]
+#: missing. ``via`` has more points of that bit, as "lat lon; lat lon". The piece ``last_id`` is
+#: the last one with the name of the branch: below it, its water is in another river.
+BY_HAND = ["region", "river", "branch", "lat", "lon", "via", "river_id", "branch_id", "last_id", "source"]
 
 #: What walking needs, so that it works without the map. ``tools/splits.py`` fills this in.
 #: Both ``km`` are distances from the split to the end of the river on the map, first along the
 #: river itself, then along the branch.
-NUMBERS = ["leaves_first", "leaves_last", "leaves_km", "starts_first", "starts_km"]
+NUMBERS = ["leaves_first", "leaves_last", "leaves_km", "starts_first", "starts_km", "ends_first"]
 
 _FROM_MAP = ["HYRIV_ID", "NEXT_DOWN", "LENGTH_KM", "CATCH_SKM", "UPLAND_SKM", "geometry"]
 
@@ -34,8 +35,8 @@ def splits() -> pd.DataFrame:
     """The places where gaugelink knows that a river splits.
 
     One row per split: the ``branch`` that leaves the ``river`` at ``lat``, ``lon``, and the
-    ``source`` where this can be checked. ``river_id`` and ``branch_id`` are the pieces of
-    HydroRIVERS on both sides of the gap between them.
+    ``source`` where this can be checked. The other three are pieces of HydroRIVERS: the branch
+    leaves ``river_id``, starts with ``branch_id``, and keeps its name down to ``last_id``.
     """
     return known().drop(columns=["via", *NUMBERS])
 
@@ -55,7 +56,7 @@ def locate(splits, river_map, network) -> pd.DataFrame:
     the map is missing, ``km`` its length. NUMBERS come with it.
     """
     row = pd.Index(river_map.HYRIV_ID).get_indexer
-    leaves, starts = row(splits.river_id), row(splits.branch_id)
+    leaves, starts, ends = row(splits.river_id), row(splits.branch_id), row(splits.last_id)
     lat, lon = splits.lat.to_numpy(float), splits.lon.to_numpy(float)
     on_river = rivers.near(river_map.iloc[leaves], lat, lon)
     on_river = on_river[on_river.row == on_river.piece].set_index("row").reindex(range(len(splits)))
@@ -83,6 +84,7 @@ def locate(splits, river_map, network) -> pd.DataFrame:
             "leaves_km": (network.km_below[leaves] + (1 - along) * length[leaves]).round(3),
             "starts_first": network.first[starts],
             "starts_km": (network.km_below[starts] + length[starts] + km).round(3),
+            "ends_first": network.first[ends],
         },
         index=splits.index,
     )

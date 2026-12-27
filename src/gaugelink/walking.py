@@ -203,8 +203,11 @@ def _sites(gauges: pd.DataFrame) -> _Sites:
         starts=position[count:],
         branch=np.full(len(rows), "", dtype=object),
     )
-    for name, leaves, starts in reversed(list(zip(splits.branch, sites.leaves, sites.starts))):
-        sites.branch[np.setdiff1d(_down(sites, starts), _down(sites, leaves))] = name
+    # Going down a river, the numbers get smaller. Of two branches, the first in the list counts.
+    numbers = rows["from"].to_numpy()
+    for name, start, last in reversed(list(zip(splits.branch, sites.starts, splits.ends_first))):
+        below = _down(sites, start)
+        sites.branch[below[numbers[below] >= 2 * last]] = name
     return sites
 
 
