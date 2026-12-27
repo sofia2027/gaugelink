@@ -226,3 +226,159 @@ def test_a_gauge_on_the_maps_own_pieces_keeps_its_numbers(placed, monkeypatch):
         pd.DataFrame(placed.loc[on_map, numbers]), pd.DataFrame(without.loc[on_map, numbers])
     )
     assert list(without.sure[~on_map]) == ["none", "none"]
+
+
+# Walking. The distances are worked out by hand from the positions above.
+
+
+def walked(found):
+    return dict(zip(found.gauge, found.km)), dict(zip(found.gauge, found.branch))
+
+
+def test_downstream_follows_every_branch(placed):
+    down = gl.downstream(placed, "top")
+    km, branch = walked(down)
+    want = {
+        "between": 30, "main": 50, "mouth": 70,  # the river itself
+        "gap": 25.35, "north": 56.53,  # 22 km to the split, then down North
+        "gap2": 42.24, "south": 57.93, "sea": 82.70,  # 40 km to the split, then down South
+        "third": 64.76,  # over North
+    }  # fmt: skip
+    assert km == pytest.approx(want, abs=0.011)
+    assert list(down.km) == sorted(down.km)
+    assert {b: [g for g in want if branch[g] == b] for b in set(branch.values())} == {
+        "": ["between", "main", "mouth"],
+        "North": ["gap", "north"],
+        "South": ["gap2", "south", "sea"],
+        "Third": ["third"],
+    }
+
+
+def test_downstream_from_a_branch_stays_on_it(placed):
+    assert list(gl.downstream(placed, "south").gauge) == ["sea"]
+    assert list(gl.downstream(placed, "main").gauge) == ["mouth"]
+    km, _ = walked(gl.downstream(placed, "gap"))
+    assert km == pytest.approx({"north": 31.17, "mouth": 52.83, "third": 39.41}, abs=0.011)
+
+
+def test_upstream_from_a_branch_reaches_the_river_above_the_split(placed):
+    up = gl.upstream(placed, "sea")
+    km, branch = walked(up)
+    want = {"south": 24.77, "brook": 40.40, "gap2": 40.47, "between": 52.70, "top": 82.70}
+    assert km == pytest.approx(want, abs=0.011)
+    assert list(up.km) == sorted(up.km)
+    assert branch == {"south": "South", "brook": "", "gap2": "South", "between": "", "top": ""}
+
+
+def test_upstream_below_the_place_where_a_branch_joins_again(placed):
+    km, _ = walked(gl.upstream(placed, "mouth"))
+    want = {"main": 20, "north": 21.66, "between": 40, "gap": 52.83, "top": 70}
+    assert km == pytest.approx(want, abs=0.011)
+
+
+def test_a_side_stream_is_not_above_the_missing_bit(placed):
+    assert list(gl.upstream(placed, "gap2").gauge) == ["between", "top"]
+    assert list(gl.downstream(placed, "brook").gauge) == ["south", "sea"]
+
+
+def test_up_and_down_agree_for_every_pair(placed):
+    ups = {(a, b, km) for b in placed.gauge for a, km in gl.upstream(placed, b)[["gauge", "km"]].values}
+    downs = {(a, b, km) for a in placed.gauge for b, km in gl.downstream(placed, a)[["gauge", "km"]].values}
+    assert ups == downs and len(ups) == 24
+
+
+def test_a_gauge_right_at_a_split_is_above_it(split_map):
+    placed = gl.place(table([("split", 58, 0), *GAUGES]))
+    assert placed.km_to_mouth[0] == 58
+    km, _ = walked(gl.downstream(placed, "split"))
+    assert km["gap"] == pytest.approx(3.35, abs=0.011) and len(km) == 9
+
+
+def test_a_table_from_an_older_version_finds_the_branches_too(placed, monkeypatch):
+    splits = branches.known()
+    monkeypatch.setattr(branches, "known", lambda: splits.iloc[:0])
+    older = gl.place(table())
+    monkeypatch.setattr(branches, "known", lambda: splits)
+    km, _ = walked(gl.downstream(older, "top"))
+    want, _ = walked(gl.downstream(placed, "top"))
+    assert km == {gauge: want[gauge] for gauge in want if gauge not in ("gap", "gap2")}
+
+
+def test_a_saved_and_a_filtered_table_find_the_branches_too(placed, tmp_path):
+    some = placed[placed.gauge.isin(["top", "sea", "third"])]
+    some.to_csv(tmp_path / "placed.csv", index=False)
+    for mine in (some, tmp_path / "placed.csv"):
+        km, branch = walked(gl.downstream(mine, "top"))
+        assert km == pytest.approx({"third": 64.76, "sea": 82.70}, abs=0.011)
+        assert branch == {"third": "Third", "sea": "South"}
+
+
+# Links
+
+
+def linked(links):
+    return {(a, None if pd.isna(b) else b): (km, branch) for a, b, km, branch in links.drop(columns="site").values}
+
+
+def test_links_has_a_row_for_each_next_gauge(placed):
+    links = gl.links(placed)
+    assert list(links.columns) == ["gauge", "site", "next_site", "km", "branch"]
+    found = linked(links)
+    want = {
+        ("top", "between"): (30, ""),
+        ("top", "gap"): (25.35, "North"),
+        ("between", "main"): (20, ""),
+        ("between", "gap2"): (12.24, "South"),
+        ("main", "mouth"): (20, ""),
+        ("mouth", None): (np.nan, ""),
+        ("gap", "north"): (31.17, "North"),
+        ("gap", "third"): (39.41, "Third"),
+        ("north", "mouth"): (21.66, ""),
+        ("gap2", "south"): (15.70, "South"),
+        ("south", "sea"): (24.77, "South"),
+        ("sea", None): (np.nan, ""),
+        ("brook", "south"): (15.63, "South"),
+        ("third", None): (np.nan, ""),
+    }
+    assert {pair: branch for pair, (_, branch) in found.items()} == {pair: b for pair, (_, b) in want.items()}
+    assert {p: km for p, (km, _) in found.items()} == pytest.approx(
+        {p: km for p, (km, _) in want.items()}, abs=0.011, nan_ok=True
+    )
+
+
+def test_the_next_gauge_on_the_river_itself_comes_first(placed):
+    links = gl.links(placed)
+    assert list(links.next_site[links.gauge == "top"]) == ["between", "gap"]
+    assert list(links.gauge.drop_duplicates()) == list(placed.gauge)
+
+
+def test_links_and_downstream_give_the_same_distance(placed):
+    for gauge, _, following, km, branch in gl.links(placed).dropna(subset="next_site").values:
+        down = gl.downstream(placed, gauge).set_index("gauge")
+        assert (down.km[following], down.branch[following]) == (km, branch)
+
+
+def test_two_splits_with_no_gauge_in_between_give_three_next_gauges(placed):
+    some = placed[placed.gauge.isin(["top", "main", "north", "sea", "third"])]
+    links = gl.links(some)
+    assert set(links.next_site[links.gauge == "top"]) == {"main", "north", "sea", "third"}
+
+
+def test_a_branch_without_gauges_joins_again_only_once(placed):
+    some = placed[placed.gauge.isin(["top", "mouth"])]
+    links = gl.links(some)
+    assert list(links.next_site[:1]) == ["mouth"] and list(links.km[:1]) == [70]
+    assert len(links) == 2
+
+
+def test_a_branch_that_has_the_only_gauge_below(placed):
+    links = gl.links(placed[placed.gauge.isin(["top", "sea"])])
+    assert list(links.next_site[:1]) == ["sea"] and links.km[0] == pytest.approx(82.70, abs=0.011)
+
+
+def test_direct_means_that_there_is_a_link(placed):
+    pairs = {(a, b) for a, b in gl.links(placed)[["gauge", "next_site"]].dropna().values}
+    for b in placed.gauge:
+        up = gl.upstream(placed, b)
+        assert {(a, b) for a in up.gauge[up.direct]} == {pair for pair in pairs if pair[1] == b}
+        assert up.direct.dtype == bool

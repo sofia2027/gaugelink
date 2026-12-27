@@ -45,7 +45,7 @@ def test_downstream_gives_the_gauges_down_the_river_with_their_distance(placed):
     down = gl.downstream(placed, "x:top")
     assert list(down.gauge) == ["x:mid", "y:mid", "x:low", "x:mouth"]
     assert list(down.km) == pytest.approx([40, 40, 70, 75], abs=0.01)
-    assert list(down.columns) == ["km", "gauge", "name", "agency", "site", "drains_km2", "sure"]
+    assert list(down.columns) == ["km", "gauge", "name", "agency", "site", "drains_km2", "sure", "branch"]
     first = down.iloc[0]
     assert (first["name"], first.agency, first.site, first.sure) == ("Middle bridge", "x", "x:mid", "high")
     assert first.drains_km2 == pytest.approx(7_866.7)
@@ -88,7 +88,7 @@ def test_up_and_down_agree_for_every_pair(placed):
 
 def test_links_names_the_next_gauge_of_every_gauge(placed):
     links = gl.links(placed).set_index("gauge")
-    assert list(links.columns) == ["site", "next_site", "km"]
+    assert list(links.columns) == ["site", "next_site", "km", "branch"]
     want = {
         "x:mouth": None,
         "x:low": "x:mouth",
