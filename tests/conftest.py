@@ -10,6 +10,8 @@ import pyhydrosheds
 import pytest
 from shapely.geometry import LineString, box
 
+from gaugelink import branches
+
 DEGREE_KM = 111.195
 
 #   id   upper end  lower end  drains itself  drains in all  flows into
@@ -62,7 +64,8 @@ LAND = {"europe": (-10, -60, 100, 110), "siberia": (108, -60, 200, 110)}
 def maps(monkeypatch):
     """Made-up maps in place of the downloads. Gives the list of river maps that were read.
 
-    "asia" is the same river as "europe", moved 40 degrees east.
+    "asia" is the same river as "europe", moved 40 degrees east. None of its rivers splits,
+    see test_branches for one that does.
     """
 
     def rivers(region, **options):
@@ -79,6 +82,8 @@ def maps(monkeypatch):
         return gpd.GeoDataFrame({"HYBAS_ID": [1]}, geometry=[land], crs="EPSG:4326")
 
     read = []
+    no_splits = branches.known().iloc[:0]
+    monkeypatch.setattr(branches, "known", lambda: no_splits)
     monkeypatch.setattr(pyhydrosheds, "rivers", rivers)
     monkeypatch.setattr(pyhydrosheds, "basins", basins)
     return read

@@ -8,7 +8,7 @@ import pandas as pd
 import pyhydrosheds as hs
 import shapely
 
-from . import regions, rivers, sites, tables
+from . import branches, regions, rivers, sites, tables
 
 
 def place(gauges, region: str | None = None) -> gpd.GeoDataFrame:
@@ -69,7 +69,11 @@ def place(gauges, region: str | None = None) -> gpd.GeoDataFrame:
         if len(rows):
             # The map isn't kept in a variable, so only one is in memory at a time.
             on_river.iloc[rows], sure[rows], why[rows] = _on_river(
-                hs.rivers(name), known.lat[rows], known.lon[rows], area[rows], borrowed[rows]
+                *_with_branches(hs.rivers(name), name),
+                known.lat[rows],
+                known.lon[rows],
+                area[rows],
+                borrowed[rows],
             )
 
     drains_from = np.where(np.isnan(on_river.drains_km2), None, "river map")
@@ -102,9 +106,14 @@ _ON_RIVER = [
 ]
 
 
-def _on_river(river_map, lat, lon, area, borrowed) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def _with_branches(river_map, region: str) -> tuple[gpd.GeoDataFrame, rivers.Network]:
+    """The river map and its numbers, with the branches where a river splits."""
+    splits = branches.known()
+    return branches.add(river_map, rivers.number(river_map), splits[splits.region == region])
+
+
+def _on_river(river_map, network, lat, lon, area, borrowed) -> tuple[np.ndarray, ...]:
     """The columns of _ON_RIVER, ``sure`` and ``why`` for the gauges of one region."""
-    network = rivers.number(river_map)
     found = rivers.near(river_map, lat, lon)
     chosen = rivers.choose(found, river_map, network.km_below, area, borrowed)
     piece = chosen.piece.to_numpy()
