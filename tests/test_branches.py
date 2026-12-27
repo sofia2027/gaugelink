@@ -103,8 +103,26 @@ def test_the_list_of_splits_is_complete():
     assert list(splits.columns) == [*branches.BY_HAND, *branches.NUMBERS]
     assert not splits.drop(columns="via").isna().any(axis=None)
     assert set(splits.region) <= set(pyhydrosheds.REGIONS)
-    assert splits.branch_id.is_unique and not splits.duplicated(["river", "branch"]).any()
     assert splits.source.str.startswith("https://").all()
+
+
+def test_every_split_is_on_the_list_once():
+    # A branch can leave its river in two places, so its name may be there twice. But it never
+    # starts twice with the same piece: the missing bits would have the same numbers.
+    splits = branches.known()
+    assert splits.branch_id.is_unique
+    assert not splits.duplicated(["lat", "lon"]).any()
+
+
+def test_no_branch_on_the_list_flows_back_above_its_split():
+    splits = branches.known()
+    first, last = splits.leaves_first.to_numpy()[:, None], splits.leaves_last.to_numpy()[:, None]
+    starts = splits.starts_first.to_numpy()
+    # Does the water of the split in this column get to the split in this row?
+    gets_there = (first <= starts) & (starts < last)
+    for _ in range(len(splits)):
+        gets_there |= gets_there @ gets_there
+    assert list(splits.branch[gets_there.diagonal()]) == []
 
 
 def test_splits_gives_a_copy_without_the_numbers_for_walking():
@@ -325,6 +343,28 @@ def test_upstream_below_the_place_where_a_branch_joins_again(placed):
     km, _ = walked(gl.upstream(placed, "mouth"))
     want = {"main": 20, "north": 21.66, "between": 40, "gap": 52.83, "top": 70}
     assert km == pytest.approx(want, abs=0.011)
+
+
+def test_a_branch_can_join_another_branch_partway(split_map, monkeypatch):
+    # Late leaves the river 13 km below North, and flows 13 km to the middle of North.
+    splits = numbered([SPLITS[0], ("Late", (45, 0), [], 202, 212, 212)])
+    monkeypatch.setattr(branches, "known", lambda: splits)
+    placed = gl.place(table([*GAUGES, ("late", 42.5, 6)]))
+    km, branch = walked(gl.downstream(placed, "between"))
+    assert km == pytest.approx({"late": 11.5, "main": 20, "north": 29.66, "mouth": 40}, abs=0.011)
+    assert branch == {"late": "Late", "main": "", "north": "North", "mouth": ""}
+    km, _ = walked(gl.upstream(placed, "north"))
+    want = {"late": 18.16, "between": 29.66, "gap": 31.17, "top": 56.53}
+    assert km == pytest.approx(want, abs=0.011)
+    assert list(gl.downstream(placed, "gap").gauge) == ["north", "mouth"]
+
+
+def test_two_gauges_where_a_branch_starts_on_the_map_keep_their_order(split_map):
+    # "gap" is on the missing bit and "begin" on the piece below it, less than a metre apart.
+    placed = gl.place(table([*GAUGES, ("begin", 54.9, 6.04)]))
+    placed.loc[placed.gauge.isin(["gap", "begin"]), "km_to_mouth"] = 59.479
+    assert list(gl.downstream(placed, "gap").gauge[:2]) == ["begin", "north"]
+    assert list(gl.upstream(placed, "begin").gauge) == ["gap", "top"]
 
 
 def test_a_side_stream_is_not_above_the_missing_bit(placed):

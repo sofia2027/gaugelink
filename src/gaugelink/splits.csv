@@ -1,3 +1,110 @@
 region,river,branch,lat,lon,via,river_id,branch_id,last_id,source,leaves_first,leaves_last,leaves_km,starts_first,starts_km,ends_first
 europe,Rhine,Waal,51.8731,6.0394,51.8730 6.0348; 51.8832 6.0056,20326025,20326555,20327128,https://open.rijkswaterstaat.nl/publish/pages/81298/onze_rivieren_lr.pdf,20325330,20335853,168.160,20335939,161.982,20335918
 europe,Rhine,IJssel,51.9513,5.9487,51.9561 5.9532; 51.9670 5.9547; 51.9705 5.9620,20325043,20323127,20306361,https://open.rijkswaterstaat.nl/publish/pages/81298/onze_rivieren_lr.pdf,20325329,20335856,156.677,20653613,128.376,20653208
+europe,Waal,Nieuwe Merwede,51.819,4.875,,20327465,20328188,20329935,https://en.wikipedia.org/wiki/Nieuwe_Merwede,20335924,20335955,62.869,20529945,21.144,20529944
+europe,Waal,Noord,51.8215,4.672,,20327886,20326552,20326247,https://en.wikipedia.org/wiki/Noord_(river),20335921,20335958,48.148,20335890,49.692,20335888
+europe,Oder,Westoder,53.125,14.387,,20294112,20292684,20284662,https://de.wikipedia.org/wiki/Westoder,20346958,20352499,56.932,20352612,58.383,20352596
+europe,Elbe,Norderelbe,53.4603,10.0646,,20284269,20283131,20282221,https://en.wikipedia.org/wiki/Norderelbe,20335999,20342745,19.574,20342811,21.619,20342747
+europe,Danube,Donaukanal,48.260,16.370,,20419856,20419385,20420825,https://en.wikipedia.org/wiki/Donaukanal,20113004,20120632,2074.745,20120650,2082.336,20120634
+europe,Danube,Little Danube,48.123,17.149,,20423238,20421933,20428206,https://en.wikipedia.org/wiki/Little_Danube,20112990,20122099,2000.621,20123815,2027.982,20123716
+europe,Danube,Mosoni Danube,48.010,17.250,,20427273,20427155,20434144,https://hu.wikipedia.org/wiki/Mosoni-Duna,20112986,20122103,1983.701,20123002,2038.772,20122113
+europe,Danube,Borcea,44.140,27.310,,20522082,20520985,20510150,https://ro.wikipedia.org/wiki/Bra%C8%9Bul_Borcea,20112613,20150185,424.664,20151243,404.281,20150600
+europe,Danube,Măcin,44.6729,27.9812,,20512487,20510850,20498108,https://ro.wikipedia.org/wiki/Bra%C8%9Bul_M%C4%83cin,20112588,20150592,305.150,20151407,329.258,20151375
+europe,Danube,Saint George,45.2275,28.733,,20498693,20499680,20506083,https://en.wikipedia.org/wiki/Danube_Delta,20112553,20155172,124.627,20825153,127.439,20825140
+europe,Saint George,Sulina,45.185,28.885,,20499573,20498608,20500154,https://en.wikipedia.org/wiki/Danube_Delta,20825151,20825154,109.716,20840488,69.830,20840485
+europe,Rhône,Petit Rhône,43.701,4.615,,20530639,20530638,20536079,https://en.wikipedia.org/wiki/Petit_Rh%C3%B4ne,20373127,20380191,46.325,20863002,57.023,20862995
+europe,Ill,Ill in Strasbourg,48.422,7.689,,20415679,20412723,20409692,https://fr.wikipedia.org/wiki/Ill_(France),20329443,20329690,782.125,20329760,785.021,20329698
+europe,Po,Po di Goro,44.977,12.045,,20504259,20507753,20507753,https://it.wikipedia.org/wiki/Po_di_Goro,20413514,20419664,50.488,20884696,42.758,20884696
+europe,Nemunas,Skirvytė,55.296,21.389,,20246008,20246358,20246437,https://en.wikipedia.org/wiki/Neman,20380206,20384810,14.276,20915756,9.962,20915755
+europe,Nemunas,Gilija,55.125,21.733,,20249252,20251276,20251344,https://en.wikipedia.org/wiki/Neman,20380212,20384782,49.519,20804408,45.462,20804373
+europe,Kymijoki,Western Kymijoki,60.5895,26.7735,60.5825 26.7185; 60.6135 26.6500,20154435,20154863,20156107,https://en.wikipedia.org/wiki/Kymijoki,20548850,20550092,16.880,20845947,39.352,20845935
+europe,Göta älv,Göta älv in Gothenburg,57.8607,12.0070,57.7604 12.0055,20199980,20202113,20202514,https://en.wikipedia.org/wiki/G%C3%B6ta_%C3%A4lv,20490572,20493186,14.030,20790298,25.522,20790296
+europe,Torne,Tärendö,67.4444,22.4470,67.407 22.408; 67.365 22.369,20031068,20034896,20035256,https://en.wikipedia.org/wiki/T%C3%A4rend%C3%B6_River,20515229,20515834,253.324,20611033,194.002,20611029
+europe,Kuban,Protoka,45.190,38.208,,20500070,20498700,20488634,https://en.wikipedia.org/wiki/Kuban_River,20485358,20488095,108.283,20724770,116.111,20724628
+europe,Volga,Akhtuba,48.830,44.690,,20403382,20404290,20422255,https://en.wikipedia.org/wiki/Akhtuba_River,20000102,20070226,637.280,20070616,627.597,20070418
+europe,Euphrates,Hilla,32.728,44.268,,20746075,20746003,20767469,https://en.wikipedia.org/wiki/Hindiya_Barrage,20072389,20087025,707.729,20090795,718.266,20090745
+europe,Tigris,Shatt al-Gharraf,32.500,45.817,,20749205,20750134,20774808,https://en.wikipedia.org/wiki/Gharraf_Canal,20093985,20103173,563.597,20093330,539.316,20092704
+europe,Great Ouse,New Bedford River,52.354,0.033,,20313955,20312469,20310224,https://en.wikipedia.org/wiki/New_Bedford_River,20674854,20675017,74.196,20675201,68.332,20675199
+north_america,Mississippi,Old River,31.088,-91.592,31.0668 -91.6483; 31.0652 -91.6857,70782740,70783901,70783901,https://en.wikipedia.org/wiki/Old_River_Control_Structure,70000142,70156887,528.668,70156959,548.256,70156959
+north_america,Red River,Atchafalaya,31.023,-91.744,,70783901,70784065,70807755,https://en.wikipedia.org/wiki/Atchafalaya_River,70156959,70170176,521.519,70723566,200.004,70723466
+north_america,Ottawa,Rivière des Prairies,45.4229,-73.9813,,70414365,70412680,70404348,https://en.wikipedia.org/wiki/Rivi%C3%A8re_des_Prairies,70216050,70225773,320.977,70226381,307.919,70226000
+north_america,Ottawa,Rivière des Mille Îles,45.4437,-74.0104,,70413791,70410965,70404674,https://en.wikipedia.org/wiki/Rivi%C3%A8re_des_Mille_%C3%8Eles,70216051,70225768,324.451,70226334,311.820,70226311
+north_america,Fraser,North Arm,49.190,-122.915,,70283329,70282110,70282558,https://en.wikipedia.org/wiki/Fraser_River,70396466,70411886,6.177,70947536,24.566,70947532
+north_america,Santee,South Santee,33.235,-79.452,,70738016,70738619,70739967,https://en.wikipedia.org/wiki/Santee_River,70605942,70608594,24.552,70932309,24.093,70932300
+north_america,Pearl,East Pearl,30.452,-89.757,,70795851,70794541,70799782,https://en.wikipedia.org/wiki/Pearl_River_(Mississippi%E2%80%93Louisiana),70672798,70674480,38.160,70857583,49.757,70857506
+north_america,Pascagoula,East Pascagoula,30.520,-88.594,,70794854,70795450,70796651,https://en.wikipedia.org/wiki/Pascagoula_River,70665800,70667398,19.414,70815171,22.259,70814941
+north_america,Mobile,Tensaw,31.075,-87.965,,70783004,70782823,70789058,https://en.wikipedia.org/wiki/Tensaw_River,70454958,70463435,61.039,70898227,45.808,70898195
+north_america,San Joaquin,Old River,37.808,-121.330,,70623664,70623334,70617663,https://en.wikipedia.org/wiki/Old_River_(California),70432388,70434385,91.295,70434822,96.338,70434797
+north_america,Teton,South Fork Teton,43.900,-111.655,,70462413,70463702,70464651,https://en.wikipedia.org/wiki/Teton_River_(Idaho),70304009,70304107,1878.656,70304143,1885.554,70304126
+north_america,Willamette,Multnomah Channel,45.6250,-122.7896,,70409252,70407073,70399768,https://en.wikipedia.org/wiki/Multnomah_Channel,70321349,70325107,115.144,70325662,122.492,70325619
+north_america,Skagit,South Fork Skagit,48.3896,-122.3688,,70310120,70311607,70312633,https://en.wikipedia.org/wiki/Skagit_River,70750247,70751278,10.386,70954107,11.360,70954098
+north_america,Nelson,Nelson West Channel,53.9771,-97.9813,,70117193,70112711,70097411,https://en.wikipedia.org/wiki/Playgreen_Lake,70235834,70280900,663.596,70281725,646.400,70281405
+north_america,Usumacinta,Palizada,18.178,-92.173,,70903940,70903714,70898679,https://es.wikipedia.org/wiki/R%C3%ADo_Palizada,70434901,70443371,106.440,70829098,70.524,70829011
+north_america,Usumacinta,San Pedro y San Pablo,18.2604,-92.2771,,70902476,70901636,70896760,https://es.wikipedia.org/wiki/R%C3%ADo_Usumacinta,70434897,70443382,84.011,70885440,60.437,70885408
+north_america,Grijalva,Samaria,17.9604,-93.2771,,70907560,70907103,70899429,https://es.wikipedia.org/wiki/R%C3%ADo_Grijalva,70443467,70446398,145.564,70848943,101.502,70848917
+north_america,Great Pee Dee,Great Pee Dee below Bull Creek,33.656,-79.150,,70728476,70729055,70733018,https://www.dnr.sc.gov/water/river/scenic/greatpeedee.html,70595653,70597731,45.196,70597983,37.815,70597975
+south_america,Magdalena,Brazo de Mompós,8.990,-73.973,,60017384,60017020,60012364,https://es.wikipedia.org/wiki/Isla_Margarita_(Colombia),61161059,61177828,392.378,61188613,367.271,61188352
+south_america,Magdalena,Canal del Dique,10.255,-74.915,10.303 -74.946; 10.367 -75.017; 10.392 -75.062,60006189,60005387,60007489,https://en.wikipedia.org/wiki/Canal_del_Dique,61160997,61189034,108.816,61507472,107.471,61507456
+south_america,Orinoco,Casiquiare,3.1430,-65.8800,,60240337,60249659,60297416,https://en.wikipedia.org/wiki/Casiquiare_canal,60908813,60914903,1582.627,60343766,3045.688,60339195
+south_america,Araguaia,Javaés,-12.919,-50.515,,61126594,61124035,60997194,https://pt.wikipedia.org/wiki/Rio_Java%C3%A9s,61016236,61024007,1647.078,61033564,1730.045,61031154
+south_america,Paraná,San Javier,-29.3979,-59.5979,,61449498,61449001,61455820,https://es.wikipedia.org/wiki/R%C3%ADo_San_Javier,60744943,60862912,796.965,60863050,820.843,60862955
+south_america,Paraná,San Javier,-30.158,-59.648,,61460603,61460670,61478871,https://es.wikipedia.org/wiki/R%C3%ADo_San_Javier,60744928,60864596,698.943,60876115,749.786,60876077
+south_america,Paraná,Colastiné,-31.660,-60.427,,61480194,61480140,61480808,https://es.wikipedia.org/wiki/R%C3%ADo_Colastin%C3%A9,60744887,60865684,489.613,60876241,517.169,60876239
+south_america,Paraná,Paraná de las Palmas,-33.806,-59.175,-33.965 -59.205,61503345,61505758,61507976,https://es.wikipedia.org/wiki/R%C3%ADo_Paran%C3%A1_de_las_Palmas,60744806,60881844,75.130,61487426,96.221,61487172
+asia,Red River,Đuống,21.077,105.844,,41166265,41162064,41160318,https://en.wikipedia.org/wiki/%C4%90u%E1%BB%91ng_River,40840994,40853828,164.681,41080754,149.699,41080730
+asia,Red River,Luộc,20.665,106.036,,41173998,41173337,41171252,https://vi.wikipedia.org/wiki/S%C3%B4ng_Lu%E1%BB%99c,40840983,40853855,99.183,41251120,101.022,41251068
+asia,Red River,Đào,20.422,106.210,,41179964,41180191,41184016,https://vi.wikipedia.org/wiki/S%C3%B4ng_Nam_%C4%90%E1%BB%8Bnh,40840970,40853895,54.888,41155432,66.304,41155419
+asia,Red River,Trà Lý,20.406,106.270,,41181424,41179070,41178953,https://vi.wikipedia.org/wiki/S%C3%B4ng_Tr%C3%A0_L%C3%BD,40840969,40853896,47.916,41332140,49.035,41332093
+asia,Mekong,Bassac,11.563,104.950,,41373713,41374777,41385770,https://en.wikipedia.org/wiki/Bassac_River,40457556,40522643,307.820,40523042,308.310,40523008
+asia,Mekong,Tiền,10.580,105.363,,41385387,41385635,41390476,https://vi.wikipedia.org/wiki/S%C3%B4ng_Ti%E1%BB%81n,40457523,40523005,157.228,41193302,161.672,41193167
+asia,Irrawaddy,Ngawun,17.7229,95.4354,,41251084,41249609,41274535,https://en.wikipedia.org/wiki/Pathein_River,40653472,40710270,238.670,41150545,205.850,41150177
+asia,Chao Phraya,Tha Chin,15.227,100.081,,41307555,41307785,41339527,https://en.wikipedia.org/wiki/Tha_Chin_River,40833959,40839624,250.953,41084446,265.251,41084236
+asia,Chao Phraya,Noi,15.169,100.170,,41308322,41309624,41323888,https://en.wikipedia.org/wiki/Noi_River,40833957,40839628,237.865,40839766,250.900,40839738
+asia,Chao Phraya,Lop Buri,14.880,100.402,,41314188,41314478,41322989,https://th.wikipedia.org/wiki/%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%A5%E0%B8%9E%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5,40833943,40839666,189.154,40840824,216.011,40840715
+asia,Ganges,Hooghly,24.800,87.935,,40989153,40985049,41113806,https://en.wikipedia.org/wiki/Hooghly_River,40246109,40309153,392.475,40981463,437.566,40980324
+asia,Ganges,Gorai,23.940,89.157,,41030556,41033913,41092347,https://en.wikipedia.org/wiki/Gorai-Madhumati_River,40246055,40310638,190.774,41131982,247.445,41131672
+asia,Brahmaputra,Old Brahmaputra,25.130,89.693,,40965711,40965487,41049520,https://en.wikipedia.org/wiki/Old_Brahmaputra_River,40310779,40386245,295.101,40407772,357.798,40406490
+asia,Mahanadi,Kathajodi,20.481,85.765,,41178646,41178534,41189687,https://en.wikipedia.org/wiki/Kathajodi_River,40853965,40864185,113.590,41326766,87.661,41326739
+asia,Mahanadi,Birupa,20.490,85.920,,41178187,41177032,41174029,https://en.wikipedia.org/wiki/Birupa_River,40853959,40864292,93.870,40939304,165.108,40939261
+asia,Godavari,Vasishta Godavari,16.924,81.763,,41272195,41271655,41282577,https://en.wikipedia.org/wiki/Godavari_River,40739944,40758611,69.782,41311339,92.707,41311318
+asia,Cauvery,Cauvery below Kallanai,10.838,78.825,,41382346,41382585,41381690,https://en.wikipedia.org/wiki/Kollidam_River,40889711,40894101,146.404,41301226,131.917,41301203
+asia,Yangtze,Songzi,30.2812,111.5937,,40672937,40674996,40725080,https://zh.wikipedia.org/wiki/%E6%9D%BE%E6%BB%8B%E6%B2%B3,40105352,40172688,1446.264,40183315,1509.984,40183144
+africa,Nile,Damietta,30.177,31.131,,10070561,10070065,10047142,https://en.wikipedia.org/wiki/Nile_Delta,10218214,10351849,240.096,11375743,261.559,11375703
+africa,White Nile,Bahr el Zeraf,7.831,30.544,,10726852,10725519,10657553,https://en.wikipedia.org/wiki/Bahr_el_Zeraf,10246620,10272524,4457.917,10273966,4362.870,10273148
+africa,Niger,Diaka,14.140,-5.006,,10486429,10485661,10451241,https://quae.com/extract/2433,10352797,10361127,3062.566,10368614,3023.958,10368371
+africa,Niger,Forcados,5.309,6.422,,10843888,10844294,10850772,https://en.wikipedia.org/wiki/Forcados_River,10352022,10456129,184.657,11266683,149.548,11266170
+africa,Senegal,Doué,16.225,-13.970,,10425722,10424813,10413073,https://en.wikipedia.org/wiki/Dou%C3%A9_River,10648295,10665972,454.439,10666237,450.703,10666136
+australasia,Murray,Edward,-35.8563,144.9812,,50788111,50787658,50781608,https://en.wikipedia.org/wiki/Edward_River,50026207,50027504,1317.588,50030342,1262.843,50029553
+australasia,Edward,Wakool,-35.500,144.890,,50785774,50785869,50782586,https://en.wikipedia.org/wiki/Wakool_River,50030297,50030346,1208.204,50030721,1226.685,50030610
+australasia,Edward,Niemur,-35.2896,144.4854,,50784487,50784535,50782951,https://en.wikipedia.org/wiki/Niemur_River,50030293,50030404,1153.949,50030776,1161.129,50030764
+australasia,Murray,Lindsay,-34.106,141.290,-34.137 141.218,50775337,50775650,50774953,https://malleecma.com.au/wp-content/uploads/2025/06/Lindsay-Mulcra-Wallpolla-SWP-2025-26-FINAL-.pdf,50000112,50031888,568.097,50031928,571.970,50031917
+australasia,Murray,Mullaroo Creek,-34.085,141.262,-34.106 141.232,50774998,50775265,50775265,https://malleecma.com.au/wp-content/uploads/2025/06/Lindsay-Mulcra-Wallpolla-SWP-2025-26-FINAL-.pdf,50000111,50031889,564.481,50031936,566.521,50031936
+australasia,Murray,Chowilla Creek,-33.9698,140.8969,,50774011,50774169,50774244,https://www.waterconnect.sa.gov.au/Content/Publications/DEW/DFW_TR_2004_06.pdf,50000104,50031965,509.389,50031968,511.119,50031967
+australasia,Darling,Great Darling Anabranch,-32.883,142.3687,,50761358,50760561,50775082,https://en.wikipedia.org/wiki/Great_Darling_Anabranch,50000179,50020454,886.053,50031693,949.614,50031396
+australasia,Broken River,Broken Creek,-36.4646,145.9021,,50791135,50790960,50788898,https://en.wikipedia.org/wiki/Broken_Creek,50028310,50028401,1417.368,50027577,1470.988,50027525
+australasia,Murrumbidgee,Beavers and Old Man Creek,-35.049,147.1365,-35.0637 147.1246,50782932,50782975,50782392,https://www.environment.nsw.gov.au/sites/default/files/murrumbidgee-long-term-water-plan-part-b-planning-units-200079.pdf,50023997,50025487,1503.146,50025600,1506.088,50025511
+australasia,Murrumbidgee,Yanco and Colombo Creek,-34.700,146.410,,50780375,50781049,50784137,https://www.environment.nsw.gov.au/sites/default/files/murrumbidgee-long-term-water-plan-part-b-planning-units-200079.pdf,50023977,50025750,1398.934,50030123,1449.421,50030114
+australasia,Yanco Creek,Lower Yanco Creek,-34.8688,146.2937,,50782143,50782314,50784058,https://www.environment.nsw.gov.au/sites/default/files/murrumbidgee-long-term-water-plan-part-b-planning-units-200079.pdf,50030120,50030129,1422.548,50030084,1418.007,50030073
+australasia,Billabong Creek,Forest Creek,-35.1813,144.7604,,50783731,50783930,50783420,https://www.environment.nsw.gov.au/sites/default/files/murrumbidgee-long-term-water-plan-part-b-planning-units-200079.pdf,50029572,50030182,1186.925,50030418,1192.645,50030411
+australasia,Lachlan,Booberoi Creek,-33.0354,146.6437,,50763482,50763236,50765390,https://www.environment.nsw.gov.au/sites/default/files/lachlan-long-term-water-plan-part-a-catchment-200092.pdf,50020716,50022685,1483.545,50022978,1487.454,50022784
+australasia,Lachlan,Willandra Creek,-33.3438,145.8521,,50766838,50766596,50767666,https://www.environment.nsw.gov.au/sites/default/files/lachlan-long-term-water-plan-part-a-catchment-200092.pdf,50020696,50023166,1363.578,50325552,388.965,50325048
+australasia,Lachlan,Muggabah Creek,-33.7688,144.9604,,50772239,50774305,50775953,https://www.environment.nsw.gov.au/sites/default/files/lachlan-long-term-water-plan-part-a-catchment-200092.pdf,50020684,50023188,1241.148,50023896,1236.069,50023864
+australasia,Macquarie,Gunningbar Creek,-31.7352,147.8667,-31.7399 147.8625,50744933,50743499,50743499,https://www.environment.nsw.gov.au/sites/default/files/macquarie-castlereagh-long-term-water-plan-part-b-planning-units-200087.pdf,50005849,50007114,2055.150,50008128,2047.673,50008128
+australasia,Crooked Creek,Gunningbar Creek,-31.6785,147.7700,-31.6784 147.7618,50743499,50743315,50737233,https://www.environment.nsw.gov.au/sites/default/files/macquarie-castlereagh-long-term-water-plan-part-b-planning-units-200087.pdf,50008128,50008129,2035.442,50009535,1990.731,50009424
+australasia,Gunningbar Creek,Duck Creek,-31.6580,147.7608,-31.6567 147.7597,50743499,50741594,50736421,https://www.environment.nsw.gov.au/sites/default/files/macquarie-castlereagh-long-term-water-plan-part-b-planning-units-200087.pdf,50008128,50008129,2032.832,50009575,1979.104,50009573
+australasia,Macquarie,Marra Creek,-31.3604,147.6687,,50737773,50737772,50715410,https://www.environment.nsw.gov.au/sites/default/files/macquarie-castlereagh-long-term-water-plan-part-b-planning-units-200087.pdf,50005845,50007164,1999.749,50008131,1992.038,50008108
+australasia,Macquarie,Bulgeraga Creek,-31.3851,147.6934,-31.3794 147.6932; -31.1763 147.6686,50738473,50733538,50730732,https://www.environment.nsw.gov.au/sites/default/files/macquarie-marshes-adaptive-environmental-management-plan-100224.pdf,50005846,50007163,2003.859,50007173,2000.096,50007171
+australasia,Namoi,Pian Creek,-30.1938,149.4187,,50717005,50716002,50713290,https://www.environment.nsw.gov.au/sites/default/files/namoi-long-term-water-plan-part-b-planning-units-200096.pdf,50003950,50005191,2087.460,50005436,2085.412,50005422
+australasia,Gwydir,Mehi,-29.446,150.036,,50702811,50703048,50703524,https://www.environment.nsw.gov.au/topics/water/water-for-the-environment/catchments/gwydir,50002987,50003558,2199.504,50003682,2192.649,50003624
+australasia,Mehi,Moomin Creek,-29.5568,149.6591,-29.5625 149.6543,50704398,50705883,50706821,https://www.environment.nsw.gov.au/topics/water/water-for-the-environment/catchments/gwydir,50003633,50003707,2134.536,50003741,2146.080,50003715
+australasia,Mehi,Mehi below Gundare,-29.5820,149.3178,,50705322,50703853,50703525,https://www.environment.nsw.gov.au/topics/water/water-for-the-environment/catchments/gwydir,50003631,50003709,2094.260,50003772,2095.608,50003759
+australasia,Gwydir,Carole and Gil Gil Creek,-29.4146,149.8646,,50702231,50701122,50696873,https://www.environment.nsw.gov.au/sites/default/files/gwydir-long-term-water-plan-part-a-catchment-200083.pdf,50002986,50003559,2178.433,50002260,2217.868,50002158
+australasia,Gwydir,Lower Gwydir,-29.4000,149.7000,,50702231,50701867,50701389,https://www.environment.nsw.gov.au/topics/water/water-for-the-environment/catchments/gwydir,50002986,50003559,2158.271,50003605,2147.264,50003590
+australasia,Macintyre,Boomi,-28.6938,149.3854,,50688085,50688661,50697257,https://www.environment.nsw.gov.au/sites/default/files/border-rivers-long-term-water-plan-part-a-part-b-221304.pdf,50000370,50001936,2164.797,50002153,2157.341,50002024
+australasia,Balonne,Balonne Minor and Birrie,-28.3854,148.3521,,50681859,50684005,50707545,https://www.environment.nsw.gov.au/sites/default/files/intersecting-streams-long-term-water-plan-parts-a-b-200015.pdf,50009898,50013328,1998.386,50015621,2008.734,50015598
+australasia,Balonne Minor,Narran,-28.560,148.244,,50688430,50687463,50711197,https://www.environment.nsw.gov.au/sites/default/files/intersecting-streams-long-term-water-plan-parts-a-b-200015.pdf,50015619,50015624,1983.362,50008271,2028.432,50008198
+australasia,Balonne Minor,Bokhara,-28.9979,147.5229,,50696301,50699610,50711197,https://www.environment.nsw.gov.au/sites/default/files/intersecting-streams-long-term-water-plan-parts-a-b-200015.pdf,50015614,50015641,1867.870,50008520,1900.673,50008198
+australasia,Warrego,Cuttaburra Creek,-28.7104,145.5979,,50689753,50691772,50722294,https://www.environment.nsw.gov.au/sites/default/files/intersecting-streams-long-term-water-plan-parts-a-b-200015.pdf,50016912,50019138,1751.976,50196123,429.255,50196071
+australasia,Condamine,Condamine North Branch,-27.8688,151.6062,,50671676,50671187,50665860,"https://en.wikipedia.org/wiki/North_Branch,_Queensland_(Toowoomba_Region)",50010043,50010260,2681.564,50010381,2677.677,50010360
+australasia,Clutha,Matau,-46.247,169.754,,50835847,50835885,50835976,https://en.wikipedia.org/wiki/Clutha_River,50312434,50314870,15.687,50744103,14.624,50744091
+australasia,Brantas,Surabaya,-7.444,112.464,,50400581,50399110,50396316,https://en.wikipedia.org/wiki/Mas_River,50394006,50395350,54.272,50694132,57.960,50694099
