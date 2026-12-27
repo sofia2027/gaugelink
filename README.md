@@ -11,13 +11,14 @@
 
 </div>
 
-![Map of the Rhine with 160 gauges from five agencies, from Diepoldsau in Switzerland down to the Dutch coast](https://raw.githubusercontent.com/sofia2027/gaugelink/main/docs/media/rhine.png)
+![Map of the Rhine with 236 gauges from five agencies, from Diepoldsau in Switzerland down to the Dutch coast, along all three branches](https://raw.githubusercontent.com/sofia2027/gaugelink/main/docs/media/rhine.png)
 
 River measurements are easy to download, but the gauges come as loose dots. gaugelink takes
 your list of gauges and
 
 - puts each gauge on its river, and says how sure that is
 - finds the gauges upstream and downstream, with the distance along the river
+- follows the branches where a river splits, such as the Waal and the IJssel on the Rhine
 - finds gauges that two agencies both publish
 - checks whether two flow records agree, year by year
 
@@ -43,16 +44,21 @@ placed = gl.place(rhine)
 gl.downstream(placed, "ch_foen:2473")
 ```
 
-This starts at Diepoldsau in Switzerland and finds 160 gauges from 5 agencies. Here are six:
+This starts at Diepoldsau in Switzerland and finds 236 gauges from 5 agencies. Here are eight:
 
-| km | name | agency | drains_km2 | sure |
-|---|---|---|---|---|
-| 61.02 | KONSTANZ-RHEIN | de_pegelonline | 10,881.7 | high |
-| 226.92 | Basel, Rheinhalle | ch_foen | 35,878.0 | high |
-| 355.47 | Le Rhin à Strasbourg [EDF - Pont de l'Europe] | fr_hubeau | 39,649.0 | high |
-| 571.98 | MAINZ | de_pegelonline | 98,003.5 | high |
-| 769.94 | KÖLN | de_pegelonline | 144,039.8 | middle |
-| 1102.66 | Vlaardingen | nl_rws | 161,121.7 | high |
+| km | name | agency | drains_km2 | sure | branch |
+|---|---|---|---|---|---|
+| 61.02 | KONSTANZ-RHEIN | de_pegelonline | 10,881.7 | high | |
+| 226.92 | Basel, Rheinhalle | ch_foen | 35,878.0 | high | |
+| 355.47 | Le Rhin à Strasbourg [EDF - Pont de l'Europe] | fr_hubeau | 39,649.0 | high | |
+| 571.98 | MAINZ | de_pegelonline | 98,003.5 | high | |
+| 769.94 | KÖLN | de_pegelonline | 144,039.8 | middle | |
+| 970.11 | Nijmegen, Waal | nl_rws | 159,312.4 | high | Waal |
+| 1003.76 | Zutphen | nl_rws | 162,069.8 | high | IJssel |
+| 1102.66 | Vlaardingen | nl_rws | 162,323.6 | high | |
+
+In the Netherlands, the Rhine splits. `branch` says which branch a gauge is on. It is empty on
+the line that the river map itself follows, here the Nederrijn and the Lek.
 
 The first time, this downloads the river map of Europe and an outline of the world's regions
 (83 MB together). After that it takes about ten seconds.
@@ -65,6 +71,7 @@ The first time, this downloads the river map of Europe and an outline of the wor
 | the gauges up the river and its side rivers | `gl.upstream(placed, "ch_foen:2473")` |
 | the next gauge downstream, for every gauge | `gl.links(placed)` |
 | the gauges that two agencies publish | `gl.twins(placed)` |
+| the places where rivers split | `gl.splits()` |
 | whether two daily flow records agree | `gl.compare(a, b)` |
 | what to cite | `gl.citation()` |
 
@@ -78,6 +85,23 @@ gl.links(sure)
 placed.to_csv("placed.csv", index=False)
 gl.upstream("placed.csv", "ch_foen:2473")
 ```
+
+## Where rivers split
+
+The river map gives every river one way down. Its other branches are not linked to it. gaugelink
+adds these links at 109 places on six continents. `gl.splits()` lists them with their sources
+([the whole list](https://github.com/sofia2027/gaugelink/blob/main/src/gaugelink/splits.csv)).
+
+- `downstream()` follows every branch. `upstream()` finds the gauges above the split, whichever
+  branch you start on.
+- `links()` gives a gauge just above a split one row for each branch.
+- Without a published area, `drains_km2` on a branch counts all the land above the split, because
+  water from there can reach the gauge.
+
+A place is on the list when a public source says that the river splits there, and the river map
+has the branch. Canals count if they carry water all year. Arms that only get water in floods,
+irrigation canals and tidal channels are left out. Is a split missing?
+[Open an issue](https://github.com/sofia2027/gaugelink/issues) with a link to a source.
 
 ## Where to get the gauges
 
@@ -127,7 +151,7 @@ Every gauge gets a label. Tested on the 105,327 gauges in RivRetrieve's list:
 |---|---|---|---|
 | high | 90% | 99% | 52% |
 | middle | 82% | 91% | 26% |
-| low | 63% | 77% | 14% |
+| low | 64% | 77% | 14% |
 
 The other 8% get no river. "Right size" is the hard case: for that test, the drained areas that
 agencies publish were hidden. Normally gaugelink uses them to choose the river.
@@ -166,8 +190,11 @@ moving one record. Days with almost no flow are left out. `compare()` takes the 
 
 ## Where it goes wrong
 
-- **River mouths, deltas and canals.** The map has one line per river and no canals, and it ends
-  wide rivers early. The Elbe stops at Hamburg. Gauges further down get `low` or `none`.
+- **Splits that are not on the list.** There, gaugelink follows one branch only. For example, it
+  does not link the gauge at Inuvik, on the East Channel of the Mackenzie, to the gauges above
+  the delta.
+- **River mouths and canals.** The map ends wide rivers early and has hardly any canals. The Elbe
+  stops at Hamburg. Gauges further down get `low` or `none`.
 - **Small streams.** The map leaves most of them out. A gauge that drains less than 10 km² is
   never more than `low`, and under 50 km² never more than `middle`.
 - **Small winding rivers.** The map cuts their bends, so distances come out too short: by 19% on
@@ -191,6 +218,7 @@ folder, and you can delete it to free the space.
   their terms.
 - **Flow of the Souris River:** U.S. Geological Survey, and Environment and Climate Change
   Canada, [listed there too](https://github.com/sofia2027/gaugelink/tree/main/examples#souriscsv).
+- **Places where rivers split:** each has its own source, see `gl.splits()`.
 - **The list used for the Rhine and the tests:** [RivRetrieve](https://doi.org/10.5281/zenodo.25577404)
   by Nicolas Lazaro and colleagues.
 - **Related work:** [Grey Nearing and colleagues](https://github.com/grey-nearing/geographical-bias-paper)

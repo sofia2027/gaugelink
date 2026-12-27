@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "gaugelink"
-version = "0.1.0"
+version = "0.2.0"
 description = "Put river gauges on their river, and find the gauges upstream and downstream"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -36,7 +36,7 @@ Documentation = "https://github.com/sofia2027/gaugelink#readme"
 Issues = "https://github.com/sofia2027/gaugelink/issues"
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/benchmarks", "/examples", "/CHANGELOG.md"]
+include = ["/src", "/tests", "/tools", "/benchmarks", "/examples", "/CHANGELOG.md"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/gaugelink"]

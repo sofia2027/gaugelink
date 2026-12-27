@@ -1,15 +1,15 @@
 # How often is gaugelink right?
 
-Measured on 26 December 2026 with gaugelink 0.1.0, HydroRIVERS v1.0 and the gauges that
+Measured on 27 December 2026 with gaugelink 0.2.0, HydroRIVERS v1.0 and the gauges that
 [RivRetrieve](https://rivretrieve.github.io/) 0.3.2 lists: 105,327 gauges with a position,
 from 43 lists.
 
 | `sure` | right size | neighbours connected | share of all gauges |
 |---|---|---|---|
-| high | 90.1% of 24,428 | 99.5% of 8,384 | 52.3% |
-| middle | 81.8% of 17,129 | 91.0% of 5,991 | 25.7% |
-| low | 63.4% of 6,742 | 76.9% of 4,439 | 13.9% |
-| none | | | 8.1% |
+| high | 90.2% of 24,433 | 99.5% of 8,388 | 52.5% |
+| middle | 81.9% of 17,126 | 91.1% of 5,991 | 25.7% |
+| low | 63.5% of 6,741 | 77.0% of 4,440 | 13.9% |
+| none | | | 8.0% |
 
 **Right size.** For about half of the gauges, the agency publishes how much land drains to
 them. Here these areas are hidden and every gauge is placed by its position alone. It is right
@@ -36,7 +36,7 @@ other. So the answer is known for these gauges:
 ## Distances along the river
 
 Germany publishes the river kilometre of its gauges. For 184 stretches of 10 km or more,
-gaugelink gets 4,121 km in all, and the official count is 4,198 km. Of these stretches, 53% are
+gaugelink gets 4,123 km in all, and the official count is 4,199 km. Of these stretches, 52% are
 within 5%, 71% within 10% and 92% within 20%.
 
 Large rivers come out close: Danube and Main +1%, Rhine +3%, Elbe +4%. Small winding rivers come
@@ -50,8 +50,8 @@ at Bremerhaven, 13 get no river and 11 get `low`. None gets `middle` or `high`.
 
 ## Speed
 
-With the river maps already on the computer, 35,214 gauges in Europe take about 10 seconds.
-All 105,327 gauges take a little over a minute, and up to 1.4 GB of memory.
+With the river maps already on the computer, 35,242 gauges in Europe take about 10 seconds.
+All 105,327 gauges take a little over a minute, and up to 1.8 GB of memory.
 
 ## Repeat it
 

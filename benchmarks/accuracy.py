@@ -91,9 +91,13 @@ def connected(placed):
     a, b = (named.iloc[list(i)].reset_index(drop=True) for i in zip(*pairs))
     a_above_b = (b.branch_first <= a.branch_first) & (a.branch_first < b.branch_last)
     b_above_a = (a.branch_first <= b.branch_first) & (b.branch_first < a.branch_last)
+    right = (a_above_b | b_above_a).to_numpy()
+    # These numbers alone don't show the way over a split.
+    for i in np.flatnonzero(~right):
+        right[i] = gl.links(pd.concat([a.iloc[[i]], b.iloc[[i]]])).next_site.notna().any()
     # A pair is as sure as the less sure of the two.
     sure = [max(pair, key=SURE.index) for pair in zip(a.sure, b.sure)]
-    print("Connected:", by_label(sure, a_above_b | b_above_a), f"| {a.provider_id.nunique()} agencies")
+    print("Connected:", by_label(sure, right), f"| {a.provider_id.nunique()} agencies")
 
 
 def double_listings(placed):
