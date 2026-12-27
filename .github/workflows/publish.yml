@@ -45,6 +45,7 @@ jobs:
           from importlib.metadata import version
           import gaugelink as gl
           assert gl.__version__ == version('gaugelink'), 'update __version__ in __init__.py'
+          gl.splits()
           gl.citation()"
       - uses: actions/upload-artifact@v7
         with:
