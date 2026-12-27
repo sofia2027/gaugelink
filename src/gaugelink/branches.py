@@ -92,9 +92,9 @@ def add(river_map, network, splits) -> tuple[gpd.GeoDataFrame, rivers.Network]:
     """The river map with the missing bits of the branches as extra pieces, and with the land
     above each split counted for its branch too.
 
-    ``splits`` has the splits of this region, each one below those that bring it water. The
-    extra pieces have the ``HYRIV_ID`` of the piece they flow into. Their numbers are that
-    piece's ``first`` twice, a range with nothing in it: no side stream flows into them.
+    ``splits`` has the splits of this region. The extra pieces have the ``HYRIV_ID`` of the
+    piece they flow into. Their numbers are that piece's ``first`` twice, a range with nothing
+    in it: no side stream flows into them.
     """
     if not len(splits):
         return river_map, network
@@ -104,29 +104,16 @@ def add(river_map, network, splits) -> tuple[gpd.GeoDataFrame, rivers.Network]:
             f"The river map of {splits.region.iloc[0]} isn't the one that gaugelink's list of "
             "splits was made for. Please update gaugelink: pip install --upgrade gaugelink"
         )
-    ids, below = river_map.HYRIV_ID.to_numpy(), river_map.NEXT_DOWN.to_numpy()
-    row = pd.Index(ids).get_indexer
-    drains = river_map.UPLAND_SKM.to_numpy(float).copy()
-    catch = river_map.CATCH_SKM.to_numpy(float)
-    first, last = network.first, network.last
-
-    land = []
-    for split in found.itertuples():
-        land.append(drains[split.leaves] - (1 - split.along) * catch[split.leaves])
-        piece = split.starts
-        # Down the branch, until it joins a river that has this land already.
-        while piece >= 0 and not first[piece] <= first[split.leaves] < last[piece]:
-            drains[piece] += land[-1]
-            piece = row([below[piece]])[0]
-
-    starts = found.starts.to_numpy()
+    drains = _drains(found, river_map, network)
+    first, starts = network.first, found.starts.to_numpy()
+    ids = river_map.HYRIV_ID.to_numpy()[starts]
     bits = gpd.GeoDataFrame(
         {
-            "HYRIV_ID": ids[starts],
-            "NEXT_DOWN": ids[starts],
+            "HYRIV_ID": ids,
+            "NEXT_DOWN": ids,
             "LENGTH_KM": found.km.to_numpy(),
             "CATCH_SKM": 0.0,
-            "UPLAND_SKM": land,
+            "UPLAND_SKM": _above_split(found, drains, river_map),
         },
         geometry=found.line.to_numpy(),
         crs=river_map.crs,
@@ -135,6 +122,48 @@ def add(river_map, network, splits) -> tuple[gpd.GeoDataFrame, rivers.Network]:
     upper_end = network.km_below[starts] + river_map.LENGTH_KM.to_numpy(float)[starts]
     return longer, rivers.Network(
         first=np.append(first, first[starts]),
-        last=np.append(last, first[starts]),
+        last=np.append(network.last, first[starts]),
         km_below=np.append(network.km_below, upper_end),
     )
+
+
+def _above_split(found, drains, river_map) -> np.ndarray:
+    """The land above each split, when ``drains`` is the land above each piece's lower end."""
+    leaves = found.leaves.to_numpy()
+    catch = river_map.CATCH_SKM.to_numpy(float)[leaves]
+    return drains[leaves] - (1 - found.along.to_numpy()) * catch
+
+
+def _drains(found, river_map, network) -> np.ndarray:
+    """The land that drains to each piece, over branches too.
+
+    Land that gets to a piece in several ways counts once. When a river sends water to a branch
+    in two places, the land above the lower one has all the land above the upper one in it.
+    """
+    drains = river_map.UPLAND_SKM.to_numpy(float).copy()
+    first, last = network.first, network.last
+    leaves, starts, along = (found[name].to_numpy() for name in ("leaves", "starts", "along"))
+
+    def above(pieces, others):
+        """Whether each of ``others`` is upstream of each of ``pieces``, or the same."""
+        return (first[pieces][:, None] <= first[others]) & (first[others] < last[pieces][:, None])
+
+    fed = np.zeros(len(drains), dtype=bool)
+    for start in starts:
+        fed |= (first <= first[start]) & (first[start] < last)
+    fed = np.flatnonzero(fed)
+
+    # Tables of True and False with a column per split: does its water get to this split, or to
+    # this piece? First over its own branch only, then over others too.
+    to_split, to_piece = above(leaves, starts), above(fed, starts)
+    while (more := to_split | to_split @ to_split).sum() > to_split.sum():
+        to_split = more
+    to_piece |= to_piece @ to_split
+
+    # Leave out the splits with land that also gets there from a split below them, or on the map.
+    order = np.lexsort([along, first[leaves]]).argsort()
+    same = leaves[:, None] == leaves
+    has_all_of = np.where(same, order[:, None] > order, above(leaves, leaves))
+    counts = to_piece & ~(to_piece @ has_all_of) & ~above(fed, leaves)
+    drains[fed] += counts @ _above_split(found, drains, river_map)
+    return drains

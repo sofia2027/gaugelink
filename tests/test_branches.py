@@ -4,6 +4,8 @@ North leaves the main river and joins it again. South leaves further down and go
 Third leaves North. Positions are in km, as in conftest.
 """
 
+from heapq import heappop
+
 import geopandas as gpd
 import numpy as np
 import pandas as pd
@@ -13,7 +15,7 @@ from conftest import at
 from shapely.geometry import LineString, box
 
 import gaugelink as gl
-from gaugelink import branches, rivers
+from gaugelink import branches, rivers, walking
 
 #   id   upper end  lower end  drains itself  drains in all  flows into
 PIECES = [
@@ -126,6 +128,37 @@ def test_the_pieces_of_a_branch_drain_the_land_above_the_split():
     # Main river, side stream, and the river below the place where North joins it again
     same = {201: 10_000, 202: 10_500, 203: 10_720, 223: 30}
     assert {i: drains[i] for i in same} == same
+
+
+FED_TWICE = {
+    "by one piece": (
+        [("North", (58, 0), [], 202, 211), ("Late", (45, 0), [], 202, 212)],
+        {211: 10_075, 212: 10_307.5},
+        {"North": 10_025, "Late": 10_187.5},
+    ),
+    "by two pieces, one above the other": (
+        [("North", (70, 0), [], 201, 211), ("Late", (45, 0), [], 202, 212)],
+        {211: 7_550, 212: 10_307.5},
+        {"North": 7_500, "Late": 10_187.5},
+    ),
+    # South gets 10,250 km2 from the main river, and 64 more that only North has.
+    "by the river and by its other branch": (
+        [("North", (58, 0), [], 202, 211), ("South", (40, 0), [], 202, 221), ("Side", (36, 9.6), [], 212, 222)],
+        {212: 10_145, 221: 10_360, 222: 10_624},
+        {"South": 10_250, "Side": 10_089},
+    ),
+}
+
+
+@pytest.mark.parametrize("order", [1, -1])
+@pytest.mark.parametrize("splits, pieces, bits", FED_TWICE.values(), ids=FED_TWICE)
+def test_land_that_reaches_a_branch_twice_counts_once(splits, pieces, bits, order):
+    river_map = split_river()
+    extended, _ = branches.add(river_map, rivers.number(river_map), numbered(splits[::order]))
+    drains = extended[:9].set_index(extended.HYRIV_ID[:9] - 20_000_000).UPLAND_SKM
+    assert {i: drains[i] for i in pieces} == pytest.approx(pieces, abs=0.1)
+    missing = dict(zip([s[0] for s in splits[::order]], extended.UPLAND_SKM[9:]))
+    assert {b: missing[b] for b in bits} == pytest.approx(bits, abs=0.1)
 
 
 def test_the_missing_bits_are_pieces_of_their_own():
@@ -374,6 +407,38 @@ def test_a_branch_without_gauges_joins_again_only_once(placed):
 def test_a_branch_that_has_the_only_gauge_below(placed):
     links = gl.links(placed[placed.gauge.isin(["top", "sea"])])
     assert list(links.next_site[:1]) == ["sea"] and links.km[0] == pytest.approx(82.70, abs=0.011)
+
+
+def test_many_splits_in_a_row_are_quick(monkeypatch):
+    # Each branch joins again, so there are 2 ** 40 ways from the first to the last gauge.
+    count = 40
+    splits = pd.DataFrame(
+        {
+            "branch": [f"Branch {i}" for i in range(count)],
+            "leaves_first": 1,
+            "leaves_last": 1000,
+            "leaves_km": [1000.0 - 10 * i for i in range(count)],
+            "starts_first": [100 + 10 * i for i in range(count)],
+            "starts_km": [1000.5 - 10 * i for i in range(count)],
+        }
+    )
+    monkeypatch.setattr(branches, "known", lambda: splits)
+    steps = iter(range(1000))
+    monkeypatch.setattr(walking, "heappop", lambda ways: next(steps) >= 0 and heappop(ways))
+    placed = pd.DataFrame(
+        {
+            "gauge": ["top", "mouth"],
+            "site": ["top", "mouth"],
+            "km_to_mouth": [1200.0, 5.0],
+            "drains_km2": [1.0, 2.0],
+            "sure": "high",
+            "why": "",
+            "branch_first": [2, 1],
+            "branch_last": [99, 1000],
+        }
+    )
+    links = gl.links(placed)
+    assert list(links.next_site[:1]) == ["mouth"] and list(links.km[:1]) == [1195] and len(links) == 2
 
 
 def test_direct_means_that_there_is_a_link(placed):

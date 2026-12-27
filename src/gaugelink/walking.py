@@ -245,11 +245,13 @@ def _distances(sites: _Sites, here: int, down: bool) -> np.ndarray:
 def _next_sites(sites: _Sites, here: int) -> dict[int, float]:
     """The row of the next site down the river, with its distance. Where the river splits
     before that, the next site on each branch, the one on the river itself first."""
-    found, ways = {}, [(0, 0.0, here)]
+    best, ways = {}, [(0, 0.0, here)]
     while ways:
         changes, km, row = heappop(ways)
+        if row in best:
+            continue
+        best[row] = km
         if sites.site[row] and row != here:
-            found.setdefault(row, km)
             continue
         below = sites.next[row]
         if below >= 0:
@@ -257,7 +259,7 @@ def _next_sites(sites: _Sites, here: int) -> dict[int, float]:
         if not sites.site[row]:
             for start in sites.starts[sites.leaves == row]:
                 heappush(ways, (changes + 1, km, start))
-    return found
+    return {row: km for row, km in best.items() if sites.site[row] and row != here}
 
 
 def _find(gauges: pd.DataFrame, sites: _Sites, gauge) -> int:
