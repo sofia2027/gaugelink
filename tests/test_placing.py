@@ -81,6 +81,40 @@ def test_without_any_area_the_river_map_tells(maps):
     assert placed.drains_from == "river map"
 
 
+def murray(**columns):
+    """A gauge 300 m from a side river and 1.05 km from its own river, and two more on that."""
+    return table(("a", "x", 20.3, 1.05), ("b", "x", 10, 0), ("c", "x", 40, 0), **columns)
+
+
+@pytest.mark.parametrize(
+    "columns",
+    [
+        {"name": ["MURRAY @ ALBURY", "MURRAY @ COROWA", "MURRAY @ JINGELLIC"]},
+        {"river": "Murray"},
+        {"river": ["Murray", None, None], "name": ["Albury", "Murray River at Corowa", "MURRAY @ JINGELLIC"]},
+    ],
+)
+def test_the_name_of_the_river_helps_to_find_it(maps, columns):
+    assert gl.place(murray()).river_id[0] == 20_000_103
+    placed = gl.place(murray(**columns))
+    assert list(placed.river_id) == [20_000_102, 20_000_101, 20_000_102]
+    assert (placed.sure[0], placed.drains_from[0]) == ("middle", "river map")
+    assert "the name decided" in placed.why[0]
+    assert gl.links(placed).set_index("gauge").next_site["x:a"] == "x:b"
+
+
+def test_with_names_the_order_of_the_rows_makes_no_difference(maps):
+    mine = murray(river="Murray")
+    placed, turned = gl.place(mine), gl.place(mine[::-1])
+    pd.testing.assert_frame_equal(pd.DataFrame(turned[::-1]), pd.DataFrame(placed))
+
+
+def test_namesakes_are_looked_for_on_the_same_river_map(maps):
+    mine = murray(river="Murray")
+    mine.loc[1:, "longitude"] += 40  # the same places, but in "asia"
+    assert gl.place(mine).river_id[0] == 20_000_103
+
+
 def test_a_gauge_that_finds_no_river_keeps_its_row(maps):
     placed = gl.place(table(("a", "x", 40, 0.04, 90_000), ("b", "x", 40, 20), ("c", "x", 40, 0)))
     assert list(placed.sure) == ["none", "none", "high"]

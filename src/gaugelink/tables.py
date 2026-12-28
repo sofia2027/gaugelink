@@ -9,6 +9,8 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
+from . import names
+
 #: What a column may be called, in upper or lower case. The first match wins.
 NAMES = {
     "id": ("gauge", "station_id", "gauge_id", "id"),
@@ -16,6 +18,7 @@ NAMES = {
     "lon": ("longitude", "lon", "lng"),
     "agency": ("provider_id", "agency"),
     "name": ("station_name", "name"),
+    "river": ("water_body_name", "river", "river_name"),
     "area": ("drainage_area_km2", "area_km2"),
 }
 
@@ -48,6 +51,7 @@ class Gauges:
     ids: np.ndarray
     agency: np.ndarray  # "" when unknown, like the name
     name: np.ndarray
+    river: np.ndarray  # small letters, without words such as "river"
     lat: np.ndarray  # missing when there is a problem
     lon: np.ndarray
     area: np.ndarray  # published drainage area in km2, or missing
@@ -81,7 +85,8 @@ def read(table) -> Gauges:
     lat, lon, problem = positions(frame)
     area, note = _areas(frame)
     name = text_or_empty(frame, "name")
-    return Gauges(frame, ids, agency, name, lat, lon, area, problem, note)
+    river = names.read(text_or_empty(frame, "river"), name)
+    return Gauges(frame, ids, agency, name, river, lat, lon, area, problem, note)
 
 
 def to_pandas(table) -> pd.DataFrame:

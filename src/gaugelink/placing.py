@@ -8,7 +8,7 @@ import pandas as pd
 import pyhydrosheds as hs
 import shapely
 
-from . import branches, regions, rivers, sites, tables
+from . import branches, names, regions, rivers, sites, tables
 
 
 def place(gauges, region: str | None = None) -> gpd.GeoDataFrame:
@@ -19,8 +19,8 @@ def place(gauges, region: str | None = None) -> gpd.GeoDataFrame:
     gauges
         A table with one row per gauge (pandas, GeoPandas or Polars), or the path of a CSV
         file. It needs the columns ``station_id``, ``latitude`` and ``longitude``. An
-        ``agency``, a ``station_name`` and the published ``drainage_area_km2`` help to choose
-        the right river. RivRetrieve's list of gauges works as it is.
+        ``agency``, a ``station_name``, the ``river`` and the published ``drainage_area_km2``
+        help to choose the right river. RivRetrieve's list of gauges works as it is.
     region
         A name from ``pyhydrosheds.REGIONS``, if you know that all gauges are in it. Without
         it, the region of each gauge is looked up.
@@ -74,6 +74,8 @@ def place(gauges, region: str | None = None) -> gpd.GeoDataFrame:
                 known.lon[rows],
                 area[rows],
                 borrowed[rows],
+                known.river[rows],
+                known.ids[rows],
             )
 
     drains_from = np.where(np.isnan(on_river.drains_km2), None, "river map")
@@ -112,10 +114,11 @@ def _with_branches(river_map, region: str) -> tuple[gpd.GeoDataFrame, rivers.Net
     return branches.add(river_map, rivers.number(river_map), splits[splits.region == region])
 
 
-def _on_river(river_map, network, lat, lon, area, borrowed) -> tuple[np.ndarray, ...]:
+def _on_river(river_map, network, lat, lon, area, borrowed, river, ids) -> tuple[np.ndarray, ...]:
     """The columns of _ON_RIVER, ``sure`` and ``why`` for the gauges of one region."""
     found = rivers.near(river_map, lat, lon)
-    chosen = rivers.choose(found, river_map, network.km_below, area, borrowed)
+    namesakes = names.namesakes(river, ids, lat, lon)
+    chosen = rivers.choose(found, river_map, network, area, borrowed, namesakes)
     piece = chosen.piece.to_numpy()
     numbers = np.column_stack(
         [

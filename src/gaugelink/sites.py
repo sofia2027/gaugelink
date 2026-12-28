@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import re
-import unicodedata
 
 import numpy as np
 import pandas as pd
 import shapely
 
+from .names import plain
 from .rivers import KM_PER_DEGREE
 
 #: Listings this close are one gauge, whatever they are called.
@@ -90,6 +90,4 @@ def _neighbours(agency, lat, lon) -> tuple[list[int], list[int], list[float]]:
 
 
 def _words(name: str) -> frozenset[str]:
-    letters = unicodedata.normalize("NFKD", name.lower())
-    letters = "".join(c for c in letters if not unicodedata.combining(c))
-    return frozenset(w for w in re.findall(r"[^\W_]+", letters) if len(w) > 2) - COMMON
+    return frozenset(w for w in re.findall(r"[^\W_]+", plain(name)) if len(w) > 2) - COMMON

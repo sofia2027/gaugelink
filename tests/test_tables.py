@@ -32,6 +32,7 @@ def test_the_columns_of_rivretrieve_are_understood():
     assert list(read.ids) == ["ch_foen:2473", "ch_foen:2289"]
     assert list(read.agency) == ["ch_foen", "ch_foen"]
     assert list(read.name) == ["Diepoldsau", "Basel"]
+    assert list(read.river) == ["rhein", "rhein"]
     assert list(read.lat) == [47.38, 47.56]
     assert list(read.lon) == [9.64, 7.62]
     assert read.area[0] == 6299 and np.isnan(read.area[1])
@@ -44,6 +45,16 @@ def test_other_names_work_in_upper_and_lower_case():
     read = tables.read(table)
     assert (read.ids[0], read.name[0]) == ("x:a", "N")
     assert (read.lat[0], read.lon[0], read.area[0]) == (1, 2, 5)
+
+
+@pytest.mark.parametrize("column", ["water_body_name", "river", "River_Name"])
+def test_the_river_can_have_its_own_column(column):
+    read = tables.read(gauges(**{column: ["Rhein", None]}, name=["Diepoldsau", "Aare at Brugg"]))
+    assert list(read.river) == ["rhein", "aare"]
+
+
+def test_a_table_without_names_has_no_rivers():
+    assert list(tables.read(gauges()).river) == ["", ""]
 
 
 def test_station_id_wins_over_a_column_called_id():
