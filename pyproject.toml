@@ -44,3 +44,5 @@ packages = ["src/gaugelink"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["network: downloads a small real river map from HydroSHEDS"]
+# When pandas or numpy will drop something that gaugelink uses, a test fails before users notice.
+filterwarnings = ["error:::gaugelink"]
