@@ -1,10 +1,12 @@
 """How often is gaugelink right? Measured with RivRetrieve's list of river gauges.
 
-    python accuracy.py size       # does the river have the right size?
-    python accuracy.py network    # neighbours, double listings, distances, river mouths
-    python accuracy.py speed      # all gauges of Europe
+    python accuracy.py size          # does the river have the right size?
+    python accuracy.py names         # what do the names of the rivers change?
+    python accuracy.py neighbours    # are gauges on the same river connected?
+    python accuracy.py network       # double listings, distances, river mouths
+    python accuracy.py speed         # all gauges of Europe
 
-Each part takes about a minute, and they can run at the same time. The first time, this
+Each part takes one to four minutes, and they can run at the same time. The first time, this
 downloads the river maps of all regions (555 MB). It needs Python 3.13 and
 
     pip install gaugelink rivretrieve
@@ -20,6 +22,8 @@ import rivretrieve as rr
 import gaugelink as gl
 
 SURE = ["high", "middle", "low"]
+#: Many names of gauges start with the river, so these are hidden together.
+RIVER_NAMES = ["water_body_name", "station_name"]
 
 
 def gauge_list(provider=None, extra=False) -> pd.DataFrame:
@@ -35,6 +39,19 @@ def agency_field(provider, field) -> pd.Series:
     return gauges[field].set_axis(provider + ":" + gauges.station_id)
 
 
+def published_areas(gauges) -> pd.Series:
+    """The published drainage areas that are good enough for a test, by gauge."""
+    area = gauges.drainage_area_km2.astype(float)
+    area = area.set_axis(gauges.provider_id + ":" + gauges.station_id)
+    # RivRetrieve has no areas for Brazil, but the agency has.
+    brazil = agency_field("br_ana", "Area_Drenagem").str.replace(",", ".")
+    area = area.fillna(pd.to_numeric(brazil, errors="coerce").reindex(area.index))
+    # The areas of this Argentine list are unreliable, and 9999 and the like mean "unknown".
+    area = area[~area.index.str.startswith("ar_snih:")]
+    filler = area.round(2).astype(str).str.fullmatch(r"(9+\.?9*|8+\.?8*)(\.0)?")
+    return area[area.between(50, 7e6) & ~(filler & (area >= 8888))]
+
+
 def by_label(sure, right) -> str:
     """For example: high 90.0% of 25,067 | middle ..."""
     groups = pd.Series(np.asarray(right)).groupby(np.asarray(sure))
@@ -45,21 +62,43 @@ def by_label(sure, right) -> str:
 def size():
     """Hide the published areas, place all gauges, then compare the areas with the map's."""
     gauges = gauge_list()
-    placed = gl.place(gauges.drop(columns="drainage_area_km2")).set_index("gauge")
-
-    area = gauges.drainage_area_km2.set_axis(placed.index).astype(float)
-    # RivRetrieve has no areas for Brazil, but the agency has.
-    brazil = agency_field("br_ana", "Area_Drenagem").str.replace(",", ".")
-    area = area.fillna(pd.to_numeric(brazil, errors="coerce").reindex(area.index))
-    # The areas of this Argentine list are unreliable, and 9999 and the like mean "unknown".
-    area = area[placed.provider_id != "ar_snih"]
-    filler = area.round(2).astype(str).str.fullmatch(r"(9+\.?9*|8+\.?8*)(\.0)?")
-    area = area[area.between(50, 7e6) & ~(filler & (area >= 8888))]
-
-    found = placed.loc[area.index]
+    area = published_areas(gauges)
+    placed = gl.place(gauges.drop(columns="drainage_area_km2"))
+    found = placed.set_index("gauge").loc[area.index]
     found = found[found.sure != "none"]
     ratio = found.drains_km2 / area.loc[found.index]
     print("Right size:", by_label(found.sure, ratio.between(1 / 1.2, 1.2)))
+
+
+def names():
+    """Hide the published areas, and place all gauges without and with the river names."""
+    gauges = gauge_list()
+    area = published_areas(gauges)
+    gauges = gauges.drop(columns="drainage_area_km2")
+    before = gl.place(gauges.drop(columns=RIVER_NAMES)).set_index("gauge").loc[area.index]
+    after = gl.place(gauges).set_index("gauge").loc[area.index]
+    # By which factor the size is off, as a logarithm. Missing without a river.
+    off_before, off = (np.log(p.drains_km2 / area).abs() for p in (before, after))
+    moved = off_before.notna() & (before.river_id != after.river_id)
+    new = off_before.isna() & off.notna()
+    print(
+        f"Moved by the names: {moved.sum():,} gauges, right size "
+        f"{np.mean(off_before[moved] <= np.log(1.2)):.0%} before, "
+        f"{np.mean(off[moved] <= np.log(1.2)):.0%} after; "
+        f"{np.sum(off_before[moved] - off[moved] > np.log(3))} much better, "
+        f"{np.sum(off[moved] - off_before[moved] > np.log(3))} much worse"
+    )
+    print(
+        f"On a river because of the names: {new.sum():,} gauges, right size "
+        f"{np.mean(off[new] <= np.log(1.2)):.0%}"
+    )
+
+
+def neighbours():
+    """Hide the names of the rivers, place all gauges, then compare who has the same name."""
+    gauges = gauge_list()
+    placed = gl.place(gauges.drop(columns=RIVER_NAMES))
+    connected(placed.assign(water_body_name=gauges.water_body_name))
 
 
 def network():
@@ -68,7 +107,6 @@ def network():
     placed = gl.place(gauges)
     share = placed.sure.value_counts(normalize=True)
     print("Labels:", ", ".join(f"{k} {share[k]:.1%}" for k in [*SURE, "none"]), f"of {len(placed):,}")
-    connected(placed)
     double_listings(placed)
     german_distances(placed)
     river_mouths(placed)
@@ -172,5 +210,6 @@ def speed():
 
 
 if __name__ == "__main__":
-    for part in sys.argv[1:] or ["size", "network", "speed"]:
-        {"size": size, "network": network, "speed": speed}[part]()
+    parts = {part.__name__: part for part in (size, names, neighbours, network, speed)}
+    for name in sys.argv[1:] or parts:
+        parts[name]()
