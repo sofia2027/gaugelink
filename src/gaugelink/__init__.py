@@ -7,7 +7,7 @@ from .comparing import compare
 from .placing import place
 from .walking import downstream, links, twins, upstream
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 __all__ = ["citation", "compare", "downstream", "links", "place", "splits", "twins", "upstream"]
 
 

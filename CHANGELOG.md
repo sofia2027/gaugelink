@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0
+
+River names.
+
+- `place()` now reads the name of the river, from the column `river` (`water_body_name` in
+  RivRetrieve's lists) or from the name of the gauge, as in `MURRAY @ ALBURY`.
+- Where the agency publishes no drained area, the gauges nearby with the same river name help to
+  choose the river. In RivRetrieve's list, 824 gauges go to another river than before, and 629
+  get a river for the first time.
+- `sure` goes one step up where the names agree, and one step down where none of them does. Now
+  56% of the gauges in that list are `high`, instead of 52%.
+- `why` says how many of these gauges agree.
+- For gauges with a published area, and for tables without names, nothing changes.
+
 ## 0.2.0
 
 Rivers that split.

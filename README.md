@@ -52,7 +52,7 @@ This starts at Diepoldsau in Switzerland and finds 236 gauges from 5 agencies. H
 | 226.92 | Basel, Rheinhalle | ch_foen | 35,878.0 | high | |
 | 355.47 | Le Rhin à Strasbourg [EDF - Pont de l'Europe] | fr_hubeau | 39,649.0 | high | |
 | 571.98 | MAINZ | de_pegelonline | 98,003.5 | high | |
-| 769.94 | KÖLN | de_pegelonline | 144,039.8 | middle | |
+| 769.94 | KÖLN | de_pegelonline | 144,039.8 | high | |
 | 970.11 | Nijmegen, Waal | nl_rws | 159,312.4 | high | Waal |
 | 1003.76 | Zutphen | nl_rws | 162,069.8 | high | IJssel |
 | 1102.66 | Vlaardingen | nl_rws | 162,323.6 | high | |
@@ -61,7 +61,7 @@ In the Netherlands, the Rhine splits. `branch` says which branch a gauge is on. 
 the line that the river map itself follows, here the Nederrijn and the Lek.
 
 The first time, this downloads the river map of Europe and an outline of the world's regions
-(83 MB together). After that it takes about ten seconds.
+(83 MB together). After that it takes 10 to 20 seconds.
 
 ## What you can ask
 
@@ -125,8 +125,9 @@ one row per gauge:
 | `station_id` | `gauge_id`, `id` | needed |
 | `latitude`, `longitude` | `lat`, `lon` | needed, in degrees |
 | `drainage_area_km2` | `area_km2` | helps a lot to choose the right river |
+| `river` | `river_name`, `water_body_name` | helps too, where there is no area |
 | `agency` | `provider_id` | needed to find gauges that two agencies publish |
-| `station_name` | `name` | helps to find those |
+| `station_name` | `name` | helps to find those, and tells the river if it is like `MURRAY @ ALBURY` |
 
 ## What `place()` adds
 
@@ -143,18 +144,32 @@ Your own columns stay as they are. These are new:
 | `site` | the same for all listings of one gauge |
 | `branch_first`, `branch_last` | two numbers that `upstream`, `downstream` and `links` need |
 
+## How it chooses the river
+
+- **By size.** If the agency says how much land drains to the gauge, gaugelink takes the river
+  nearby that has this size.
+- **By distance.** If not, it takes the closest river, or a much larger one that is almost as close.
+- **By name.** Then it asks up to six gauges nearby with the same river name. If none of them is
+  on that river, but at least two, and half of all, are on another one, the gauge goes there too.
+  The more of them agree, the further away that river may be, up to 2.5 km.
+
+For example, the point for `MURRAY @ ALBURY` in Australia's list is 700 m from a small stream and
+1.7 km from the Murray. Five of the six gauges nearby with this river name are on the Murray, so
+that is where it goes. The column `why` tells you the reason for every gauge.
+
 ## How sure it is
 
 Every gauge gets a label. Tested on the 105,327 gauges in RivRetrieve's list:
 
 | `sure` | on a river of the right size | connected to its neighbour | share of all gauges |
 |---|---|---|---|
-| high | 90% | 99% | 52% |
-| middle | 82% | 91% | 26% |
-| low | 64% | 77% | 14% |
+| high | 91% | 99% | 56% |
+| middle | 82% | 91% | 25% |
+| low | 56% | 77% | 12% |
 
-The other 8% get no river. "Right size" is the hard case: for that test, the drained areas that
-agencies publish were hidden. Normally gaugelink uses them to choose the river.
+The other 7% get no river. Both tests show the hard case. For the first one, the drained areas
+that agencies publish were hidden, and for the second one the names of the rivers. Normally
+gaugelink uses both.
 
 [How this was measured, and how to repeat it](https://github.com/sofia2027/gaugelink/tree/main/benchmarks)
 
@@ -199,7 +214,8 @@ moving one record. Days with almost no flow are left out. `compare()` takes the 
   never more than `low`, and under 50 km² never more than `middle`.
 - **Small winding rivers.** The map cuts their bends, so distances come out too short: by 19% on
   the Aller in Germany. Large rivers are closer. On the Rhine, distances are 3% too long.
-- **Wrong positions.** If the list has a gauge in the wrong place, it lands on the wrong river.
+- **Wrong positions.** If the list has a gauge in the wrong place, it lands on the wrong river,
+  unless its area or its name shows the right one.
 - **Two records that differ.** `compare()` says that they do, not which one is right.
 
 ## Where files are kept
